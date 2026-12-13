@@ -268,10 +268,10 @@
   background: var(--surface);
   box-shadow: var(--shadow-lg);
   transform: translateX(105%);
-  transition: transform .55s var(--ease);
+  transition: transform .55s var(--ease), visibility 0s linear .55s;
   visibility: hidden;
 }
-.drawer.is-open { transform: none; visibility: visible; }
+.drawer.is-open { transform: none; visibility: visible; transition: transform .55s var(--ease); }
 .drawer--left { right: auto; left: 0; transform: translateX(-105%); width: min(400px, 92vw); }
 .drawer-head {
   display: flex;
@@ -296,8 +296,9 @@ body.no-scroll { overflow: hidden; }
   padding: clamp(12px, 3vw, 32px);
   pointer-events: none;
   visibility: hidden;
+  transition: visibility 0s linear .45s;
 }
-.modal.is-open { pointer-events: auto; visibility: visible; }
+.modal.is-open { pointer-events: auto; visibility: visible; transition-delay: 0s; }
 .modal-panel {
   position: relative;
   z-index: 1;
