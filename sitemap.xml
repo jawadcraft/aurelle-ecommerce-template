@@ -300,4 +300,10 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://jawadiftikhar-dev.github.io/aurelle-ecommerce/blog-post.html?post=a-short-guide-to-refills</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

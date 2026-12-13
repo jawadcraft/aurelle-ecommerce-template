@@ -746,3 +746,7 @@
   .product-card--list .product-card-desc { display: none; }
   .product-card--list .product-card-list-actions .btn { flex: 1; }
 }
+
+.shop-toolbar-actions { flex-wrap: nowrap; }
+.shop-toolbar-actions .sort-select { width: auto; flex: none; }
+@media (max-width: 760px) { .shop-toolbar-actions { flex-wrap: wrap; } .shop-toolbar-actions .sort-select { width: 100%; } }

@@ -386,6 +386,8 @@
     layers.push({ name, el, trigger: triggerEl });
     syncInert();
     if (name === 'cart') A.renderCartDrawer();
+    if (name === 'wishlist') A.renderWishlistDrawer();
+    if (name === 'compare') A.renderCompareDrawer();
     setTimeout(() => {
       const target = el.querySelector('[autofocus]') || el.querySelector('input:not([type="hidden"]), button, a[href]');
       if (target) target.focus({ preventScroll: true });
@@ -860,6 +862,56 @@
       <p class="cart-drawer-note">Taxes calculated at checkout &middot; Secure payment</p>`;
   };
 
+  /* --- Wishlist & compare drawers ------------------------------------------ */
+
+  A.renderWishlistDrawer = () => {
+    const body = A.$('[data-wishlist-drawer-body]');
+    const foot = A.$('[data-wishlist-drawer-foot]');
+    const count = A.$('[data-wishlist-drawer-count]');
+    if (!body || !foot) return;
+    const items = A.wishlist.items();
+    if (count) count.textContent = '(' + items.length + ')';
+    if (!items.length) {
+      body.innerHTML = `<div class="drawer-empty">${A.icon('heart', 'icon--xl')}<p class="drawer-empty-title">Nothing saved yet.</p><p class="drawer-empty-text">Tap the heart on an object and it will wait here.</p></div>`;
+      foot.innerHTML = `<a class="btn btn--outline btn--block" href="shop.html">Explore objects</a>`;
+      return;
+    }
+    body.innerHTML = items.map((p) => `<div class="drawer-line">
+      <a class="drawer-line-media" href="product.html?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}" loading="lazy"></a>
+      <div class="drawer-line-body">
+        <p class="drawer-line-name"><a href="product.html?slug=${p.slug}">${A.escape(p.name)}</a></p>
+        <p class="drawer-line-meta">${A.category(p.category).name} &middot; ${A.money(p.price)}</p>
+        <div class="row gap-2"><button class="btn btn--outline btn--sm" type="button" data-cart-quick-add="${p.id}">Add to bag</button><a class="text-btn tiny" href="product.html?slug=${p.slug}">View</a></div>
+      </div>
+      <button class="drawer-line-remove" type="button" data-wishlist="${p.id}" aria-label="Remove ${A.escape(p.name)} from wishlist">${A.icon('close', 'icon--sm')}</button>
+    </div>`).join('');
+    foot.innerHTML = `<a class="btn btn--primary btn--block" href="wishlist.html">View full wishlist</a>`;
+  };
+
+  A.renderCompareDrawer = () => {
+    const body = A.$('[data-compare-drawer-body]');
+    const foot = A.$('[data-compare-drawer-foot]');
+    const count = A.$('[data-compare-drawer-count]');
+    if (!body || !foot) return;
+    const items = A.compare.items();
+    if (count) count.textContent = '(' + items.length + '/4)';
+    if (!items.length) {
+      body.innerHTML = `<div class="drawer-empty">${A.icon('compare', 'icon--xl')}<p class="drawer-empty-title">Nothing to compare yet.</p><p class="drawer-empty-text">Add two or more objects and we will lay the details side by side.</p></div>`;
+      foot.innerHTML = `<a class="btn btn--outline btn--block" href="shop.html">Explore objects</a>`;
+      return;
+    }
+    body.innerHTML = items.map((p) => `<div class="drawer-line">
+      <a class="drawer-line-media" href="product.html?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}" loading="lazy"></a>
+      <div class="drawer-line-body">
+        <p class="drawer-line-name"><a href="product.html?slug=${p.slug}">${A.escape(p.name)}</a></p>
+        <p class="drawer-line-meta">${A.category(p.category).name} &middot; ${A.money(p.price)}</p>
+        <div class="row gap-2"><a class="text-btn tiny" href="product.html?slug=${p.slug}">View</a></div>
+      </div>
+      <button class="drawer-line-remove" type="button" data-compare="${p.id}" aria-label="Remove ${A.escape(p.name)} from comparison">${A.icon('close', 'icon--sm')}</button>
+    </div>`).join('');
+    foot.innerHTML = `<a class="btn btn--primary btn--block" href="compare.html">Compare objects</a>`;
+  };
+
   /* --- Quick view ---------------------------------------------------------- */
 
   const qvState = { id: null, color: 0, size: '', qty: 1 };
@@ -999,8 +1051,8 @@
   A.refreshState = () => { refreshCounts(); syncToggles(); A.renderCartDrawer(); };
 
   A.on('cart:change', () => { refreshCounts(); const cartLayer = A.$('[data-layer="cart"]'); if (cartLayer && cartLayer.classList.contains('is-open')) A.renderCartDrawer(); });
-  A.on('wishlist:change', () => { refreshCounts(); syncToggles(); });
-  A.on('compare:change', () => { refreshCounts(); syncToggles(); });
+  A.on('wishlist:change', () => { refreshCounts(); syncToggles(); const el = A.$('[data-layer="wishlist"]'); if (el && el.classList.contains('is-open')) A.renderWishlistDrawer(); });
+  A.on('compare:change', () => { refreshCounts(); syncToggles(); const el = A.$('[data-layer="compare"]'); if (el && el.classList.contains('is-open')) A.renderCompareDrawer(); });
 
   /* --- Global interactions ------------------------------------------------- */
 

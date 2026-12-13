@@ -11,11 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400..800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/base.css?v=20261214">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261214">
-  <link rel="stylesheet" href="assets/css/pages.css?v=20261214">
-  <link rel="stylesheet" href="assets/css/account.css?v=20261214">
-  <link rel="stylesheet" href="assets/css/content.css?v=20261214">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261215">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261215">
+  <link rel="stylesheet" href="assets/css/pages.css?v=20261215">
+  <link rel="stylesheet" href="assets/css/account.css?v=20261215">
+  <link rel="stylesheet" href="assets/css/content.css?v=20261215">
   <script>try{var t=localStorage.getItem('aurelle.theme');if(t)document.documentElement.dataset.theme=JSON.parse(t);}catch(e){}</script>
   <meta name="robots" content="noindex, follow">
   <meta property="og:image" content="https://jawadiftikhar-dev.github.io/aurelle-ecommerce/assets/img/social/og-default.jpg">
@@ -57,10 +57,10 @@
               <span class="header-search-label"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
             </button>
             <a class="icon-btn header-action" href="account.html" aria-label="Account"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></a>
-            <a class="icon-btn header-action" href="wishlist.html" aria-label="Wishlist">
+            <button class="icon-btn header-action" type="button" data-open-layer="wishlist" aria-label="Open wishlist">
               <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-9.8A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.9c0 5.2-7.5 9.8-7.5 9.8Z"></path></svg><span class="header-count" data-wishlist-count="" data-count="0">0</span>
-            </a>
-            <a class="icon-btn header-action" href="compare.html" aria-label="Compare saved objects"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"></path></svg><span class="header-count" data-compare-count data-count="0">0</span></a>
+            </button>
+            <button class="icon-btn header-action" type="button" data-open-layer="compare" aria-label="Open compare"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"></path></svg><span class="header-count" data-compare-count data-count="0">0</span></button>
             <button class="icon-btn header-action" type="button" data-open-layer="cart" aria-label="Open shopping bag">
               <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"></path><path d="M9 10V7a3 3 0 0 1 6 0v3"></path></svg><span class="header-count" data-cart-count="" data-count="0">0</span>
             </button>
@@ -285,6 +285,24 @@
         <div class="drawer-foot" data-cart-drawer-foot=""><div class="cart-totals"><div class="cart-totals-row"><span>Subtotal</span><span>Rs 0</span></div></div><a class="btn btn--outline btn--block" href="wishlist.html">View your wishlist</a></div>
       </div>
 
+            <div class="drawer" data-layer="wishlist" role="dialog" aria-modal="true" aria-label="Wishlist" aria-hidden="true">
+        <div class="drawer-head">
+          <h2 class="drawer-title">Wishlist <span class="muted small" data-wishlist-drawer-count></span></h2>
+          <button class="icon-btn" type="button" data-close-layer="wishlist" aria-label="Close wishlist"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <div class="drawer-body" data-wishlist-drawer-body></div>
+        <div class="drawer-foot" data-wishlist-drawer-foot></div>
+      </div>
+
+      <div class="drawer" data-layer="compare" role="dialog" aria-modal="true" aria-label="Compare" aria-hidden="true">
+        <div class="drawer-head">
+          <h2 class="drawer-title">Compare <span class="muted small" data-compare-drawer-count></span></h2>
+          <button class="icon-btn" type="button" data-close-layer="compare" aria-label="Close compare"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <div class="drawer-body" data-compare-drawer-body></div>
+        <div class="drawer-foot" data-compare-drawer-foot></div>
+      </div>
+
       <div class="drawer drawer--left" data-layer="mobile" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
         <div class="drawer-head">
           <a class="logo" href="index.html">Aurelle<span class="logo-dot">.</span></a>
@@ -363,9 +381,9 @@
 
       <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
       <button class="scroll-top" type="button" data-back-to-top="" aria-label="Back to top"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"></path></svg></button></div>
-  <script src="assets/js/data.js?v=20261214" defer></script>
-  <script src="assets/js/art.js?v=20261214" defer></script>
-  <script src="assets/js/app.js?v=20261214" defer></script>
-  <script src="assets/js/pages/auth.js?v=20261214" defer></script>
+  <script src="assets/js/data.js?v=20261215" defer></script>
+  <script src="assets/js/art.js?v=20261215" defer></script>
+  <script src="assets/js/app.js?v=20261215" defer></script>
+  <script src="assets/js/pages/auth.js?v=20261215" defer></script>
 </body>
 </html>

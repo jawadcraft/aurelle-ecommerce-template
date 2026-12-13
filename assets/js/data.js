@@ -456,6 +456,19 @@ window.AURELLE_DATA = (function () {
         { type: 'p', text: 'This is not an argument for spending more. It is an argument for knowing what you are buying, and for preferring things that can be repaired to things that must be replaced.' },
         { type: 'quote', text: 'Buy once is not about restraint. It is about attention.' }
       ]
+    },
+    {
+      slug: 'a-short-guide-to-refills', title: 'A short guide to refills', category: 'Craft', date: '2026-12-08', readTime: '5 min', author: 'Mara Ellison', productId: 'p02', image: 'assets/img/products/p19-3.webp',
+      excerpt: 'What can be refilled, what cannot, and how to keep a favourite formula in rotation for longer.',
+      content: [
+        { type: 'p', text: 'Refills are not a marketing badge. They are a small design constraint that changes how a bottle is made, cleaned and shipped.' },
+        { type: 'h2', text: 'What we refill' },
+        { type: 'p', text: 'Glazed ceramic jars, heavy glass bottles and aluminium closures can be refilled many times. Thin-walled tubes and pump mechanisms are harder, so we do not promise what we cannot do well.' },
+        { type: 'quote', text: 'The most sustainable package is the one you keep using.' },
+        { type: 'h2', text: 'How to do it' },
+        { type: 'p', text: 'Rinse the vessel with warm water, let it dry completely, and bring it to a refill point or order a refill pouch. Never top up a product that has changed colour or smell. A clean bottle is half the job.' },
+        { type: 'p', text: 'If a pump fails, write to us. We keep spare parts for the products we make, and a five-minute repair is better than a new bottle.' }
+      ]
     }
   ];
 

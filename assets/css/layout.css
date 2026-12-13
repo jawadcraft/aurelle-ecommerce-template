@@ -60,35 +60,36 @@
 }
 .header-left, .header-right { display: flex; align-items: center; gap: 2px; }
 .header-right { justify-content: flex-end; }
-.header-nav { display: flex; align-items: center; gap: 26px; margin-left: 8px; }
+.header-nav { display: flex; align-items: center; gap: 14px; margin-left: 8px; }
 .nav-link {
   position: relative;
+  z-index: 0;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 8px 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
   font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: .01em;
   color: var(--ink);
   white-space: nowrap;
-  transition: color var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.nav-link::after {
+.nav-link::before {
   content: "";
   position: absolute;
-  left: 50%;
-  bottom: -1px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--surface-2);
   opacity: 0;
-  transform: translateX(-50%) scale(0);
-  transition: transform .3s var(--ease), opacity .3s var(--ease);
+  transform: scale(.86);
+  transition: opacity .25s var(--ease), transform .3s var(--ease);
 }
 .nav-link:hover, .nav-link.is-active, .nav-link[aria-expanded="true"] { color: var(--accent); }
-.nav-link:hover::after, .nav-link.is-active::after, .nav-link[aria-expanded="true"]::after { opacity: 1; transform: translateX(-50%) scale(1); }
+.nav-link:hover { transform: translateY(-1px); }
+.nav-link:hover::before, .nav-link.is-active::before, .nav-link[aria-expanded="true"]::before { opacity: 1; transform: scale(1); }
 .nav-link .icon { width: 14px; height: 14px; transition: transform var(--dur) var(--ease); }
 .nav-link[aria-expanded="true"] .icon { transform: rotate(180deg); }
 
@@ -825,3 +826,18 @@ body.has-toast .scroll-top { bottom: 100px; }
 
 .site-footer .logo { color: var(--footer-fg); }
 .site-footer .logo-dot { color: var(--gold); }
+
+/* --- Wishlist / compare drawers ------------------------------------------ */
+
+.drawer-line { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.drawer-line-media { aspect-ratio: 4 / 5; border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); }
+.drawer-line-media img { width: 100%; height: 100%; object-fit: cover; }
+.drawer-line-name { font-size: var(--text-sm); font-weight: 650; padding-right: 20px; }
+.drawer-line-name a:hover { color: var(--accent); }
+.drawer-line-meta { font-size: var(--text-xs); color: var(--muted); margin-top: 2px; }
+.drawer-line-body .row { margin-top: 8px; }
+.drawer-line-remove { position: absolute; top: 14px; right: 0; padding: 2px; color: var(--muted); }
+.drawer-line-remove:hover { color: var(--danger); }
+.drawer-empty { display: grid; place-items: center; gap: 10px; padding: 44px 0; text-align: center; color: var(--muted); }
+.drawer-empty-title { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+.drawer-empty-text { font-size: var(--text-xs); max-width: 30ch; line-height: 1.6; }
