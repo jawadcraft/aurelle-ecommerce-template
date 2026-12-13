@@ -249,7 +249,7 @@
       grid.className = 'product-grid' + (state.view === 'list' ? ' product-grid--list' : '');
       grid.innerHTML = visible.length
         ? visible.map((p) => A.productCard(p, { list: state.view === 'list' })).join('')
-        : A.emptyState({ icon: 'search', title: 'Nothing matches just yet.', text: 'Try removing a filter or exploring the full shop. There is plenty to find.', actions: '<button class="btn btn--primary btn--sm" type="button" data-clear-all>Clear filters</button><a class="btn btn--outline btn--sm" href="shop.html">Browse all objects</a>' });
+        : `<div class="shop-empty">${A.emptyState({ icon: 'search', title: 'No objects match these filters.', text: 'Try removing one filter, or start again from a category.', actions: '<button class="btn btn--primary btn--sm" type="button" data-clear-all>Clear filters</button>' + D.categories.slice(0, 3).map((c) => `<a class="btn btn--outline btn--sm" href="category.html?category=${c.id}">${c.name}</a>`).join('') })}</div>`;
       renderChips();
       renderPagination(total);
       syncURL();
@@ -378,6 +378,7 @@
           <span class="eyebrow">${col ? col.eyebrow : 'The shop'}</span>
           <h1 class="page-hero-title">${col ? col.title : 'Everyday objects, <em>considered.</em>'}</h1>
           <p class="page-hero-sub">${col ? col.description : 'Twenty-four objects, chosen one at a time. Filter by what you need, or wander until something finds you.'}</p>
+          <div class="shop-hero-cats">${D.categories.map((c) => `<a class="pill" href="category.html?category=${c.id}">${c.name}</a>`).join('')}</div>
           ${state.q ? `<p class="pill" style="margin-top:14px">Searching for “${A.escape(state.q)}”</p>` : ''}
         </div>
       </div>`;
