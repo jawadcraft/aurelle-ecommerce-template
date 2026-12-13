@@ -247,7 +247,7 @@
       <section class="section">
         <div class="container">
           <div class="section-head reveal">
-            <div><span class="eyebrow">The journal</span><h2 class="section-head-title">Notes on living <em class="serif italic">well.</em></h2></div>
+            <div><span class="eyebrow">The blog</span><h2 class="section-head-title">Notes on living <em class="serif italic">well.</em></h2></div>
             <a class="text-btn" href="blog.html">All stories ${A.icon('arrow-right', 'icon--sm')}</a>
           </div>
           <div class="journal-grid">

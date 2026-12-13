@@ -461,7 +461,7 @@
               <button class="nav-link" type="button" data-mega-trigger aria-expanded="false" aria-controls="mega-menu">Shop ${A.icon('chevron-down')}</button>
               <a class="nav-link" href="about.html">About</a>
               <a class="nav-link" href="contact.html">Contact</a>
-              <a class="nav-link" href="blog.html">Journal</a>
+              <a class="nav-link" href="blog.html">Blog</a>
             </nav>
           </div>
           <a class="logo" href="index.html" aria-label="Aurelle home">Aurelle<span class="logo-dot">.</span></a>
@@ -612,7 +612,7 @@
               <h3 class="footer-col-title">About</h3>
               <div class="footer-links">
                 <a href="about.html">Our story</a>
-                <a href="blog.html">The journal</a>
+                <a href="blog.html">The blog</a>
                 <a href="account.html">Your account</a>
                 <a href="privacy.html">Privacy policy</a>
                 <a href="terms.html">Terms of service</a>
@@ -686,7 +686,7 @@
               </div>`).join('')}
             <a class="mobile-nav-link" href="shop.html?tag=new">New in ${A.icon('arrow-right', 'icon--sm')}</a>
             <a class="mobile-nav-link" href="shop.html?collection=quiet-hours">Collections ${A.icon('arrow-right', 'icon--sm')}</a>
-            <a class="mobile-nav-link" href="blog.html">Journal ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="mobile-nav-link" href="blog.html">Blog ${A.icon('arrow-right', 'icon--sm')}</a>
             <a class="mobile-nav-link" href="about.html">Our story ${A.icon('arrow-right', 'icon--sm')}</a>
           </nav>
           <div class="mobile-nav-meta">

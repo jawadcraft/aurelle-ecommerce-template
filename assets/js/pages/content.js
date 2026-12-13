@@ -197,7 +197,7 @@
     if (!isPrerendered() || A.params().get('post')) {
     host.innerHTML = `<div class="reading-progress" data-reading-progress></div>
       <div class="container article">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<a href="blog.html">Journal</a>${A.icon('chevron-right')}<span aria-current="page">${post.category}</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<a href="blog.html">Blog</a>${A.icon('chevron-right')}<span aria-current="page">${post.category}</span></nav>
         <header class="article-hero">
           <div class="article-hero-meta"><span>${post.category}</span><span>&middot;</span><span>${A.formatDate(post.date)}</span><span>&middot;</span><span>${post.readTime} read</span></div>
           <h1 class="article-hero-title">${post.title}</h1>
@@ -219,7 +219,7 @@
           </div>
         </div>
         <section class="article-related">
-          <div class="section-head"><div><span class="eyebrow">Keep reading</span><h2 class="section-head-title" style="font-size:var(--text-xl)">More from the journal.</h2></div><a class="text-btn" href="blog.html">All stories ${A.icon('arrow-right', 'icon--sm')}</a></div>
+          <div class="section-head"><div><span class="eyebrow">Keep reading</span><h2 class="section-head-title" style="font-size:var(--text-xl)">More from the blog.</h2></div><a class="text-btn" href="blog.html">All stories ${A.icon('arrow-right', 'icon--sm')}</a></div>
           <div class="blog-grid">${related.map((p, i) => blogCard(A, p, i)).join('')}</div>
         </section>
       </div>`;
@@ -235,13 +235,13 @@
       window.addEventListener('scroll', update, { passive: true });
       update();
     }
-    document.title = post.title + ' · Aurelle Journal';
+    document.title = post.title + ' · Aurelle Blog';
     const setMeta = (property, content) => {
       let el = document.querySelector(`meta[property="${property}"]`);
       if (!el) { el = document.createElement('meta'); el.setAttribute('property', property); document.head.appendChild(el); }
       el.setAttribute('content', content);
     };
-    setMeta('og:title', post.title + ' · Aurelle Journal');
+    setMeta('og:title', post.title + ' · Aurelle Blog');
     setMeta('og:description', post.excerpt);
     setMeta('og:image', 'https://jawadiftikhar-dev.github.io/aurelle-ecommerce/assets/img/social/og-default.jpg');
     setMeta('og:type', 'article');

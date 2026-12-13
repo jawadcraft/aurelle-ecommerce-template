@@ -391,7 +391,7 @@ window.AURELLE_DATA = (function () {
       slug: 'the-art-of-slower-mornings', title: 'The art of slower mornings', category: 'Rituals', date: '2026-11-24', readTime: '6 min',
       author: 'Mara Ellison', excerpt: 'A case for making the first hour of the day the least productive one.', productId: 'p12',
       content: [
-        { type: 'p', text: 'We are not short of advice about mornings. Most of it is about optimisation: the cold plunge, the journal, the inbox cleared before the sun. This is not that kind of piece.' },
+        { type: 'p', text: 'We are not short of advice about mornings. Most of it is about optimisation: the cold plunge, the blog, the inbox cleared before the sun. This is not that kind of piece.' },
         { type: 'h2', text: 'Start with the light' },
         { type: 'p', text: 'Before anything else, light. Not the overhead kind, not the blue-white of a phone. A single warm lamp, switched on by hand, is enough to tell the body that the day has started without telling it to hurry.' },
         { type: 'quote', text: 'A slow morning is not a luxury. It is a small act of ownership over the pace of the next sixteen hours.' },
@@ -447,7 +447,7 @@ window.AURELLE_DATA = (function () {
       ]
     },
     {
-      slug: 'the-case-for-buying-once', title: 'The case for buying once', category: 'Journal', date: '2026-09-10', readTime: '6 min',
+      slug: 'the-case-for-buying-once', title: 'The case for buying once', category: 'Blog', date: '2026-09-10', readTime: '6 min',
       author: 'Jonas Feld', excerpt: 'Cheap is a price. Expensive is a cost. They are not the same thing.', productId: 'p05',
       content: [
         { type: 'p', text: 'There is a particular kind of arithmetic that only shows up years later: the fifth replacement of a thing that was never quite right, versus the one thing that was.' },
