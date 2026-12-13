@@ -42,7 +42,7 @@ No installation, dependencies or build step.
 ## What is included
 
 **Commerce**
-- 24 realistic products across six categories and their subcategories, with colourways, sizes, stock, ratings, materials, warranties and real, openly licensed photography.
+- 24 realistic products across six categories and their subcategories, with colourways, sizes, stock, ratings, materials, warranties and original photography by Jawad Iftikhar.
 - Advanced shop filtering (category, subcategory, price, colour, size, rating, availability), live search, sorting, grid/list views, active-filter chips, pagination and shareable URL state.
 - Product pages with a three-scene photo gallery, hover zoom, variant pricing, size availability and size guide, delivery estimate by ZIP, accordions, review breakdown, review filters, review publishing, related products and recently viewed.
 - Cart page and slide-out bag with quantity controls, save for later, free-shipping progress, discount codes and order summary.
@@ -98,7 +98,7 @@ I can adapt Aurelle to your brand, connect payments, CMS, auth or dashboards, or
 aurelle-ecommerce/
 ├── index.html, shop.html, product.html, cart.html, checkout.html, ...
 ├── assets/
-│   ├── img/                CC0 product, collection and editorial photography
+│   ├── img/                generated product, collection and editorial photography
 │   ├── css/
 │   │   ├── base.css        design tokens, reset, typography, buttons, forms
 │   │   ├── layout.css      header, footer, drawers, modals, product cards
@@ -113,9 +113,9 @@ aurelle-ecommerce/
 ├── robots.txt
 ├── sitemap.xml
 ├── README.md
-└── CREDITS.md
+└── ASSET-LICENSES.md
 ```
 
 The CSS is organised by concern and the page JavaScript by page family. Each page ships its markup in the HTML file, including shared chrome and overlays. Shared commerce state lives in `app.js`; page scripts hydrate the existing markup, bind interactions and update only what changes (filters, cart, account, search).
 
-All photography is free-to-use and openly licensed (CC0 via Openverse / StockSnap), downloaded locally, cropped to the design ratios, colour-graded and served as responsive WebP. See `CREDITS.md` for every source and photographer. The SVG artwork generator remains in `art.js` as a graceful fallback if a photograph is ever missing.
+All photography and visual assets in `assets/img` were created by Jawad Iftikhar for this project and are served as responsive WebP. See `ASSET-LICENSES.md` for image, font, icon and trademark details. The SVG artwork generator remains in `art.js` as a graceful fallback if a photograph is ever missing.
