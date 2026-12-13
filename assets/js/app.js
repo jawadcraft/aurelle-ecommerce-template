@@ -521,8 +521,10 @@
       }
     });
     if (['shop', 'category', 'product', 'search'].includes(page)) {
-      const shopBtn = A.$('[data-mega-trigger]');
-      if (shopBtn) shopBtn.classList.add('is-active');
+      const catBtn = A.$('[data-mega-trigger="category"]');
+      const shopBtn = A.$('[data-mega-trigger="shop"]');
+      if (catBtn && page === 'category') catBtn.classList.add('is-active');
+      if (shopBtn && ['shop', 'product', 'search'].includes(page)) shopBtn.classList.add('is-active');
     }
   };
 
@@ -544,19 +546,39 @@
   };
 
   const initMega = () => {
-    const trigger = A.$('[data-mega-trigger]');
-    const mega = A.$('[data-mega]');
-    if (!trigger || !mega) return;
+    const triggers = A.$$('[data-mega-trigger]');
+    const panels = A.$$('[data-mega]');
+    if (!triggers.length || !panels.length) return;
     let closeTimer;
-    const open = () => { clearTimeout(closeTimer); mega.classList.add('is-open'); mega.setAttribute('aria-hidden', 'false'); trigger.setAttribute('aria-expanded', 'true'); };
-    const close = () => { mega.classList.remove('is-open'); mega.setAttribute('aria-hidden', 'true'); trigger.setAttribute('aria-expanded', 'false'); };
-    trigger.addEventListener('click', (e) => { e.stopPropagation(); mega.classList.contains('is-open') ? close() : open(); });
-    trigger.addEventListener('mouseenter', open);
-    trigger.addEventListener('mouseleave', () => { closeTimer = setTimeout(close, 220); });
-    mega.addEventListener('mouseenter', () => clearTimeout(closeTimer));
-    mega.addEventListener('mouseleave', () => { closeTimer = setTimeout(close, 180); });
-    document.addEventListener('click', (e) => { if (!mega.contains(e.target) && !trigger.contains(e.target)) close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    const closeAll = () => {
+      panels.forEach((p) => { p.classList.remove('is-open'); p.setAttribute('aria-hidden', 'true'); });
+      triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+    };
+    const open = (trigger) => {
+      clearTimeout(closeTimer);
+      const name = trigger.dataset.megaTrigger;
+      panels.forEach((p) => {
+        const on = p.dataset.mega === name;
+        p.classList.toggle('is-open', on);
+        p.setAttribute('aria-hidden', String(!on));
+      });
+      triggers.forEach((t) => t.setAttribute('aria-expanded', String(t === trigger)));
+    };
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (trigger.getAttribute('aria-expanded') === 'true') closeAll();
+        else open(trigger);
+      });
+      trigger.addEventListener('mouseenter', () => open(trigger));
+      trigger.addEventListener('mouseleave', () => { closeTimer = setTimeout(closeAll, 220); });
+    });
+    panels.forEach((panel) => {
+      panel.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+      panel.addEventListener('mouseleave', () => { closeTimer = setTimeout(closeAll, 180); });
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('[data-mega]') && !e.target.closest('[data-mega-trigger]')) closeAll(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
   };
 
   A.renderFooter = () => {

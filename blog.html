@@ -11,11 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400..800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/base.css?v=20261217">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261217">
-  <link rel="stylesheet" href="assets/css/pages.css?v=20261217">
-  <link rel="stylesheet" href="assets/css/account.css?v=20261217">
-  <link rel="stylesheet" href="assets/css/content.css?v=20261217">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261218">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261218">
+  <link rel="stylesheet" href="assets/css/pages.css?v=20261218">
+  <link rel="stylesheet" href="assets/css/account.css?v=20261218">
+  <link rel="stylesheet" href="assets/css/content.css?v=20261218">
   <script>try{var t=localStorage.getItem('aurelle.theme');if(t)document.documentElement.dataset.theme=JSON.parse(t);}catch(e){}</script>
   <link rel="canonical" href="https://jawadiftikhar-dev.github.io/aurelle-ecommerce/blog.html">
   <meta property="og:image" content="https://jawadiftikhar-dev.github.io/aurelle-ecommerce/assets/img/social/og-default.jpg">
@@ -44,7 +44,8 @@
           <div class="header-left">
             <button class="icon-btn header-menu" type="button" data-open-layer="mobile" aria-label="Open menu"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
             <nav class="header-nav" aria-label="Primary">
-              <button class="nav-link" type="button" data-mega-trigger="" aria-expanded="false" aria-controls="mega-menu">Shop <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+              <button class="nav-link" type="button" data-mega-trigger="category" aria-expanded="false" aria-controls="mega-category">Category <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+              <button class="nav-link" type="button" data-mega-trigger="shop" aria-expanded="false" aria-controls="mega-shop">Shop <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
               <a class="nav-link" href="about.html">About</a>
               <a class="nav-link" href="contact.html">Contact</a>
               <a class="nav-link" href="blog.html">Blog</a>
@@ -67,47 +68,70 @@
             <button class="icon-btn theme-toggle" type="button" data-theme-toggle="" aria-label="Switch to dark mode" title="Dark mode"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"></path></svg></button>
           </div>
         </div>
-        <div class="mega" id="mega-menu" data-mega="" aria-hidden="true">
-          <div class="container mega-inner">
-            <div class="mega-cats"><div>
-      <h3 class="mega-cat-title"><a href="category/audio/">Audio &amp; Tech</a></h3>
+        <div class="mega" id="mega-category" data-mega="category" aria-hidden="true">
+        <div class="container mega-inner">
+          <div class="mega-cats"><div class="mega-cat">
+      <div class="mega-cat-head"><img src="assets/img/products/p01-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/audio/">Audio & Tech</a></h3></div>
       <div class="mega-list"><a href="shop.html?category=audio&amp;sub=Headphones">Headphones</a><a href="shop.html?category=audio&amp;sub=Speakers">Speakers</a><a href="shop.html?category=audio&amp;sub=Cameras">Cameras</a></div>
-    </div><div>
-      <h3 class="mega-cat-title"><a href="category/timepieces/">Timepieces</a></h3>
+    </div><div class="mega-cat">
+      <div class="mega-cat-head"><img src="assets/img/products/p05-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/timepieces/">Timepieces</a></h3></div>
       <div class="mega-list"><a href="shop.html?category=timepieces&amp;sub=Automatic">Automatic</a><a href="shop.html?category=timepieces&amp;sub=Minimal">Minimal</a><a href="shop.html?category=timepieces&amp;sub=Sport">Sport</a></div>
-    </div><div>
-      <h3 class="mega-cat-title"><a href="category/leather/">Leather Goods</a></h3>
+    </div><div class="mega-cat">
+      <div class="mega-cat-head"><img src="assets/img/products/p08-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/leather/">Leather Goods</a></h3></div>
       <div class="mega-list"><a href="shop.html?category=leather&amp;sub=Totes">Totes</a><a href="shop.html?category=leather&amp;sub=Crossbody">Crossbody</a><a href="shop.html?category=leather&amp;sub=Wallets">Wallets</a><a href="shop.html?category=leather&amp;sub=Backpacks">Backpacks</a></div>
-    </div><div>
-      <h3 class="mega-cat-title"><a href="category/home/">Home &amp; Living</a></h3>
+    </div><div class="mega-cat">
+      <div class="mega-cat-head"><img src="assets/img/products/p12-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/home/">Home & Living</a></h3></div>
       <div class="mega-list"><a href="shop.html?category=home&amp;sub=Lighting">Lighting</a><a href="shop.html?category=home&amp;sub=Ceramics">Ceramics</a><a href="shop.html?category=home&amp;sub=Fragrance">Fragrance</a><a href="shop.html?category=home&amp;sub=Furniture">Furniture</a><a href="shop.html?category=home&amp;sub=Textiles">Textiles</a></div>
-    </div><div>
-      <h3 class="mega-cat-title"><a href="category/beauty/">Beauty &amp; Care</a></h3>
+    </div><div class="mega-cat">
+      <div class="mega-cat-head"><img src="assets/img/products/p18-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/beauty/">Beauty & Care</a></h3></div>
       <div class="mega-list"><a href="shop.html?category=beauty&amp;sub=Fragrance">Fragrance</a><a href="shop.html?category=beauty&amp;sub=Skin">Skin</a><a href="shop.html?category=beauty&amp;sub=Bath">Bath</a></div>
-    </div><div>
-      <h3 class="mega-cat-title"><a href="category/accessories/">Accessories</a></h3>
+    </div><div class="mega-cat">
+      <div class="mega-cat-head"><img src="assets/img/products/p21-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/accessories/">Accessories</a></h3></div>
       <div class="mega-list"><a href="shop.html?category=accessories&amp;sub=Eyewear">Eyewear</a><a href="shop.html?category=accessories&amp;sub=Footwear">Footwear</a><a href="shop.html?category=accessories&amp;sub=Jewelry">Jewelry</a><a href="shop.html?category=accessories&amp;sub=Desk">Desk</a></div>
     </div></div>
-            <a class="mega-feature" href="product.html?slug=margot-tote">
-              <div class="mega-feature-media"><img src="assets/img/products/p08-1.webp" alt="Margot Tote" loading="lazy"></div>
-              <span class="eyebrow">Featured object</span>
-              <span class="mega-feature-title">Margot Tote</span>
-              <span class="mega-feature-text">Carries everything, says nothing.</span>
-              <span class="text-btn">Discover <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
-            </a>
-            <div class="mega-promo">
-              <div>
-                <span class="eyebrow">The holiday edit</span>
-                <h3 class="mega-promo-title">Presents with a point of view.</h3>
-              </div>
-              <div>
-                <p class="mega-promo-code">Aurelle10 · 10% off</p>
-                <a href="shop.html?tag=deal" class="text-btn">Shop the edit <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
-              </div>
+          <a class="mega-feature" href="product.html?slug=margot-tote">
+            <div class="mega-feature-media"><img src="assets/img/products/p08-1.webp" alt="Margot Tote" loading="lazy"></div>
+            <span class="eyebrow">Featured object</span>
+            <span class="mega-feature-title">Margot Tote</span>
+            <span class="mega-feature-text">Carries everything, says nothing.</span>
+            <span class="text-btn">Discover <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
+          </a>
+          <div class="mega-promo">
+            <div><span class="eyebrow">The index</span><h3 class="mega-promo-title">Every department, in one place.</h3></div>
+            <div class="mega-direct">
+              <a class="mega-direct-link" href="shop.html">Shop all objects <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+              <a class="mega-direct-link" href="category/">Browse categories <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
             </div>
           </div>
         </div>
-      </header></div>
+      </div>
+
+      <div class="mega" id="mega-shop" data-mega="shop" aria-hidden="true">
+        <div class="container mega-inner mega-inner--shop">
+          <div class="mega-shop-links">
+            <span class="eyebrow">Shop</span>
+            <a class="mega-shop-link" href="shop.html">All objects <span>24</span></a>
+            <a class="mega-shop-link" href="shop.html?tag=new">New arrivals <span>8</span></a>
+            <a class="mega-shop-link" href="shop.html?tag=bestseller">Bestsellers</a>
+            <a class="mega-shop-link" href="shop.html?tag=deal">On sale</a>
+            <a class="mega-shop-link" href="category/">All categories</a>
+          </div>
+          <div class="mega-shop-collections">
+            <span class="eyebrow">Collections</span>
+            <a class="mega-collection" href="shop.html?collection=quiet-hours"><img src="assets/img/collections/quiet-hours.webp" alt="" loading="lazy"><span>The Quiet Hours</span></a><a class="mega-collection" href="shop.html?collection=everyday-carry"><img src="assets/img/collections/everyday-carry.webp" alt="" loading="lazy"><span>Everyday Carry</span></a><a class="mega-collection" href="shop.html?collection=sound-and-vision"><img src="assets/img/collections/sound-vision.webp" alt="" loading="lazy"><span>Sound & Vision</span></a>
+          </div>
+          <div class="mega-shop-feature">
+            <span class="eyebrow">This week</span>
+            <a class="mega-product" href="product.html?slug=sona-studio-headphones">
+              <img src="assets/img/products/p01-1.webp" alt="Sona Studio Headphones" loading="lazy">
+              <span class="mega-product-name">Sona Studio Headphones</span>
+              <span class="mega-product-price">Rs 35,862</span>
+            </a>
+            <a class="text-btn" href="shop.html">Shop everything <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+          </div>
+        </div>
+      </div>
+    </header></div>
   <main id="main" data-prerendered="true">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg><span aria-current="page">Blog</span></nav>
@@ -397,9 +421,9 @@
 
       <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
       <button class="scroll-top" type="button" data-back-to-top="" aria-label="Back to top"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"></path></svg></button></div>
-  <script src="assets/js/data.js?v=20261217" defer></script>
-  <script src="assets/js/art.js?v=20261217" defer></script>
-  <script src="assets/js/app.js?v=20261217" defer></script>
-  <script src="assets/js/pages/content.js?v=20261217" defer></script>
+  <script src="assets/js/data.js?v=20261218" defer></script>
+  <script src="assets/js/art.js?v=20261218" defer></script>
+  <script src="assets/js/app.js?v=20261218" defer></script>
+  <script src="assets/js/pages/content.js?v=20261218" defer></script>
 </body>
 </html>
