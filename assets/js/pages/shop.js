@@ -37,6 +37,18 @@
     const prerendered = document.querySelector('main').dataset.prerendered === 'true';
     const hasParams = ['category', 'sub', 'collection', 'tag', 'q', 'min', 'max', 'color', 'size', 'rating', 'available', 'sort', 'page', 'view'].some((k) => P.get(k));
 
+    /* Sanitize stale or impossible URL state so a link from an older
+       catalogue can never wipe the grid. */
+    if (!A.category(state.category)) state.category = '';
+    const activeCategory = A.category(state.category);
+    if (activeCategory && state.sub && !activeCategory.subcategories.includes(state.sub)) state.sub = '';
+    if (state.collection && !A.collection(state.collection)) state.collection = '';
+    state.colors = state.colors.filter((c) => D.products.some((p) => p.colors.some((x) => x.name === c)));
+    state.sizes = state.sizes.filter((s) => D.products.some((p) => p.sizes.includes(s)));
+    if (!['4', '4.5'].includes(state.rating)) state.rating = '';
+    if (state.min !== '' && isNaN(Number(state.min))) state.min = '';
+    if (state.max !== '' && isNaN(Number(state.max))) state.max = '';
+
     A.setCanonical(isCategoryPage
       ? (validCategory ? 'https://jawadiftikhar-dev.github.io/aurelle-ecommerce/category.html?category=' + state.category : 'https://jawadiftikhar-dev.github.io/aurelle-ecommerce/category.html')
       : 'https://jawadiftikhar-dev.github.io/aurelle-ecommerce/shop.html');
@@ -79,14 +91,14 @@
               <button class="filter-group-head" type="button" data-filter-toggle>Price ${A.icon('chevron-down')}</button>
               <div class="filter-group-body">
                 <div class="price-inputs">
-                  <input class="input" type="number" inputmode="numeric" min="0" placeholder="Min" value="${state.min}" data-price-min aria-label="Minimum price">
-                  <input class="input" type="number" inputmode="numeric" min="0" placeholder="Max" value="${state.max}" data-price-max aria-label="Maximum price">
+                  <input class="input" type="number" inputmode="numeric" min="0" placeholder="Min Rs" value="${state.min}" data-price-min aria-label="Minimum price in rupees">
+                  <input class="input" type="number" inputmode="numeric" min="0" placeholder="Max Rs" value="${state.max}" data-price-max aria-label="Maximum price in rupees">
                 </div>
                 <div class="price-presets">
-                  <button class="pill" type="button" data-price-preset="0-150">Under $150</button>
-                  <button class="pill" type="button" data-price-preset="150-400">$150–400</button>
-                  <button class="pill" type="button" data-price-preset="400-1000">$400–1,000</button>
-                  <button class="pill" type="button" data-price-preset="1000-">$1,000+</button>
+                  <button class="pill" type="button" data-price-preset="0-50000">Under Rs 50,000</button>
+                  <button class="pill" type="button" data-price-preset="50000-150000">Rs 50,000–150,000</button>
+                  <button class="pill" type="button" data-price-preset="150000-300000">Rs 150,000–300,000</button>
+                  <button class="pill" type="button" data-price-preset="300000-">Rs 300,000+</button>
                 </div>
               </div>
             </div>
@@ -180,8 +192,8 @@
         const q = state.q.toLowerCase();
         list = list.filter((p) => [p.name, p.tagline, p.description, p.subcategory, A.category(p.category).name].join(' ').toLowerCase().includes(q));
       }
-      if (state.min !== '') list = list.filter((p) => p.price >= Number(state.min));
-      if (state.max !== '') list = list.filter((p) => p.price <= Number(state.max));
+      if (state.min !== '') list = list.filter((p) => p.price * A.PKR_RATE >= Number(state.min));
+      if (state.max !== '') list = list.filter((p) => p.price * A.PKR_RATE <= Number(state.max));
       if (state.colors.length) list = list.filter((p) => p.colors.some((c) => state.colors.includes(c.name)));
       if (state.sizes.length) list = list.filter((p) => p.sizes.some((s) => state.sizes.includes(s)));
       if (state.rating) list = list.filter((p) => p.rating >= Number(state.rating));
@@ -220,7 +232,7 @@
       if (state.collection && A.collection(state.collection)) chips.push(chip(A.collection(state.collection).title, 'collection', state.collection));
       if (state.tag) chips.push(chip(state.tag === 'deal' ? 'On sale' : state.tag, 'tag', state.tag));
       if (state.q) chips.push(chip('“' + state.q + '”', 'q', state.q));
-      if (state.min || state.max) chips.push(chip('$' + (state.min || '0') + '–$' + (state.max || '∞'), 'price', 'price'));
+      if (state.min || state.max) chips.push(chip(A.pkr(state.min || 0) + ' – ' + (state.max ? A.pkr(state.max) : '∞'), 'price', 'price'));
       state.colors.forEach((c) => chips.push(chip(c, 'color', c)));
       state.sizes.forEach((s) => chips.push(chip('Size ' + s, 'size', s)));
       if (state.rating) chips.push(chip(state.rating + '? & up', 'rating', state.rating));
@@ -249,7 +261,23 @@
       grid.className = 'product-grid' + (state.view === 'list' ? ' product-grid--list' : '');
       grid.innerHTML = visible.length
         ? visible.map((p) => A.productCard(p, { list: state.view === 'list' })).join('')
-        : `<div class="shop-empty">${A.emptyState({ icon: 'search', title: 'No objects match these filters.', text: 'Try removing one filter, or start again from a category.', actions: '<button class="btn btn--primary btn--sm" type="button" data-clear-all>Clear filters</button>' + D.categories.slice(0, 3).map((c) => `<a class="btn btn--outline btn--sm" href="category.html?category=${c.id}">${c.name}</a>`).join('') })}</div>`;
+        : (() => {
+            const matchers = [];
+            if (state.category) matchers.push((p) => p.category === state.category);
+            if (state.sub) matchers.push((p) => p.subcategory === state.sub);
+            if (state.collection) { const col = A.collection(state.collection); if (col) matchers.push((p) => col.productIds.includes(p.id)); }
+            if (state.tag) matchers.push((p) => p.tags.includes(state.tag) || (state.tag === 'deal' && p.compareAt));
+            if (state.q) { const q = state.q.toLowerCase(); matchers.push((p) => [p.name, p.tagline, p.description, p.subcategory, A.category(p.category).name].join(' ').toLowerCase().includes(q)); }
+            if (state.min !== '' || state.max !== '') matchers.push((p) => p.price * A.PKR_RATE >= Number(state.min || 0) && (state.max === '' || p.price * A.PKR_RATE <= Number(state.max)));
+            if (state.colors.length) matchers.push((p) => p.colors.some((c) => state.colors.includes(c.name)));
+            if (state.sizes.length) matchers.push((p) => p.sizes.some((s) => state.sizes.includes(s)));
+            if (state.rating) matchers.push((p) => p.rating >= Number(state.rating));
+            if (state.available) matchers.push((p) => p.stock > 0);
+            const near = D.products.map((p) => ({ p, score: matchers.filter((fn) => fn(p)).length }))
+              .sort((a, b) => b.score - a.score || b.p.rating - a.p.rating)
+              .slice(0, 3).map((x) => x.p);
+            return `<div class="shop-empty">${A.emptyState({ icon: 'search', title: 'No objects match these filters.', text: 'Try removing one filter, or start again from a category.', actions: '<button class="btn btn--primary btn--sm" type="button" data-clear-all>Clear filters</button>' + D.categories.slice(0, 3).map((c) => `<a class="btn btn--outline btn--sm" href="category.html?category=${c.id}">${c.name}</a>`).join('') })}<div class="shop-empty-near"><h3 class="shop-empty-near-title">Closest matches</h3><div class="product-grid product-grid-3">${near.map((p) => A.productCard(p)).join('')}</div></div></div>`;
+          })();
       renderChips();
       renderPagination(total);
       syncURL();

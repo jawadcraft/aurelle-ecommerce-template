@@ -25,7 +25,7 @@
         image: 'assets/img/editorial/hero-quiet.webp',
         alt: 'A quiet, considered interior',
         colors: { a: '#e9dfcd', b: '#d6c0a0', ink: '#221d15', accent: '#b2502c' },
-        chips: [{ icon: 'truck', strong: 'Free', label: 'shipping over $150' }, { icon: 'shield', strong: 'Lifetime', label: 'repairs on leather' }]
+        chips: [{ icon: 'truck', strong: 'Free', label: 'shipping over Rs 41,700' }, { icon: 'shield', strong: 'Lifetime', label: 'repairs on leather' }]
       },
       {
         eyebrow: 'Sound & vision',
@@ -94,7 +94,7 @@
         </div>
       </section>`;
 
-    const tickerItems = ['Complimentary shipping over $150', '30-day returns', 'Carbon-neutral delivery', 'Lifetime repairs', 'Designed in Copenhagen', 'Secure checkout'];
+    const tickerItems = ['Complimentary shipping over Rs 41,700', '30-day returns', 'Carbon-neutral delivery', 'Lifetime repairs', 'Designed in Islamabad', 'Secure checkout'];
     const ticker = () => `<div class="ticker" aria-hidden="true"><div class="marquee"><div class="marquee-track">${tickerItems.concat(tickerItems).map((t) => `<span class="marquee-item">${t} ${A.icon('sparkles')}</span>`).join('')}</div></div></div>`;
 
     const collections = () => `
@@ -204,12 +204,12 @@
               </div>
               <div class="deal-cta">
                 <a class="btn btn--light" href="product.html?slug=${dealProduct.slug}">Shop the headphones ${A.icon('arrow-right', 'icon--sm')}</a>
-                <span class="small" style="opacity:.6">Was <s>$${dealProduct.compareAt}</s> · Now $${dealProduct.price}</span>
+                <span class="small" style="opacity:.6">Was <s>${A.money(dealProduct.compareAt)}</s> · Now ${A.money(dealProduct.price)}</span>
               </div>
             </div>
             <div class="deal-visual">
               <img src="${A.productArt(dealProduct, 0, 0)}" alt="${dealProduct.name}" loading="lazy">
-              <div class="deal-price-tag"><span>This week</span><strong>$${dealProduct.price}</strong></div>
+              <div class="deal-price-tag"><span>This week</span><strong>${A.money(dealProduct.price)}</strong></div>
             </div>
           </div>
         </div>

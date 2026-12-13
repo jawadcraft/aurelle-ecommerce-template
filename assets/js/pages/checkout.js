@@ -83,8 +83,8 @@
                     <div class="field"><label class="field-label" for="co-city">City</label><input class="input" id="co-city" name="city" autocomplete="address-level2" placeholder="City"><p class="field-error">City is required.</p></div>
                     <div class="field"><label class="field-label" for="co-state">State / region</label><input class="input" id="co-state" name="state" autocomplete="address-level1" placeholder="State / region"><p class="field-error">State or region is required.</p></div>
                     <div class="field"><label class="field-label" for="co-zip">Postal code</label><input class="input" id="co-zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="ZIP / postal code"><p class="field-error">Enter a valid postal code.</p></div>
-                    <div class="field"><label class="field-label" for="co-country">Country</label><select class="select" id="co-country" name="country" autocomplete="country-name"><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Denmark</option><option>Germany</option><option>France</option><option>Japan</option><option>Australia</option></select></div>
-                    <div class="field span-2"><label class="field-label" for="co-phone">Phone <span class="muted">(optional, for delivery updates)</span></label><input class="input" id="co-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 212 555 0148"></div>
+                    <div class="field"><label class="field-label" for="co-country">Country</label><select class="select" id="co-country" name="country" autocomplete="country-name"><option>Pakistan</option><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Denmark</option><option>Germany</option><option>France</option><option>Japan</option><option>Australia</option></select></div>
+                    <div class="field span-2"><label class="field-label" for="co-phone">Phone <span class="muted">(optional, for delivery updates)</span></label><input class="input" id="co-phone" name="phone" type="tel" autocomplete="tel" placeholder="+92 307 6987496"></div>
                   </div>
                   <label class="check" style="margin-top:16px"><input type="checkbox" checked data-billing-same><span class="check-box">${A.icon('check')}</span> Billing address is the same as shipping</label>
                   <div class="hide" data-billing-fields style="margin-top:18px">
@@ -136,8 +136,8 @@
                 <form data-step-form="3" novalidate>
                   <div class="payment-methods">
                     <label class="radio-card"><input type="radio" name="payment-method" value="card" checked><span class="radio-card-dot"></span><span><span class="ship-option-title">Credit or debit card</span><span class="ship-option-meta">Visa, Mastercard, American Express</span></span><span class="payment-mark" style="margin-left:auto">CARD</span></label>
-                    <label class="radio-card"><input type="radio" name="payment-method" value="paypal"><span class="radio-card-dot"></span><span><span class="ship-option-title">PayPal</span><span class="ship-option-meta">You will confirm in a secure window</span></span><span class="payment-mark" style="margin-left:auto">PAYPAL</span></label>
-                    <label class="radio-card"><input type="radio" name="payment-method" value="apple"><span class="radio-card-dot"></span><span><span class="ship-option-title">Apple Pay</span><span class="ship-option-meta">Fast, private checkout</span></span><span class="payment-mark" style="margin-left:auto">APPLE</span></label>
+                    <label class="radio-card"><input type="radio" name="payment-method" value="paypal"><span class="radio-card-dot"></span><span><span class="ship-option-title">Easypaisa</span><span class="ship-option-meta">You will confirm in a secure window</span></span><span class="payment-mark" style="margin-left:auto">EASYPAISA</span></label>
+                    <label class="radio-card"><input type="radio" name="payment-method" value="apple"><span class="radio-card-dot"></span><span><span class="ship-option-title">Cash on delivery</span><span class="ship-option-meta">Fast, private checkout</span></span><span class="payment-mark" style="margin-left:auto">COD</span></label>
                   </div>
 
                   <div class="payment-panel is-active" data-payment-panel="card">
@@ -154,8 +154,8 @@
                     </div>
                     <div class="notice" style="margin-top:14px">${A.icon('lock')} This is a front-end demonstration. No card details are sent anywhere or stored.</div>
                   </div>
-                  <div class="payment-panel" data-payment-panel="paypal"><div class="notice" style="margin-top:18px">${A.icon('info')} After reviewing your order you will be shown a PayPal confirmation step. No real payment is taken.</div></div>
-                  <div class="payment-panel" data-payment-panel="apple"><div class="notice" style="margin-top:18px">${A.icon('info')} Apple Pay will be confirmed after review. No real payment is taken.</div></div>
+                  <div class="payment-panel" data-payment-panel="paypal"><div class="notice" style="margin-top:18px">${A.icon('info')} After reviewing your order you will be shown a Easypaisa confirmation step. No real payment is taken.</div></div>
+                  <div class="payment-panel" data-payment-panel="apple"><div class="notice" style="margin-top:18px">${A.icon('info')} Cash on delivery will be confirmed after review. No real payment is taken.</div></div>
 
                   <div class="checkout-actions">
                     <button class="checkout-back" type="button" data-back-step="2">${A.icon('arrow-left', 'icon--sm')} Back to delivery</button>
@@ -316,7 +316,7 @@
       if (!box || !state.shipping) return;
       const s = state.shipping;
       const shipLabel = state.method === 'express' ? 'Express delivery' : state.method === 'overnight' ? 'Next business day' : 'Standard delivery';
-      const payLabel = state.payment === 'card' ? `Card ending ${state.card ? state.card.last4 : '""""'}` : state.payment === 'paypal' ? 'PayPal' : 'Apple Pay';
+      const payLabel = state.payment === 'card' ? `Card ending ${state.card ? state.card.last4 : '""""'}` : state.payment === 'paypal' ? 'Easypaisa' : 'Cash on delivery';
       box.innerHTML = `
         <div class="review-block"><div class="review-block-head"><span>Contact & shipping</span><button type="button" data-edit-step="1">Edit</button></div><div class="review-block-value">${A.escape(s.email)}<br>${A.escape(s.name)}<br>${A.escape(s.line1)}${s.line2 ? ', ' + A.escape(s.line2) : ''}<br>${A.escape(s.city)}, ${A.escape(s.region)} ${A.escape(s.postal)} · ${A.escape(s.country)}</div></div>
         <div class="review-block"><div class="review-block-head"><span>Delivery</span><button type="button" data-edit-step="2">Edit</button></div><div class="review-block-value">${shipLabel}${state.giftNote ? '<br>Gift note: “' + A.escape(state.giftNote) + '' : ''}</div></div>
@@ -339,7 +339,7 @@
         status: 'Processing',
         items: A.cart.raw().map((l) => ({ productId: l.id, qty: l.qty, color: l.color, size: l.size })),
         subtotal: t.subtotal, shipping: t.shipping, discount: t.discount, tax: t.tax, total: t.total,
-        payment: { method: state.payment === 'card' ? `Visa ending ${state.card ? state.card.last4 : '""""'}` : state.payment === 'paypal' ? 'PayPal' : 'Apple Pay' },
+        payment: { method: state.payment === 'card' ? `Visa ending ${state.card ? state.card.last4 : '""""'}` : state.payment === 'paypal' ? 'Easypaisa' : 'Cash on delivery' },
         tracking: '', carrier: 'UPS',
         address: state.shipping,
         billing: state.billing,

@@ -504,7 +504,7 @@ window.AURELLE_DATA = (function () {
       items: [{ productId: 'p08', qty: 1, color: 'Clay', size: '' }, { productId: 'p14', qty: 2, color: 'Plum', size: '' }],
       subtotal: 656, shipping: 0, discount: 0, tax: 54.12, total: 710.12,
       payment: { method: 'Visa ending 4242' }, tracking: '1Z999AA10123456784', carrier: 'UPS',
-      address: { name: 'Jordan Avery', line1: '48 Bleecker Street', line2: 'Apt 4B', city: 'New York', region: 'NY', postal: '10012', country: 'United States' },
+      address: { name: 'Jordan Avery', line1: '48 Bleecker Street', line2: 'Apt 4B', city: 'Islamabad', region: 'Islamabad Capital Territory', postal: '44000', country: 'Pakistan' },
       timeline: [
         { title: 'Order placed', date: 'Nov 18, 2026', done: true },
         { title: 'Processing', date: 'Nov 18, 2026', done: true },
@@ -518,7 +518,7 @@ window.AURELLE_DATA = (function () {
       items: [{ productId: 'p01', qty: 1, color: 'Ink', size: '' }],
       subtotal: 349, shipping: 0, discount: 34.9, tax: 26.54, total: 340.64,
       payment: { method: 'Apple Pay' }, tracking: '1Z999AA10123987652', carrier: 'UPS',
-      address: { name: 'Jordan Avery', line1: '48 Bleecker Street', line2: 'Apt 4B', city: 'New York', region: 'NY', postal: '10012', country: 'United States' },
+      address: { name: 'Jordan Avery', line1: '48 Bleecker Street', line2: 'Apt 4B', city: 'Islamabad', region: 'Islamabad Capital Territory', postal: '44000', country: 'Pakistan' },
       timeline: [
         { title: 'Order placed', date: 'Dec 2, 2026', done: true },
         { title: 'Processing', date: 'Dec 2, 2026', done: true },
@@ -532,7 +532,7 @@ window.AURELLE_DATA = (function () {
       items: [{ productId: 'p18', qty: 1, color: 'Plum', size: '' }, { productId: 'p19', qty: 1, color: 'Sage', size: '' }],
       subtotal: 217, shipping: 12, discount: 0, tax: 18.9, total: 247.9,
       payment: { method: 'Visa ending 4242' }, tracking: '', carrier: 'UPS',
-      address: { name: 'Jordan Avery', line1: '48 Bleecker Street', line2: 'Apt 4B', city: 'New York', region: 'NY', postal: '10012', country: 'United States' },
+      address: { name: 'Jordan Avery', line1: '48 Bleecker Street', line2: 'Apt 4B', city: 'Islamabad', region: 'Islamabad Capital Territory', postal: '44000', country: 'Pakistan' },
       timeline: [
         { title: 'Order placed', date: 'Dec 5, 2026', done: true },
         { title: 'Processing', date: 'Dec 5, 2026', done: true, current: true },

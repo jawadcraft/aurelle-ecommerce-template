@@ -129,11 +129,11 @@
               <button class="icon-btn" type="button" data-wishlist="${product.id}" aria-label="Save to wishlist" aria-pressed="${A.wishlist.has(product.id)}">${A.icon('heart')}</button>
               <button class="icon-btn" type="button" data-compare="${product.id}" aria-label="Add to comparison">${A.icon('compare')}</button>
               <button class="icon-btn" type="button" data-share aria-label="Share this product">${A.icon('share')}</button>
-              <span class="small muted" style="margin-left:auto;display:flex;align-items:center;gap:6px">${A.icon('package', 'icon--sm')} Free delivery over $150</span>
+              <span class="small muted" style="margin-left:auto;display:flex;align-items:center;gap:6px">${A.icon('package', 'icon--sm')} Free delivery over Rs 41,700</span>
             </div>
 
             <div class="pdp-delivery">
-              <div class="pdp-delivery-row">${A.icon('truck', 'icon--sm')} Complimentary shipping on orders over $150</div>
+              <div class="pdp-delivery-row">${A.icon('truck', 'icon--sm')} Complimentary shipping on orders over Rs 41,700</div>
               <div class="pdp-delivery-row">${A.icon('rotate-ccw', 'icon--sm')} 30-day returns, no questions</div>
               <div class="pdp-delivery-check">
                 <input class="input" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code" data-zip aria-label="ZIP code for delivery estimate">
@@ -419,7 +419,7 @@
       '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: product.description,
       brand: { '@type': 'Brand', name: 'Aurelle' }, sku: product.sku, category: cat.name,
       aggregateRating: { '@type': 'AggregateRating', ratingValue: product.rating, reviewCount: product.reviewCount },
-      offers: { '@type': 'Offer', priceCurrency: 'USD', price: product.price, availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' }
+      offers: { '@type': 'Offer', priceCurrency: 'PKR', price: Math.round(product.price * A.PKR_RATE), availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' }
     });
     document.head.appendChild(ld);
     document.title = product.name + ' · Aurelle';

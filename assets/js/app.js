@@ -16,7 +16,10 @@
   A.$ = (sel, ctx) => (ctx || document).querySelector(sel);
   A.$$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
   A.escape = (str) => String(str == null ? '' : str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  A.money = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: Math.round(n * 100) % 100 === 0 ? 0 : 2 }).format(n);
+  A.PKR_RATE = 278;
+  const pkrFormat = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 0 });
+  A.pkr = (n) => 'Rs ' + pkrFormat.format(Math.round(Number(n) || 0));
+  A.money = (usd) => A.pkr(Number(usd) * A.PKR_RATE);
   A.product = (idOrSlug) => D.products.find((p) => p.id === idOrSlug || p.slug === idOrSlug);
   A.category = (id) => D.categories.find((c) => c.id === id);
   A.collection = (id) => D.collections.find((c) => c.id === id);
@@ -308,7 +311,7 @@
     if (coupon && coupon.type === 'percent') discount = Math.round(subtotal * coupon.value) / 100;
     let shipping = o.shippingPrice !== undefined ? o.shippingPrice : (subtotal >= FREE_SHIPPING || subtotal === 0 ? 0 : 12);
     if (coupon && coupon.type === 'shipping') shipping = 0;
-    const tax = Math.round((subtotal - discount + shipping) * 0.0825 * 100) / 100;
+    const tax = Math.round((subtotal - discount + shipping) * 0.18 * 100) / 100;
     return { subtotal, discount, shipping, tax, total: Math.round((subtotal - discount + shipping + tax) * 100) / 100, coupon };
   };
 
@@ -441,7 +444,7 @@
             <button class="announcement-btn" type="button" data-announcement-next aria-label="Next announcement">${A.icon('chevron-right')}</button>
           </div>
           <div class="announcement-messages" aria-live="polite">
-            <p class="announcement-msg is-active">Complimentary shipping on orders over $150</p>
+            <p class="announcement-msg is-active">Complimentary shipping on orders over Rs 41,700</p>
             <p class="announcement-msg">The holiday edit is here &mdash; <a href="shop.html?tag=new">discover new objects</a></p>
             <p class="announcement-msg">Take 10% off with code <strong>AURELLE10</strong></p>
           </div>
@@ -695,7 +698,7 @@
               <span class="small muted">Appearance</span>
               <button class="icon-btn icon-btn--bordered" type="button" data-theme-toggle aria-label="Switch theme">${A.icon('moon')}</button>
             </div>
-            <p class="tiny muted">Complimentary shipping over $150 &middot; 30-day returns</p>
+            <p class="tiny muted">Complimentary shipping over Rs 41,700 &middot; 30-day returns</p>
           </div>
         </div>
       </div>

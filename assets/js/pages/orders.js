@@ -183,14 +183,14 @@
   function downloadInvoice(order) {
     const rows = order.items.map((it) => {
       const p = A.product(it.productId);
-      return `<tr><td>${p ? p.name : it.productId}${it.color ? ' · ' + it.color : ''}${it.size ? ' · ' + it.size : ''}</td><td>${it.qty}</td><td>$${(p ? p.price * it.qty : 0).toFixed(2)}</td></tr>`;
+      return `<tr><td>${p ? p.name : it.productId}${it.color ? ' · ' + it.color : ''}${it.size ? ' · ' + it.size : ''}</td><td>${it.qty}</td><td>${A.money(p ? p.price * it.qty : 0)}</td></tr>`;
     }).join('');
     const html = `<!doctype html><html><head><meta charset="utf-8"><title>Aurelle invoice ${order.id}</title><style>body{font-family:Georgia,serif;color:#1b1712;max-width:720px;margin:40px auto;padding:0 24px}h1{font-weight:400}table{width:100%;border-collapse:collapse;margin:24px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid #e2d9cb;font-size:14px}th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#837867}.meta{display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#4c4439}.total{text-align:right;font-size:18px;margin-top:16px}small{color:#837867}</style></head><body>
       <h1>Aurelle<span style="color:#b2502c">.</span></h1><small>Considered objects · Copenhagen · aurelle.com</small>
       <hr style="border:0;border-top:1px solid #e2d9cb;margin:24px 0">
       <div class="meta"><div><strong>Invoice</strong><br>${order.id}<br>${order.date}</div><div><strong>Billed to</strong><br>${A.escape(order.address ? order.address.name : '')}<br>${A.escape(order.email || '')}</div><div><strong>Ship to</strong><br>${order.address ? A.escape(order.address.line1) + '<br>' + A.escape(order.address.city) + ', ' + A.escape(order.address.region) + ' ' + A.escape(order.address.postal) : ''}</div></div>
       <table><thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table>
-      <div style="text-align:right;font-size:13px">Subtotal: $${order.subtotal.toFixed(2)}<br>Shipping: $${order.shipping.toFixed(2)}<br>Tax: $${(order.tax || 0).toFixed(2)}<br>${order.discount ? 'Discount: -$' + order.discount.toFixed(2) + '<br>' : ''}<span class="total">Total: $${order.total.toFixed(2)}</span></div>
+      <div style="text-align:right;font-size:13px">Subtotal: ${A.money(order.subtotal)}<br>Shipping: ${A.money(order.shipping)}<br>Tax: ${A.money(order.tax || 0)}<br>${order.discount ? 'Discount: -' + A.money(order.discount) + '<br>' : ''}<span class="total">Total: ${A.money(order.total)}</span></div>
       <p style="margin-top:36px;font-size:11px;color:#837867">Thank you for choosing Aurelle. Returns accepted within 30 days. This document is a demonstration invoice.</p>
       </body></html>`;
     const blob = new Blob([html], { type: 'text/html' });

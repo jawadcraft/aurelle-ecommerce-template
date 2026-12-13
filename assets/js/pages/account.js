@@ -13,8 +13,8 @@
     const A = window.A;
     const D = A.data;
     const defaultAddresses = [
-      { id: 'a1', label: 'Home', name: 'Jordan Avery', line1: '48 Bleecker Street', line2: 'Apt 4B', city: 'New York', region: 'NY', postal: '10012', country: 'United States', phone: '+1 212 555 0148', default: true },
-      { id: 'a2', label: 'Studio', name: 'Jordan Avery', line1: '11 Mercer Street', line2: 'Floor 3', city: 'New York', region: 'NY', postal: '10013', country: 'United States', phone: '+1 212 555 0172', default: false }
+      { id: 'a1', label: 'Home', name: 'Jordan Avery', line1: '48 Bleecker Street', line2: 'Apt 4B', city: 'Islamabad', region: 'Islamabad Capital Territory', postal: '44000', country: 'United States', phone: '+92 307 6987496', default: true },
+      { id: 'a2', label: 'Studio', name: 'Jordan Avery', line1: '11 Mercer Street', line2: 'Floor 3', city: 'Islamabad', region: 'Islamabad Capital Territory', postal: '44000', country: 'United States', phone: '+92 300 1234567', default: false }
     ];
     const state = { tab: A.params().get('tab') || 'overview', editingAddress: null };
 
@@ -157,7 +157,7 @@
               <div class="field"><label class="field-label">State / region</label><input class="input" name="region" value="${editAddr ? A.escape(editAddr.region) : ''}" placeholder="State / region"><p class="field-error">Region is required.</p></div>
               <div class="field"><label class="field-label">Postal code</label><input class="input" name="postal" value="${editAddr ? A.escape(editAddr.postal) : ''}" placeholder="Postal code"><p class="field-error">Postal code is required.</p></div>
               <div class="field"><label class="field-label">Country</label><select class="select" name="country">${['United States', 'Canada', 'United Kingdom', 'Denmark', 'Germany', 'France', 'Japan', 'Australia'].map((c) => `<option ${editAddr && editAddr.country === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
-              <div class="field span-2"><label class="field-label">Phone <span class="muted">(optional)</span></label><input class="input" name="phone" value="${editAddr ? A.escape(editAddr.phone || '') : ''}" placeholder="+1 212 555 0148"></div>
+              <div class="field span-2"><label class="field-label">Phone <span class="muted">(optional)</span></label><input class="input" name="phone" value="${editAddr ? A.escape(editAddr.phone || '') : ''}" placeholder="+92 307 6987496"></div>
             </div>
             <label class="check" style="margin-top:14px"><input type="checkbox" name="default" ${editAddr && editAddr.default ? 'checked' : ''}><span class="check-box">${A.icon('check')}</span> Make this my default address</label>
             <div class="row gap-2" style="margin-top:16px"><button class="btn btn--primary btn--sm" type="submit">Save address</button><button class="btn btn--ghost btn--sm" type="button" data-cancel-address>Cancel</button></div>
@@ -177,7 +177,7 @@
               <div class="settings-grid">
                 <div class="field"><label class="field-label">Full name</label><input class="input" name="name" value="${A.escape(u.name)}" placeholder="Your full name"><p class="field-error">Name is required.</p></div>
                 <div class="field"><label class="field-label">Email</label><input class="input" name="email" type="email" value="${A.escape(u.email)}" placeholder="you@example.com"><p class="field-error">Enter a valid email.</p></div>
-                <div class="field"><label class="field-label">Phone</label><input class="input" name="phone" type="tel" value="${A.escape(A.storage.get('phone', ''))}" placeholder="+1 212 555 0148"></div>
+                <div class="field"><label class="field-label">Phone</label><input class="input" name="phone" type="tel" value="${A.escape(A.storage.get('phone', ''))}" placeholder="+92 307 6987496"></div>
                 <div class="field"><label class="field-label">Date of birth <span class="muted">(optional)</span></label><input class="input" name="birthday" type="date" value="${A.escape(A.storage.get('birthday', ''))}"></div>
               </div>
               <button class="btn btn--primary btn--sm" type="submit" style="margin-top:14px">Save changes</button>
