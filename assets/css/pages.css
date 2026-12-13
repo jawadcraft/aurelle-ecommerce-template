@@ -696,3 +696,26 @@
   .shop-hero-title { font-size: clamp(2.6rem, 11vw, 4.2rem); }
   .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* --- Shop rail redesign & list view -------------------------------------- */
+
+.shop-rail { counter-reset: shopfilter; padding: 0 20px 16px; border: 0; border-radius: 26px; background: var(--surface-2); box-shadow: none; }
+.shop-rail-head { margin: 0 -20px; padding: 20px; border: 0; border-radius: 26px 26px 0 0; background: var(--ink); color: var(--bg); }
+.shop-rail-title { color: var(--bg); font-size: 1.4rem; }
+.shop-rail-head .text-btn { color: color-mix(in srgb, var(--bg) 72%, transparent); border-color: currentColor; }
+.shop-rail-head .icon-btn { color: var(--bg); }
+.shop-rail-head .icon-btn:hover { background: color-mix(in srgb, var(--bg) 16%, transparent); }
+.shop-filter-title { display: flex; align-items: center; gap: 8px; padding-top: 18px; font-size: 11px; letter-spacing: .12em; }
+.shop-filter-title::before { counter-increment: shopfilter; content: "0" counter(shopfilter); font-family: var(--font-display); font-size: 1rem; letter-spacing: 0; color: var(--accent); }
+.shop-rail .filter-group { padding-block: 6px 16px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
+.shop-rail .filter-group:last-of-type { border-bottom: 0; }
+.shop-rail .input { border-radius: var(--radius-pill); background: var(--surface); }
+.shop-rail .filter-swatch { width: 28px; height: 28px; }
+.shop-rail .filter-size { min-width: 42px; border-radius: var(--radius-pill); background: var(--surface); }
+.shop-rail .filter-size.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.shop-rail-foot { display: flex; gap: 8px; padding-top: 8px; }
+.shop-rail-foot .btn { flex: 1; }
+.shop-rail-foot [data-close-filters] { display: none; }
+.shop-grid.shop-grid--list { grid-template-columns: 1fr; }
+.shop-grid { overflow-anchor: none; }
+@media (max-width: 980px) { .shop-rail-foot [data-close-filters] { display: inline-flex; } }

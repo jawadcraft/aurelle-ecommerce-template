@@ -19,6 +19,7 @@
   const rail = document.querySelector('#shopFilters');
   const scrim = document.querySelector('[data-filter-scrim]');
   const perPage = 12;
+  const isCategoryPage = document.body.dataset.page === 'category';
 
   const state = {
     category: '', colors: [], sizes: [], min: null, max: null,
@@ -117,6 +118,7 @@
   };
 
   const apply = () => {
+    const scrollY = window.scrollY;
     readControls();
     const exact = cards.filter(matches);
     let display = exact.slice();
@@ -129,8 +131,11 @@
     const pages = Math.max(1, Math.ceil(display.length / perPage));
     if (state.page > pages) state.page = pages;
     const visible = display.slice((state.page - 1) * perPage, state.page * perPage);
-    display.forEach((c) => grid.appendChild(c));
-    cards.forEach((c) => { c.hidden = !visible.includes(c); });
+    const order = new Map(display.map((c, i) => [c, i]));
+    cards.forEach((c) => {
+      c.hidden = !visible.includes(c);
+      c.style.order = order.has(c) ? order.get(c) : 999;
+    });
     countEl.textContent = exact.length
       ? exact.length + ' object' + (exact.length === 1 ? '' : 's')
       : '0 exact matches · ' + visible.length + ' closest shown';
@@ -138,6 +143,7 @@
     noticeEl.textContent = notice;
     renderChips();
     renderPagination(pages);
+    if (Math.abs(window.scrollY - scrollY) > 2) window.scrollTo(0, scrollY);
   };
 
   const resetControls = () => {
@@ -184,7 +190,7 @@
       if (key === 'size') { const b = document.querySelector('[data-size-filter="' + CSS.escape(remove.dataset.value) + '"]'); if (b) { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); } }
       state.page = 1; apply(); return;
     }
-    const page = t.closest('[data-page]');
+    const page = t.closest('[data-pagination] [data-page]');
     if (page && !page.disabled) { state.page = Number(page.dataset.page); apply(); window.scrollTo({ top: grid.offsetTop - 140, behavior: 'smooth' }); return; }
     const view = t.closest('[data-view]');
     if (view) {
@@ -196,6 +202,15 @@
     if (t.closest('[data-open-filters]')) { rail.classList.add('is-open'); scrim.classList.add('is-open'); document.body.classList.add('no-scroll'); return; }
     if (t.closest('[data-close-filters]') || t.closest('[data-filter-scrim]')) { rail.classList.remove('is-open'); scrim.classList.remove('is-open'); document.body.classList.remove('no-scroll'); }
   });
+
+  if (isCategoryPage) {
+    const urlCat = new URLSearchParams(location.search).get('category');
+    const radio = urlCat ? document.querySelector('[data-filter-category][value="' + CSS.escape(urlCat) + '"]') : null;
+    if (radio) {
+      radio.checked = true;
+      document.querySelectorAll('.shop-index-link').forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === 'category.html?category=' + urlCat));
+    }
+  }
 
   apply();
 })();
