@@ -124,7 +124,7 @@ window.AURELLE_DATA = (function () {
       ]
     },
     {
-      slug: 'how-to-layer-serums', title: 'How to layer serums', category: 'Craft', date: '2026-11-12', readTime: '8 min', author: 'Jonas Feld', productId: 'p03', image: 'assets/img/editorial/journal-leather.webp',
+      slug: 'how-to-layer-serums', title: 'How to layer serums', category: 'Craft', date: '2026-11-12', readTime: '8 min', author: 'Jonas Feld', productId: 'p03', image: 'assets/img/editorial/journal-serum.webp',
       excerpt: 'What to put on first, what not to mix, and why more is usually not better.',
       content: [
         { type: 'p', text: 'Serums are the concentrated part of the routine, and the easiest place to overdo it. The order is simpler than the shelf suggests: thinnest to thickest, water before oil.' },
