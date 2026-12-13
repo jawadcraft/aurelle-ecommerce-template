@@ -152,7 +152,7 @@
       <section class="section">
         <div class="container editorial">
           <div class="editorial-visual reveal">
-            <div class="editorial-frame"><img src="assets/img/editorial/collection-quiet.webp" alt="A quiet living room styled with Aurelle objects" loading="lazy"></div>
+            <div class="editorial-frame"><img src="assets/img/collections/quiet-hours.webp" alt="A quiet living room styled with Aurelle objects" loading="lazy"></div>
             <div class="editorial-stamp"><span><strong>2016</strong>made slowly<br>ever since</span></div>
           </div>
           <div class="editorial-content reveal" data-delay="1">

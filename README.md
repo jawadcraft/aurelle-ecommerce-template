@@ -1,6 +1,6 @@
 # Aurelle
 
-A complete, premium beauty & self-care eCommerce frontend for a fictional international design house. No frameworks, no build step, no backend - just carefully structured HTML, CSS and vanilla JavaScript with a full shopping experience.
+A complete, premium eCommerce frontend for a fictional international design house. No frameworks, no build step, no backend — just carefully structured HTML, CSS and vanilla JavaScript with a full shopping experience.
 
 **Live site:** <https://jawadiftikhar-dev.github.io/aurelle-ecommerce/>  
 **Repository:** <https://github.com/jawadiftikhar-dev/aurelle-ecommerce>  
@@ -42,7 +42,7 @@ No installation, dependencies or build step.
 ## What is included
 
 **Commerce**
-- 24 beauty products across skincare, fragrance, body, masks, sun care and gift sets, with colourways, sizes, stock, ratings, ingredients, warranties and original photography by Jawad Iftikhar.
+- 24 realistic products across six categories and their subcategories, with colourways, sizes, stock, ratings, materials, warranties and real, openly licensed photography.
 - Advanced shop filtering (category, subcategory, price, colour, size, rating, availability), live search, sorting, grid/list views, active-filter chips, pagination and shareable URL state.
 - Product pages with a three-scene photo gallery, hover zoom, variant pricing, size availability and size guide, delivery estimate by ZIP, accordions, review breakdown, review filters, review publishing, related products and recently viewed.
 - Cart page and slide-out bag with quantity controls, save for later, free-shipping progress, discount codes and order summary.
@@ -113,9 +113,9 @@ aurelle-ecommerce/
 ├── robots.txt
 ├── sitemap.xml
 ├── README.md
-└── ASSET-LICENSES.md
+└── CREDITS.md
 ```
 
 The CSS is organised by concern and the page JavaScript by page family. Each page ships its markup in the HTML file, including shared chrome and overlays. Shared commerce state lives in `app.js`; page scripts hydrate the existing markup, bind interactions and update only what changes (filters, cart, account, search).
 
-All photography and visual assets in `assets/img` were created by Jawad Iftikhar for this project and are served as responsive WebP. See `ASSET-LICENSES.md` for image, font, icon and trademark details. The SVG artwork generator remains in `art.js` as a graceful fallback if a photograph is ever missing.
+All photography is free-to-use and openly licensed (CC0 via Openverse / StockSnap), downloaded locally, cropped to the design ratios, colour-graded and served as responsive WebP. See `CREDITS.md` for every source and photographer. The SVG artwork generator remains in `art.js` as a graceful fallback if a photograph is ever missing.
