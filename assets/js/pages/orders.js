@@ -29,8 +29,8 @@
       const p = A.product(it.productId);
       if (!p) return '';
       return `<div class="order-item">
-        <a class="order-item-media" href="product.html?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}"></a>
-        <div><p class="order-item-name"><a href="product.html?slug=${p.slug}">${A.escape(p.name)}</a></p><p class="order-item-meta">${A.escape(it.color || '')}${it.size ? ' · Size ' + A.escape(it.size) : ''} · Qty ${it.qty}</p></div>
+        <a class="order-item-media" href="product/?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}"></a>
+        <div><p class="order-item-name"><a href="product/?slug=${p.slug}">${A.escape(p.name)}</a></p><p class="order-item-meta">${A.escape(it.color || '')}${it.size ? ' · Size ' + A.escape(it.size) : ''} · Qty ${it.qty}</p></div>
         <div><p class="order-item-price">${A.money(p.price * it.qty)}</p><p class="order-item-qty">${A.money(p.price)} each</p></div>
       </div>`;
     }).join('')}
@@ -53,7 +53,7 @@
     const prerendered = document.querySelector('main').dataset.prerendered === 'true';
     if (!prerendered) {
     host.innerHTML = `<div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<span aria-current="page">Track an order</span></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<span aria-current="page">Track an order</span></nav>
       <div class="track-hero page-hero">
         <span class="eyebrow">Where is it?</span>
         <h1 class="page-hero-title">Track your <em>order.</em></h1>
@@ -67,9 +67,9 @@
         <div data-track-result aria-live="polite"></div>
       </div>
       <div class="shipping-grid" style="max-width:820px;margin:20px auto 60px">
-        <a class="shipping-card" href="shipping.html"><span class="shipping-card-icon">${A.icon('truck')}</span><p class="shipping-card-title">Delivery options</p><p class="shipping-card-text">Timings, regions and carbon-neutral shipping.</p></a>
-        <a class="shipping-card" href="returns.html"><span class="shipping-card-icon">${A.icon('rotate-ccw')}</span><p class="shipping-card-title">Returns</p><p class="shipping-card-text">Thirty days, prepaid label, no questions.</p></a>
-        <a class="shipping-card" href="contact.html"><span class="shipping-card-icon">${A.icon('help')}</span><p class="shipping-card-title">Need a hand?</p><p class="shipping-card-text">A real person, usually within a day.</p></a>
+        <a class="shipping-card" href="shipping/"><span class="shipping-card-icon">${A.icon('truck')}</span><p class="shipping-card-title">Delivery options</p><p class="shipping-card-text">Timings, regions and carbon-neutral shipping.</p></a>
+        <a class="shipping-card" href="returns/"><span class="shipping-card-icon">${A.icon('rotate-ccw')}</span><p class="shipping-card-title">Returns</p><p class="shipping-card-text">Thirty days, prepaid label, no questions.</p></a>
+        <a class="shipping-card" href="contact/"><span class="shipping-card-icon">${A.icon('help')}</span><p class="shipping-card-title">Need a hand?</p><p class="shipping-card-text">A real person, usually within a day.</p></a>
       </div>
     </div>`;
     } else if (orderParam) {
@@ -92,7 +92,7 @@
       const order = A.orders.find(orderId);
       const result = A.$('[data-track-result]', host);
       if (!order || String(order.email).toLowerCase() !== email.toLowerCase()) {
-        result.innerHTML = `<div class="notice notice--danger" style="margin-top:20px;text-align:left">${A.icon('alert-circle')} We could not match that order number and email. Check both and try again, or <a class="underline-link" href="contact.html">contact us</a>.</div>`;
+        result.innerHTML = `<div class="notice notice--danger" style="margin-top:20px;text-align:left">${A.icon('alert-circle')} We could not match that order number and email. Check both and try again, or <a class="underline-link" href="contact/">contact us</a>.</div>`;
         return;
       }
       const current = (order.timeline || []).find((s) => s.current) || (order.timeline || []).filter((s) => s.done).slice(-1)[0] || { title: order.status, date: A.formatDate(order.date) };
@@ -103,7 +103,7 @@
           <span class="track-status-badge">${A.escape(order.status)}</span>
         </div>
         <div class="account-card">
-          <div class="account-card-head"><h2 class="account-card-title">${order.id}</h2><a class="small underline-link" href="order-details.html?order=${order.id}">Full details</a></div>
+          <div class="account-card-head"><h2 class="account-card-title">${order.id}</h2><a class="small underline-link" href="order-details/?order=${order.id}">Full details</a></div>
           ${timeline(order)}
         </div>
         <div class="account-card">
@@ -124,14 +124,14 @@
 
     if (!order) {
       if (!prerendered || orderId) host.innerHTML = `<div class="container section">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<a href="account.html">Account</a>${A.icon('chevron-right')}<span aria-current="page">Order</span></nav>
-        ${A.emptyState({ icon: 'package', title: 'That order is not here.', text: 'Check your order number, or look it up with the email you used at checkout.', actions: '<a class="btn btn--primary" href="order-tracking.html">Track an order</a><a class="btn btn--outline" href="account.html">Your account</a>' })}
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<a href="account/">Account</a>${A.icon('chevron-right')}<span aria-current="page">Order</span></nav>
+        ${A.emptyState({ icon: 'package', title: 'That order is not here.', text: 'Check your order number, or look it up with the email you used at checkout.', actions: '<a class="btn btn--primary" href="order-tracking/">Track an order</a><a class="btn btn--outline" href="account/">Your account</a>' })}
       </div>`;
       return;
     }
 
     host.innerHTML = `<div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<a href="account.html">Account</a>${A.icon('chevron-right')}<span aria-current="page">${order.id}</span></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<a href="account/">Account</a>${A.icon('chevron-right')}<span aria-current="page">${order.id}</span></nav>
       ${success ? `<div class="order-confirm">
         <div class="order-confirm-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></div>
         <span class="eyebrow">Order placed</span>
@@ -142,7 +142,7 @@
           <div><span>Total</span><strong>${A.money(order.total)}</strong></div>
           <div><span>Delivery</span><strong>3–5 business days</strong></div>
         </div>
-        <div class="order-confirm-actions"><a class="btn btn--primary" href="shop.html">Keep looking</a><a class="btn btn--outline" href="account.html">View account</a></div>
+        <div class="order-confirm-actions"><a class="btn btn--primary" href="shop/">Keep looking</a><a class="btn btn--outline" href="account/">View account</a></div>
       </div>
       <hr class="divider divider--spaced">` : ''}
       <div class="order-head">
@@ -150,7 +150,7 @@
         <div class="order-head-actions">
           <button class="btn btn--outline btn--sm" type="button" data-invoice="${order.id}">${A.icon('package', 'icon--sm')} Invoice</button>
           <button class="btn btn--outline btn--sm" type="button" data-order-reorder="${order.id}">${A.icon('refresh', 'icon--sm')} Buy again</button>
-          <a class="btn btn--primary btn--sm" href="order-tracking.html?order=${order.id}">Track order</a>
+          <a class="btn btn--primary btn--sm" href="order-tracking/?order=${order.id}">Track order</a>
         </div>
       </div>
       <div class="order-detail">
@@ -165,7 +165,7 @@
         <aside class="order-detail-aside">
           <div class="order-info-card"><p class="order-info-card-title">Shipping address</p><p class="order-info-card-value">${address(order.address)}</p></div>
           <div class="order-info-card"><p class="order-info-card-title">Payment</p><p class="order-info-card-value">${A.escape(order.payment ? order.payment.method : 'Card')}</p></div>
-          <div class="order-info-card"><p class="order-info-card-title">Need help?</p><p class="order-info-card-value small muted">Questions about this order? We are a small team and answer quickly.</p><div class="row gap-2" style="margin-top:10px"><a class="btn btn--outline btn--sm" href="contact.html">Contact</a><a class="btn btn--ghost btn--sm" href="returns.html">Return</a></div></div>
+          <div class="order-info-card"><p class="order-info-card-title">Need help?</p><p class="order-info-card-value small muted">Questions about this order? We are a small team and answer quickly.</p><div class="row gap-2" style="margin-top:10px"><a class="btn btn--outline btn--sm" href="contact/">Contact</a><a class="btn btn--ghost btn--sm" href="returns/">Return</a></div></div>
         </aside>
       </div>
     </div>`;

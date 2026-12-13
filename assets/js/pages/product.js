@@ -67,9 +67,9 @@
     host.innerHTML = `
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>${A.icon('chevron-right')}
+          <a href="./">Home</a>${A.icon('chevron-right')}
           <a href="category/?category=${cat.id}">${cat.name}</a>${A.icon('chevron-right')}
-          <a href="shop.html?category=${cat.id}&sub=${encodeURIComponent(product.subcategory)}">${product.subcategory}</a>${A.icon('chevron-right')}
+          <a href="shop/?category=${cat.id}&sub=${encodeURIComponent(product.subcategory)}">${product.subcategory}</a>${A.icon('chevron-right')}
           <span aria-current="page">${product.name}</span>
         </nav>
 
@@ -159,7 +159,7 @@
               </div>
               <div class="accordion-item">
                 <button class="accordion-trigger" type="button" data-accordion-trigger aria-expanded="false">Shipping &amp; returns <span class="accordion-icon"></span></button>
-                <div class="accordion-panel"><div><div class="accordion-content"><p>In-stock orders placed before 2pm ship the same business day. Standard delivery is 3–5 business days; express is 1–2.</p><p>Thirty-day returns on unused items in original packaging. Made-to-order pieces are exchange only. <a class="underline-link" href="returns.html">Read the full policy</a>.</p></div></div></div>
+                <div class="accordion-panel"><div><div class="accordion-content"><p>In-stock orders placed before 2pm ship the same business day. Standard delivery is 3–5 business days; express is 1–2.</p><p>Thirty-day returns on unused items in original packaging. Made-to-order pieces are exchange only. <a class="underline-link" href="returns/">Read the full policy</a>.</p></div></div></div>
               </div>
             </div>
           </div>
@@ -243,7 +243,7 @@
       const add = t.closest('[data-pdp-add]');
       if (add) { A.cart.add(product.id, { color: colorObj().name, size: state.size, qty: state.qty }); return; }
       const buyNow = t.closest('[data-pdp-buy-now]');
-      if (buyNow) { A.cart.add(product.id, { color: colorObj().name, size: state.size, qty: state.qty }); setTimeout(() => { window.location.href = 'checkout.html'; }, 250); return; }
+      if (buyNow) { A.cart.add(product.id, { color: colorObj().name, size: state.size, qty: state.qty }); setTimeout(() => { A.go('checkout/'); }, 250); return; }
       const zipBtn = t.closest('[data-zip-check]');
       if (zipBtn) {
         const input = A.$('[data-zip]', host);
@@ -432,7 +432,7 @@
     setMeta('og:description', product.tagline);
     setMeta('og:image', 'https://jawadiftikhar-dev.github.io/aurelle-ecommerce/assets/img/social/og-default.jpg');
     setMeta('og:type', 'product');
-    A.setCanonical('https://jawadiftikhar-dev.github.io/aurelle-ecommerce/product.html?slug=' + product.slug);
+    A.setCanonical('https://jawadiftikhar-dev.github.io/aurelle-ecommerce/product/?slug=' + product.slug);
 
     if (!canUsePrerender) renderReviews();
   }

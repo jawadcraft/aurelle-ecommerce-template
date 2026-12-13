@@ -58,7 +58,7 @@
       A.user.set({ name, email: email.value.trim(), joined: '2026' });
       A.toast('Welcome back, ' + name.split(' ')[0] + '.');
       const next = A.params().get('next');
-      setTimeout(() => { window.location.href = next || 'account.html'; }, 350);
+      setTimeout(() => { A.go(next || 'account/'); }, 350);
     });
 
     const registerForm = A.$('[data-auth-form="register"]');
@@ -79,7 +79,7 @@
       if (checks.includes(false)) return;
       A.user.set({ name: name.value.trim(), email: email.value.trim(), joined: '2026' });
       A.toast('Your account is ready. Welcome to Aurelle.');
-      setTimeout(() => { window.location.href = 'account.html'; }, 350);
+      setTimeout(() => { A.go('account/'); }, 350);
     });
 
     const forgotForm = A.$('[data-auth-form="forgot-email"]');

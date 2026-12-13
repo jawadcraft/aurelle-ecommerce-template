@@ -63,7 +63,7 @@
           <div class="contact-success-icon">${A.icon('check-circle', 'icon--xl')}</div>
           <h2 class="contact-success-title">Thank you, ${A.escape(name)}.</h2>
           <p class="contact-success-text">Your note is with our care team. We answer within one business day, usually sooner. Reference <strong>${ref}</strong>.</p>
-          <div class="row center gap-2" style="margin-top:18px"><a class="btn btn--primary btn--sm" href="faq.html">Read the FAQ</a><a class="btn btn--outline btn--sm" href="index.html">Back home</a></div>
+          <div class="row center gap-2" style="margin-top:18px"><a class="btn btn--primary btn--sm" href="faq/">Read the FAQ</a><a class="btn btn--outline btn--sm" href="./">Back home</a></div>
         </div>`;
       }
       A.toast('Message sent. We will be in touch.');
@@ -111,7 +111,7 @@
         </div>`;
       }).join('');
 
-      list.innerHTML = groups || A.emptyState({ icon: 'help', title: 'No answers match that.', text: 'Try a different word, or ask us directly.', actions: '<a class="btn btn--primary btn--sm" href="contact.html">Contact us</a><button class="btn btn--outline btn--sm" type="button" data-faq-reset>Clear search</button>' });
+      list.innerHTML = groups || A.emptyState({ icon: 'help', title: 'No answers match that.', text: 'Try a different word, or ask us directly.', actions: '<a class="btn btn--primary btn--sm" href="contact/">Contact us</a><button class="btn btn--outline btn--sm" type="button" data-faq-reset>Clear search</button>' });
     };
 
     nav.addEventListener('click', (e) => {
@@ -129,7 +129,7 @@
 
   function blogCard(A, post, index) {
     const p = A.product(post.productId);
-    return `<a class="blog-card reveal" href="blog-post.html?post=${post.slug}">
+    return `<a class="blog-card reveal" href="blog-post/?post=${post.slug}">
       <div class="blog-card-media"><img src="${post.image || A.productArt(p, index % p.colors.length, 2)}" alt="" loading="lazy"></div>
       <div class="blog-card-meta"><span>${post.category}</span><span>&middot;</span><span>${A.formatDate(post.date)}</span><span>&middot;</span><span>${post.readTime} read</span></div>
       <h3 class="blog-card-title">${post.title}</h3>
@@ -151,7 +151,7 @@
     const render = () => {
       const featured = posts[0];
       const p = A.product(featured.productId);
-      feature.innerHTML = `<a class="blog-feature" href="blog-post.html?post=${featured.slug}">
+      feature.innerHTML = `<a class="blog-feature" href="blog-post/?post=${featured.slug}">
         <div class="blog-feature-media"><img src="${featured.image || A.productArt(p, 0, 2)}" alt="" loading="lazy"></div>
         <div>
           <div class="blog-feature-meta"><span>Featured story</span><span>&middot;</span><span>${featured.readTime} read</span></div>
@@ -197,7 +197,7 @@
     if (!isPrerendered() || A.params().get('post')) {
     host.innerHTML = `<div class="reading-progress" data-reading-progress></div>
       <div class="container article">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<a href="blog.html">Blog</a>${A.icon('chevron-right')}<span aria-current="page">${post.category}</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<a href="blog/">Blog</a>${A.icon('chevron-right')}<span aria-current="page">${post.category}</span></nav>
         <header class="article-hero">
           <div class="article-hero-meta"><span>${post.category}</span><span>&middot;</span><span>${A.formatDate(post.date)}</span><span>&middot;</span><span>${post.readTime} read</span></div>
           <h1 class="article-hero-title">${post.title}</h1>
@@ -219,7 +219,7 @@
           </div>
         </div>
         <section class="article-related">
-          <div class="section-head"><div><span class="eyebrow">Keep reading</span><h2 class="section-head-title" style="font-size:var(--text-xl)">More from the blog.</h2></div><a class="text-btn" href="blog.html">All stories ${A.icon('arrow-right', 'icon--sm')}</a></div>
+          <div class="section-head"><div><span class="eyebrow">Keep reading</span><h2 class="section-head-title" style="font-size:var(--text-xl)">More from the blog.</h2></div><a class="text-btn" href="blog/">All stories ${A.icon('arrow-right', 'icon--sm')}</a></div>
           <div class="blog-grid">${related.map((p, i) => blogCard(A, p, i)).join('')}</div>
         </section>
       </div>`;
@@ -245,7 +245,7 @@
     setMeta('og:description', post.excerpt);
     setMeta('og:image', 'https://jawadiftikhar-dev.github.io/aurelle-ecommerce/assets/img/social/og-default.jpg');
     setMeta('og:type', 'article');
-    A.setCanonical('https://jawadiftikhar-dev.github.io/aurelle-ecommerce/blog-post.html?post=' + post.slug);
+    A.setCanonical('https://jawadiftikhar-dev.github.io/aurelle-ecommerce/blog-post/?post=' + post.slug);
     const ld = document.createElement('script');
     ld.type = 'application/ld+json';
     ld.textContent = JSON.stringify({
@@ -300,7 +300,7 @@
     if (form) form.addEventListener('submit', (e) => {
       e.preventDefault();
       const q = form.querySelector('input').value.trim();
-      if (q) window.location.href = 'search.html?q=' + encodeURIComponent(q);
+      if (q) A.go('search/?q=' + encodeURIComponent(q));
     });
   }
 })();

@@ -58,6 +58,8 @@
     link.href = href;
   };
 
+  A.go = (path) => { window.location.href = new URL(path, document.baseURI).href; };
+
   /* --- Persistence & events ------------------------------------------------ */
 
   const PREFIX = 'aurelle.';
@@ -227,7 +229,7 @@
         A.toast(product.name + ' removed from your wishlist', { type: 'info' });
       } else {
         wishlist.push(id);
-        A.toast(product.name + ' saved to your wishlist', { action: { label: 'View wishlist', onClick: () => { window.location.href = 'wishlist.html'; } } });
+        A.toast(product.name + ' saved to your wishlist', { action: { label: 'View wishlist', onClick: () => { A.go('wishlist/'); } } });
       }
       saveWish();
       A.emit('wishlist:change', { count: wishlist.length });
@@ -252,7 +254,7 @@
       } else {
         if (compare.length >= 4) { A.toast('You can compare up to four objects at a time', { type: 'error' }); return; }
         compare.push(id);
-        A.toast(product.name + ' added to comparison', { action: { label: 'Compare', onClick: () => { window.location.href = 'compare.html'; } } });
+        A.toast(product.name + ' added to comparison', { action: { label: 'Compare', onClick: () => { A.go('compare/'); } } });
       }
       saveCompare();
       A.emit('compare:change', { count: compare.length });
@@ -430,7 +432,7 @@
 
   const categoryLinks = () => D.categories.map((c) => `<div>
       <h3 class="mega-cat-title"><a href="category/?category=${c.id}">${c.name}</a></h3>
-      <div class="mega-list">${c.subcategories.map((s) => `<a href="shop.html?category=${c.id}&sub=${encodeURIComponent(s)}">${s}</a>`).join('')}</div>
+      <div class="mega-list">${c.subcategories.map((s) => `<a href="shop/?category=${c.id}&sub=${encodeURIComponent(s)}">${s}</a>`).join('')}</div>
     </div>`).join('');
 
   A.renderHeader = () => {
@@ -447,7 +449,7 @@
           </div>
           <div class="announcement-messages" aria-live="polite">
             <p class="announcement-msg is-active">Complimentary shipping on orders over Rs 41,700</p>
-            <p class="announcement-msg">The holiday edit is here &mdash; <a href="shop.html?tag=new">discover new objects</a></p>
+            <p class="announcement-msg">The holiday edit is here &mdash; <a href="shop/?tag=new">discover new objects</a></p>
             <p class="announcement-msg">Take 10% off with code <strong>AURELLE10</strong></p>
           </div>
           <button class="announcement-btn announcement-close" type="button" data-announcement-close aria-label="Dismiss announcement">${A.icon('close')}</button>
@@ -459,18 +461,18 @@
             <button class="icon-btn header-menu" type="button" data-open-layer="mobile" aria-label="Open menu">${A.icon('menu')}</button>
             <nav class="header-nav" aria-label="Primary">
               <button class="nav-link" type="button" data-mega-trigger aria-expanded="false" aria-controls="mega-menu">Shop ${A.icon('chevron-down')}</button>
-              <a class="nav-link" href="about.html">About</a>
-              <a class="nav-link" href="contact.html">Contact</a>
-              <a class="nav-link" href="blog.html">Blog</a>
+              <a class="nav-link" href="about/">About</a>
+              <a class="nav-link" href="contact/">Contact</a>
+              <a class="nav-link" href="blog/">Blog</a>
             </nav>
           </div>
-          <a class="logo" href="index.html" aria-label="Aurelle home">Aurelle<span class="logo-dot">.</span></a>
+          <a class="logo" href="./" aria-label="Aurelle home">Aurelle<span class="logo-dot">.</span></a>
           <div class="header-right">
             <button class="icon-btn" type="button" data-open-layer="search" aria-label="Search">
               <span class="header-search-label">${A.icon('search')}</span>
             </button>
-            <a class="icon-btn header-action" href="account.html" aria-label="Account">${A.icon('user')}</a>
-            <a class="icon-btn header-action" href="wishlist.html" aria-label="Wishlist">
+            <a class="icon-btn header-action" href="account/" aria-label="Account">${A.icon('user')}</a>
+            <a class="icon-btn header-action" href="wishlist/" aria-label="Wishlist">
               ${A.icon('heart')}<span class="header-count" data-wishlist-count data-count="0">0</span>
             </a>
             <button class="icon-btn header-action" type="button" data-open-layer="cart" aria-label="Open shopping bag">
@@ -482,7 +484,7 @@
         <div class="mega" id="mega-menu" data-mega aria-hidden="true">
           <div class="container mega-inner">
             <div class="mega-cats">${categoryLinks()}</div>
-            <a class="mega-feature" href="product.html?slug=${featured.slug}">
+            <a class="mega-feature" href="product/?slug=${featured.slug}">
               <div class="mega-feature-media"><img src="${A.productArt(featured, 0, 0)}" alt="${A.escape(featured.name)}" loading="lazy"></div>
               <span class="eyebrow">Featured object</span>
               <span class="mega-feature-title">${featured.name}</span>
@@ -496,7 +498,7 @@
               </div>
               <div>
                 <p class="mega-promo-code">Aurelle10 &middot; 10% off</p>
-                <a href="shop.html?tag=deal" class="text-btn">Shop the edit ${A.icon('arrow-right', 'icon--sm')}</a>
+                <a href="shop/?tag=deal" class="text-btn">Shop the edit ${A.icon('arrow-right', 'icon--sm')}</a>
               </div>
             </div>
           </div>
@@ -511,7 +513,7 @@
 
   const markActiveNav = () => {
     const page = A.page();
-    const current = window.location.pathname.split('/').pop() || 'index.html';
+    const current = window.location.pathname.split('/').pop() || './';
     A.$$('.header-nav .nav-link').forEach((link) => {
       const href = link.getAttribute('href');
       if (!href || href.startsWith('http')) return;
@@ -598,12 +600,12 @@
                 <input class="newsletter-input" type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email">
                 <button class="newsletter-submit" type="submit" aria-label="Subscribe">${A.icon('arrow-right')}</button>
               </div>
-              <p class="newsletter-hint">By subscribing you agree to our <a href="privacy.html">Privacy Policy</a>. Unsubscribe any time.</p>
+              <p class="newsletter-hint">By subscribing you agree to our <a href="privacy/">Privacy Policy</a>. Unsubscribe any time.</p>
             </form>
           </div>
           <div class="footer-main">
             <div class="footer-brand">
-              <a class="logo" href="index.html">Aurelle<span class="logo-dot">.</span></a>
+              <a class="logo" href="./">Aurelle<span class="logo-dot">.</span></a>
               <p class="footer-brand-text">Considered objects for the everyday. Designed in Copenhagen, made with people who care about the details.</p>
               <div class="footer-badges">
                 <span class="footer-badge">${A.icon('leaf', 'icon--sm')} Carbon neutral delivery</span>
@@ -613,41 +615,41 @@
             <div>
               <h3 class="footer-col-title">Shop</h3>
               <div class="footer-links">
-                <a href="shop.html">All objects</a>
-                <a href="shop.html?tag=new">New arrivals</a>
-                <a href="shop.html?tag=bestseller">Bestsellers</a>
-                <a href="shop.html?tag=deal">The holiday edit</a>
+                <a href="shop/">All objects</a>
+                <a href="shop/?tag=new">New arrivals</a>
+                <a href="shop/?tag=bestseller">Bestsellers</a>
+                <a href="shop/?tag=deal">The holiday edit</a>
                 <a href="category/home/">Home &amp; living</a>
               </div>
             </div>
             <div>
               <h3 class="footer-col-title">Help</h3>
               <div class="footer-links">
-                <a href="faq.html">FAQ</a>
-                <a href="shipping.html">Shipping</a>
-                <a href="returns.html">Returns</a>
-                <a href="order-tracking.html">Track an order</a>
-                <a href="contact.html">Contact us</a>
+                <a href="faq/">FAQ</a>
+                <a href="shipping/">Shipping</a>
+                <a href="returns/">Returns</a>
+                <a href="order-tracking/">Track an order</a>
+                <a href="contact/">Contact us</a>
               </div>
             </div>
             <div>
               <h3 class="footer-col-title">About</h3>
               <div class="footer-links">
-                <a href="about.html">Our story</a>
-                <a href="blog.html">The blog</a>
-                <a href="account.html">Your account</a>
-                <a href="privacy.html">Privacy policy</a>
-                <a href="terms.html">Terms of service</a>
+                <a href="about/">Our story</a>
+                <a href="blog/">The blog</a>
+                <a href="account/">Your account</a>
+                <a href="privacy/">Privacy policy</a>
+                <a href="terms/">Terms of service</a>
               </div>
             </div>
           </div>
           <div class="footer-bottom">
             <p>&copy; 2026 Aurelle Objects. All rights reserved.</p>
             <div class="footer-bottom-links">
-              <a href="privacy.html">Privacy</a>
-              <a href="terms.html">Terms</a>
-              <a href="shipping.html">Shipping</a>
-              <a href="returns.html">Returns</a>
+              <a href="privacy/">Privacy</a>
+              <a href="terms/">Terms</a>
+              <a href="shipping/">Shipping</a>
+              <a href="returns/">Returns</a>
             </div>
             <div class="payment-marks" aria-label="Accepted payment methods">
               <span class="payment-mark">VISA</span>
@@ -693,7 +695,7 @@
 
       <div class="drawer drawer--left" data-layer="mobile" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
         <div class="drawer-head">
-          <a class="logo" href="index.html">Aurelle<span class="logo-dot">.</span></a>
+          <a class="logo" href="./">Aurelle<span class="logo-dot">.</span></a>
           <button class="icon-btn" type="button" data-close-layer="mobile" aria-label="Close menu">${A.icon('close')}</button>
         </div>
         <div class="drawer-body">
@@ -703,19 +705,19 @@
                 <button class="mobile-nav-link" type="button" data-mobile-group="${c.id}">${c.name} ${A.icon('chevron-down', 'icon--sm')}</button>
                 <div class="mobile-nav-sub mobile-nav-group" data-mobile-group-panel="${c.id}">
                   <a href="category/?category=${c.id}">All ${c.name.toLowerCase()}</a>
-                  ${c.subcategories.map((s) => `<a href="shop.html?category=${c.id}&sub=${encodeURIComponent(s)}">${s}</a>`).join('')}
+                  ${c.subcategories.map((s) => `<a href="shop/?category=${c.id}&sub=${encodeURIComponent(s)}">${s}</a>`).join('')}
                 </div>
               </div>`).join('')}
-            <a class="mobile-nav-link" href="shop.html?tag=new">New in ${A.icon('arrow-right', 'icon--sm')}</a>
-            <a class="mobile-nav-link" href="shop.html?collection=quiet-hours">Collections ${A.icon('arrow-right', 'icon--sm')}</a>
-            <a class="mobile-nav-link" href="blog.html">Blog ${A.icon('arrow-right', 'icon--sm')}</a>
-            <a class="mobile-nav-link" href="about.html">Our story ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="mobile-nav-link" href="shop/?tag=new">New in ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="mobile-nav-link" href="shop/?collection=quiet-hours">Collections ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="mobile-nav-link" href="blog/">Blog ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="mobile-nav-link" href="about/">Our story ${A.icon('arrow-right', 'icon--sm')}</a>
           </nav>
           <div class="mobile-nav-meta">
-            <a href="account.html">${A.icon('user', 'icon--sm')} Account</a>
-            <a href="wishlist.html">${A.icon('heart', 'icon--sm')} Wishlist</a>
-            <a href="order-tracking.html">${A.icon('package', 'icon--sm')} Track an order</a>
-            <a href="contact.html">${A.icon('help', 'icon--sm')} Help &amp; contact</a>
+            <a href="account/">${A.icon('user', 'icon--sm')} Account</a>
+            <a href="wishlist/">${A.icon('heart', 'icon--sm')} Wishlist</a>
+            <a href="order-tracking/">${A.icon('package', 'icon--sm')} Track an order</a>
+            <a href="contact/">${A.icon('help', 'icon--sm')} Help &amp; contact</a>
           </div>
           <div class="mobile-nav-footer">
             <div class="row">
@@ -755,7 +757,7 @@
     if (searchForm) searchForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const q = searchInput ? searchInput.value.trim() : '';
-      if (q) window.location.href = 'search.html?q=' + encodeURIComponent(q);
+      if (q) A.go('search/?q=' + encodeURIComponent(q));
     });
     A.$$('[data-mobile-group]').forEach((btn) => btn.addEventListener('click', () => {
       const panel = A.$(`[data-mobile-group-panel="${btn.dataset.mobileGroup}"]`);
@@ -782,8 +784,8 @@
     if (!q) {
       const history = getHistory();
       host.innerHTML = `
-        ${history.length ? `<div><div class="search-block-title"><span class="eyebrow">Recent searches</span><button class="text-btn tiny" type="button" data-clear-search-history>Clear</button></div><div class="search-chips">${history.map((h) => `<a class="pill" href="search.html?q=${encodeURIComponent(h)}">${A.icon('clock', 'icon--sm')}${A.escape(h)}</a>`).join('')}</div></div>` : ''}
-        <div><div class="search-block-title"><span class="eyebrow">Trending now</span></div><div class="search-chips">${D.searchTrends.map((t) => `<a class="pill" href="search.html?q=${encodeURIComponent(t)}">${A.escape(t)}</a>`).join('')}</div></div>
+        ${history.length ? `<div><div class="search-block-title"><span class="eyebrow">Recent searches</span><button class="text-btn tiny" type="button" data-clear-search-history>Clear</button></div><div class="search-chips">${history.map((h) => `<a class="pill" href="search/?q=${encodeURIComponent(h)}">${A.icon('clock', 'icon--sm')}${A.escape(h)}</a>`).join('')}</div></div>` : ''}
+        <div><div class="search-block-title"><span class="eyebrow">Trending now</span></div><div class="search-chips">${D.searchTrends.map((t) => `<a class="pill" href="search/?q=${encodeURIComponent(t)}">${A.escape(t)}</a>`).join('')}</div></div>
         <div><div class="search-block-title"><span class="eyebrow">Browse categories</span></div><div class="search-cats">${D.categories.map((c) => `<a class="search-cat" href="category/?category=${c.id}"><span>${c.name}</span>${A.icon('arrow-right', 'icon--sm')}</a>`).join('')}</div></div>`;
       const clear = host.querySelector('[data-clear-search-history]');
       if (clear) clear.addEventListener('click', () => { A.storage.remove('searchHistory'); renderSearchSuggest(''); });
@@ -796,7 +798,7 @@
     const cats = D.categories.filter((c) => [c.name, c.tagline].join(' ').toLowerCase().includes(q)).slice(0, 4);
     host.innerHTML = `
       ${products.length ? `<div><div class="search-block-title"><span class="eyebrow">Objects</span><span class="tiny muted">${products.length} suggestion${products.length > 1 ? 's' : ''}</span></div><div class="search-results">${products.map((p) => `
-        <a class="search-result" href="product.html?slug=${p.slug}" data-search-result>
+        <a class="search-result" href="product/?slug=${p.slug}" data-search-result>
           <span class="search-result-media"><img src="${A.productArt(p, 0, 0)}" alt="" loading="lazy"></span>
           <span class="search-result-body"><span class="search-result-name">${A.escape(p.name)}</span><span class="search-result-meta">${A.category(p.category).name} &middot; ${p.subcategory}</span></span>
           <span class="search-result-price">${A.money(p.price)}</span>
@@ -804,7 +806,7 @@
         </a>`).join('')}</div></div>` : ''}
       ${cats.length ? `<div><div class="search-block-title"><span class="eyebrow">Categories</span></div><div class="search-cats">${cats.map((c) => `<a class="search-cat" href="category/?category=${c.id}"><span>${c.name}</span>${A.icon('arrow-right', 'icon--sm')}</a>`).join('')}</div></div>` : ''}
       ${!products.length && !cats.length ? `<div class="search-empty">No objects match &ldquo;${A.escape(query)}&rdquo;. Try a material, a colour or a category.</div>` : ''}
-      <a class="text-btn" href="search.html?q=${encodeURIComponent(query)}">See all results for &ldquo;${A.escape(query)}&rdquo; ${A.icon('arrow-right', 'icon--sm')}</a>`;
+      <a class="text-btn" href="search/?q=${encodeURIComponent(query)}">See all results for &ldquo;${A.escape(query)}&rdquo; ${A.icon('arrow-right', 'icon--sm')}</a>`;
     A.$$('[data-search-result]', host).forEach((link) => link.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
@@ -832,9 +834,9 @@
         <span class="empty-icon">${A.icon('bag', 'icon--xl')}</span>
         <h3 class="empty-title">Your bag is quiet.</h3>
         <p class="empty-text">Good things take a little looking. Start with the pieces everyone comes back for.</p>
-        <div class="empty-actions"><a class="btn btn--primary btn--sm" href="shop.html">Explore the shop ${A.icon('arrow-right', 'icon--sm')}</a></div>
+        <div class="empty-actions"><a class="btn btn--primary btn--sm" href="shop/">Explore the shop ${A.icon('arrow-right', 'icon--sm')}</a></div>
       </div>`;
-      foot.innerHTML = `<div class="cart-totals"><div class="cart-totals-row"><span>Subtotal</span><span>${A.money(0)}</span></div></div><a class="btn btn--outline btn--block" href="wishlist.html">View your wishlist</a>`;
+      foot.innerHTML = `<div class="cart-totals"><div class="cart-totals-row"><span>Subtotal</span><span>${A.money(0)}</span></div></div><a class="btn btn--outline btn--block" href="wishlist/">View your wishlist</a>`;
       return;
     }
     const remaining = Math.max(0, FREE_SHIPPING - A.cart.subtotal());
@@ -846,9 +848,9 @@
       </div>
       <div>${lines.map((l) => `
         <div class="cart-line">
-          <a class="cart-line-media" href="product.html?slug=${l.product.slug}"><img src="${A.productArt(l.product, Math.max(0, l.product.colors.findIndex((c) => c.name === l.color)), 0)}" alt="${A.escape(l.product.name)}"></a>
+          <a class="cart-line-media" href="product/?slug=${l.product.slug}"><img src="${A.productArt(l.product, Math.max(0, l.product.colors.findIndex((c) => c.name === l.color)), 0)}" alt="${A.escape(l.product.name)}"></a>
           <div>
-            <p class="cart-line-name"><a href="product.html?slug=${l.product.slug}">${A.escape(l.product.name)}</a></p>
+            <p class="cart-line-name"><a href="product/?slug=${l.product.slug}">${A.escape(l.product.name)}</a></p>
             <p class="cart-line-variant">${A.escape(l.color)}${l.size ? ' &middot; Size ' + A.escape(l.size) : ''}</p>
             <div class="cart-line-bottom">
               <div class="qty">
@@ -866,7 +868,7 @@
         <p class="cart-upsell-title">Often added together</p>
         ${[A.product('p14'), A.product('p10')].map((p) => `
           <div class="cart-upsell-item">
-            <a class="cart-upsell-media" href="product.html?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="" loading="lazy"></a>
+            <a class="cart-upsell-media" href="product/?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="" loading="lazy"></a>
             <div><p class="cart-upsell-name">${p.name}</p><p class="cart-upsell-price">${A.money(p.price)}</p></div>
             <button class="btn btn--outline btn--sm cart-upsell-add" type="button" data-cart-quick-add="${p.id}">Add</button>
           </div>`).join('')}
@@ -879,8 +881,8 @@
         <div class="cart-totals-row"><span>Shipping</span><span>${totals.shipping === 0 ? 'Complimentary' : A.money(totals.shipping)}</span></div>
         <div class="cart-totals-row cart-totals-row--total"><span>Estimated total</span><span>${A.money(totals.total)}</span></div>
       </div>
-      <a class="btn btn--primary btn--block" href="checkout.html">Checkout ${A.icon('arrow-right', 'icon--sm')}</a>
-      <a class="btn btn--ghost btn--block" href="cart.html" style="margin-top:6px">View bag</a>
+      <a class="btn btn--primary btn--block" href="checkout/">Checkout ${A.icon('arrow-right', 'icon--sm')}</a>
+      <a class="btn btn--ghost btn--block" href="cart/" style="margin-top:6px">View bag</a>
       <p class="cart-drawer-note">Taxes calculated at checkout &middot; Secure payment</p>`;
   };
 
@@ -895,19 +897,19 @@
     if (count) count.textContent = '(' + items.length + ')';
     if (!items.length) {
       body.innerHTML = `<div class="drawer-empty">${A.icon('heart', 'icon--xl')}<p class="drawer-empty-title">Nothing saved yet.</p><p class="drawer-empty-text">Tap the heart on an object and it will wait here.</p></div>`;
-      foot.innerHTML = `<a class="btn btn--outline btn--block" href="shop.html">Explore objects</a>`;
+      foot.innerHTML = `<a class="btn btn--outline btn--block" href="shop/">Explore objects</a>`;
       return;
     }
     body.innerHTML = items.map((p) => `<div class="drawer-line">
-      <a class="drawer-line-media" href="product.html?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}" loading="lazy"></a>
+      <a class="drawer-line-media" href="product/?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}" loading="lazy"></a>
       <div class="drawer-line-body">
-        <p class="drawer-line-name"><a href="product.html?slug=${p.slug}">${A.escape(p.name)}</a></p>
+        <p class="drawer-line-name"><a href="product/?slug=${p.slug}">${A.escape(p.name)}</a></p>
         <p class="drawer-line-meta">${A.category(p.category).name} &middot; ${A.money(p.price)}</p>
-        <div class="row gap-2"><button class="btn btn--outline btn--sm" type="button" data-cart-quick-add="${p.id}">Add to bag</button><a class="text-btn tiny" href="product.html?slug=${p.slug}">View</a></div>
+        <div class="row gap-2"><button class="btn btn--outline btn--sm" type="button" data-cart-quick-add="${p.id}">Add to bag</button><a class="text-btn tiny" href="product/?slug=${p.slug}">View</a></div>
       </div>
       <button class="drawer-line-remove" type="button" data-wishlist="${p.id}" aria-label="Remove ${A.escape(p.name)} from wishlist">${A.icon('close', 'icon--sm')}</button>
     </div>`).join('');
-    foot.innerHTML = `<a class="btn btn--primary btn--block" href="wishlist.html">View full wishlist</a>`;
+    foot.innerHTML = `<a class="btn btn--primary btn--block" href="wishlist/">View full wishlist</a>`;
   };
 
   A.renderCompareDrawer = () => {
@@ -919,19 +921,19 @@
     if (count) count.textContent = '(' + items.length + '/4)';
     if (!items.length) {
       body.innerHTML = `<div class="drawer-empty">${A.icon('compare', 'icon--xl')}<p class="drawer-empty-title">Nothing to compare yet.</p><p class="drawer-empty-text">Add two or more objects and we will lay the details side by side.</p></div>`;
-      foot.innerHTML = `<a class="btn btn--outline btn--block" href="shop.html">Explore objects</a>`;
+      foot.innerHTML = `<a class="btn btn--outline btn--block" href="shop/">Explore objects</a>`;
       return;
     }
     body.innerHTML = items.map((p) => `<div class="drawer-line">
-      <a class="drawer-line-media" href="product.html?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}" loading="lazy"></a>
+      <a class="drawer-line-media" href="product/?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}" loading="lazy"></a>
       <div class="drawer-line-body">
-        <p class="drawer-line-name"><a href="product.html?slug=${p.slug}">${A.escape(p.name)}</a></p>
+        <p class="drawer-line-name"><a href="product/?slug=${p.slug}">${A.escape(p.name)}</a></p>
         <p class="drawer-line-meta">${A.category(p.category).name} &middot; ${A.money(p.price)}</p>
-        <div class="row gap-2"><a class="text-btn tiny" href="product.html?slug=${p.slug}">View</a></div>
+        <div class="row gap-2"><a class="text-btn tiny" href="product/?slug=${p.slug}">View</a></div>
       </div>
       <button class="drawer-line-remove" type="button" data-compare="${p.id}" aria-label="Remove ${A.escape(p.name)} from comparison">${A.icon('close', 'icon--sm')}</button>
     </div>`).join('');
-    foot.innerHTML = `<a class="btn btn--primary btn--block" href="compare.html">Compare objects</a>`;
+    foot.innerHTML = `<a class="btn btn--primary btn--block" href="compare/">Compare objects</a>`;
   };
 
   /* --- Quick view ---------------------------------------------------------- */
@@ -974,7 +976,7 @@
             <div class="qty"><button class="qty-btn" type="button" data-qv-qty="-1" aria-label="Decrease quantity">${A.icon('minus', 'icon--sm')}</button><span class="qty-value">${qvState.qty}</span><button class="qty-btn" type="button" data-qv-qty="1" aria-label="Increase quantity">${A.icon('plus', 'icon--sm')}</button></div>
             <button class="btn btn--primary" type="button" data-qv-add>Add</button>
           </div>
-          <a class="text-btn" href="product.html?slug=${p.slug}">View full details ${A.icon('arrow-right', 'icon--sm')}</a>
+          <a class="text-btn" href="product/?slug=${p.slug}">View full details ${A.icon('arrow-right', 'icon--sm')}</a>
         </div>
       </div>`;
   };
@@ -990,7 +992,7 @@
     const saleBadge = p.compareAt ? `<span class="badge badge--sale">Save ${Math.round((1 - p.price / p.compareAt) * 100)}%</span>` : '';
     return `<article class="product-card ${o.list ? 'product-card--list' : ''} ${o.reveal ? 'reveal' : ''}" data-product-card="${p.id}">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=${p.slug}" aria-label="View ${A.escape(p.name)}"></a>
+        <a class="product-card-link" href="product/?slug=${p.slug}" aria-label="View ${A.escape(p.name)}"></a>
         <img class="product-card-img product-card-img--main" src="${mainImg.src}" ${mainImg.srcset ? `srcset="${mainImg.srcset}" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw"` : ''} alt="${A.escape(p.name)}" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="${altImg.src}" ${altImg.srcset ? `srcset="${altImg.srcset}" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw"` : ''} alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges">${p.badge ? `<span class="badge ${p.compareAt ? 'badge--sale' : p.tags.includes('new') ? 'badge--new' : ''}">${A.escape(p.badge)}</span>` : ''}${saleBadge}</div>
@@ -1003,7 +1005,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>${cat.name}</span><span class="rating">${A.icon('star', 'icon--sm')} ${p.rating}</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=${p.slug}">${A.escape(p.name)}</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=${p.slug}">${A.escape(p.name)}</a></h3>
         ${o.list ? `<p class="product-card-desc">${A.escape(p.description)}</p>` : ''}
         <div class="product-card-bottom">
           <div class="product-card-price ${p.compareAt ? 'product-card-price--sale' : ''}"><span>${A.money(p.price)}</span>${p.compareAt ? `<s>${A.money(p.compareAt)}</s>` : ''}</div>

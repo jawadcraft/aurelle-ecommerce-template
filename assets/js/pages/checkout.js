@@ -19,7 +19,7 @@
           <span class="eyebrow">Secure checkout</span>
           <h1 class="page-hero-title">Nothing in <em>the bag.</em></h1>
         </div>
-        ${A.emptyState({ icon: 'bag', title: 'There is nothing to check out.', text: 'Add an object or two to your bag and we will meet you back here.', actions: '<a class="btn btn--primary" href="shop.html">Explore the shop</a><a class="btn btn--outline" href="wishlist.html">View wishlist</a>' })}
+        ${A.emptyState({ icon: 'bag', title: 'There is nothing to check out.', text: 'Add an object or two to your bag and we will meet you back here.', actions: '<a class="btn btn--primary" href="shop/">Explore the shop</a><a class="btn btn--outline" href="wishlist/">View wishlist</a>' })}
       </div>`;
       return;
     }
@@ -53,7 +53,7 @@
 
     host.innerHTML = `
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<a href="cart.html">Bag</a>${A.icon('chevron-right')}<span aria-current="page">Checkout</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<a href="cart/">Bag</a>${A.icon('chevron-right')}<span aria-current="page">Checkout</span></nav>
         <div class="page-hero page-hero--left" style="padding-bottom:20px">
           <span class="eyebrow">Secure checkout</span>
           <h1 class="page-hero-title">Almost <em>yours.</em></h1>
@@ -96,7 +96,7 @@
                     </div>
                   </div>
                   <div class="checkout-actions">
-                    <a class="checkout-back" href="cart.html">${A.icon('arrow-left', 'icon--sm')} Back to bag</a>
+                    <a class="checkout-back" href="cart/">${A.icon('arrow-left', 'icon--sm')} Back to bag</a>
                     <button class="btn btn--primary" type="submit">Continue to delivery ${A.icon('arrow-right', 'icon--sm')}</button>
                   </div>
                 </form>
@@ -171,7 +171,7 @@
               </div>
               <div class="checkout-step-body">
                 <div data-review-blocks></div>
-                <label class="check" style="margin:18px 0"><input type="checkbox" data-terms><span class="check-box">${A.icon('check')}</span> I agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</label>
+                <label class="check" style="margin:18px 0"><input type="checkbox" data-terms><span class="check-box">${A.icon('check')}</span> I agree to the <a href="terms/">Terms of Service</a> and <a href="privacy/">Privacy Policy</a>.</label>
                 <button class="btn btn--primary btn--lg btn--block" type="button" data-place-order>Place order</button>
                 <p class="tiny muted" style="text-align:center;margin-top:10px">${A.icon('lock', 'icon--sm')} Encrypted and secure · 30-day returns</p>
               </div>
@@ -179,7 +179,7 @@
           </div>
 
           <aside class="checkout-summary" aria-label="Order summary">
-            <div class="family-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 class="summary-title" style="margin:0">In your bag</h2><a class="small underline-link" href="cart.html">Edit</a></div>
+            <div class="family-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 class="summary-title" style="margin:0">In your bag</h2><a class="small underline-link" href="cart/">Edit</a></div>
             <div class="checkout-summary-list">
               ${lines.map((l) => `<div class="checkout-item">
                 <div class="checkout-item-media"><img src="${A.productArt(l.product, Math.max(0, l.product.colors.findIndex((c) => c.name === l.color)), 0)}" alt="${A.escape(l.product.name)}"><span class="checkout-item-qty">${l.qty}</span></div>
@@ -353,7 +353,7 @@
       A.orders.add(order);
       A.cart.clear();
       A.coupon.clear();
-      window.location.href = 'order-details.html?order=' + encodeURIComponent(orderId) + '&success=1';
+      A.go('order-details/?order=' + encodeURIComponent(orderId) + '&success=1');
     };
 
     host.addEventListener('submit', (e) => {

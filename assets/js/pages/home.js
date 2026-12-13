@@ -19,7 +19,7 @@
         eyebrow: 'Autumn / Winter 2026',
         title: 'Objects for <em>slower</em> living.',
         text: 'A considered edit of furniture, light and small rituals for the hours that belong to you.',
-        primary: { label: 'Shop the collection', href: 'shop.html?collection=quiet-hours' },
+        primary: { label: 'Shop the collection', href: 'shop/?collection=quiet-hours' },
         secondary: { label: 'Explore home', href: 'category/home/' },
         productId: 'p15',
         image: 'assets/img/editorial/hero-quiet.webp',
@@ -32,7 +32,7 @@
         title: 'Hear the <em>detail.</em>',
         text: 'Studio-grade audio and field cameras, tuned for people who notice the difference.',
         primary: { label: 'Shop audio & tech', href: 'category/audio/' },
-        secondary: { label: 'The Sona headphones', href: 'product.html?slug=sona-studio-headphones' },
+        secondary: { label: 'The Sona headphones', href: 'product/?slug=sona-studio-headphones' },
         productId: 'p01',
         image: 'assets/img/editorial/hero-audio.webp',
         alt: 'Listening with Aurelle headphones',
@@ -43,8 +43,8 @@
         eyebrow: 'The quiet hours',
         title: 'A room that <em>exhales.</em>',
         text: 'Warm light, soft texture and ceramics with nothing to prove. The end-of-day collection.',
-        primary: { label: 'Shop the edit', href: 'shop.html?collection=quiet-hours' },
-        secondary: { label: 'Discover Aurelle', href: 'about.html' },
+        primary: { label: 'Shop the edit', href: 'shop/?collection=quiet-hours' },
+        secondary: { label: 'Discover Aurelle', href: 'about/' },
         productId: 'p12',
         image: 'assets/img/editorial/hero-home.webp',
         alt: 'A warmly lit living space',
@@ -106,11 +106,11 @@
               <h2 class="section-head-title">Three ways to <em class="serif italic">begin.</em></h2>
               <p class="section-head-sub">Small collections with a long point of view. Start with a room, a routine or an object you will carry every day.</p>
             </div>
-            <a class="text-btn" href="shop.html">All collections ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="text-btn" href="shop/">All collections ${A.icon('arrow-right', 'icon--sm')}</a>
           </div>
           <div class="collections">
             ${D.collections.map((c, i) => `
-              <a class="collection-card ${i === 0 ? 'collection-card--wide' : ''} reveal" data-delay="${i}" href="shop.html?collection=${c.id}" style="--collection-bg:${c.bg};--collection-ink:${c.ink}">
+              <a class="collection-card ${i === 0 ? 'collection-card--wide' : ''} reveal" data-delay="${i}" href="shop/?collection=${c.id}" style="--collection-bg:${c.bg};--collection-ink:${c.ink}">
                 <div class="collection-card-top"><span class="eyebrow" style="color:inherit;opacity:.55">${c.eyebrow}</span><span class="collection-card-index">0${i + 1}</span></div>
                 <div class="collection-card-art"><img src="${c.image || A.productArt(A.product(c.featured), 0, 0)}" alt="" loading="lazy"></div>
                 <div>
@@ -144,7 +144,7 @@
           ${tabPanel('new', true)}
           ${tabPanel('best', false)}
           ${tabPanel('trend', false)}
-          <div class="row center" style="margin-top:36px"><a class="btn btn--outline" href="shop.html">Browse all objects ${A.icon('arrow-right', 'icon--sm')}</a></div>
+          <div class="row center" style="margin-top:36px"><a class="btn btn--outline" href="shop/">Browse all objects ${A.icon('arrow-right', 'icon--sm')}</a></div>
         </div>
       </section>`;
 
@@ -164,7 +164,7 @@
               <div class="editorial-stat"><strong>9</strong><span>Partner workshops</span></div>
               <div class="editorial-stat"><strong>10 yr</strong><span>Repair promise</span></div>
             </div>
-            <a class="text-btn" href="about.html" style="margin-top:24px">Read our story ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="text-btn" href="about/" style="margin-top:24px">Read our story ${A.icon('arrow-right', 'icon--sm')}</a>
           </div>
         </div>
       </section>`;
@@ -179,7 +179,7 @@
               <h2 class="editorial-banner-title">A room that <em>exhales.</em></h2>
               <p class="editorial-banner-text">Warm light, soft texture and ceramics with nothing to prove. Six objects for the end of the day.</p>
               <div class="editorial-banner-actions">
-                <a class="btn btn--light" href="shop.html?collection=quiet-hours">Shop the collection ${A.icon('arrow-right', 'icon--sm')}</a>
+                <a class="btn btn--light" href="shop/?collection=quiet-hours">Shop the collection ${A.icon('arrow-right', 'icon--sm')}</a>
                 <a class="btn btn--on-photo" href="category/home/">Browse home</a>
               </div>
             </div>
@@ -203,7 +203,7 @@
                 <div class="countdown-cell"><div class="countdown-num" data-secs>00</div><div class="countdown-label">Secs</div></div>
               </div>
               <div class="deal-cta">
-                <a class="btn btn--light" href="product.html?slug=${dealProduct.slug}">Shop the headphones ${A.icon('arrow-right', 'icon--sm')}</a>
+                <a class="btn btn--light" href="product/?slug=${dealProduct.slug}">Shop the headphones ${A.icon('arrow-right', 'icon--sm')}</a>
                 <span class="small" style="opacity:.6">Was <s>${A.money(dealProduct.compareAt)}</s> · Now ${A.money(dealProduct.price)}</span>
               </div>
             </div>
@@ -248,12 +248,12 @@
         <div class="container">
           <div class="section-head reveal">
             <div><span class="eyebrow">The blog</span><h2 class="section-head-title">Notes on living <em class="serif italic">well.</em></h2></div>
-            <a class="text-btn" href="blog.html">All stories ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="text-btn" href="blog/">All stories ${A.icon('arrow-right', 'icon--sm')}</a>
           </div>
           <div class="journal-grid">
             ${D.posts.slice(0, 3).map((post, i) => {
               const p = A.product(post.productId);
-              return `<a class="journal-card reveal" data-delay="${i}" href="blog-post.html?post=${post.slug}">
+              return `<a class="journal-card reveal" data-delay="${i}" href="blog-post/?post=${post.slug}">
                 <div class="journal-card-media"><img src="${post.image || A.productArt(p, i % p.colors.length, 2)}" alt="" loading="lazy"></div>
                 <div class="journal-card-meta"><span>${post.category}</span><span>&middot;</span><span>${post.readTime} read</span></div>
                 <h3 class="journal-card-title">${post.title}</h3>
@@ -276,7 +276,7 @@
                 <input class="newsletter-input" type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email">
                 <button class="newsletter-submit" type="submit" aria-label="Subscribe">${A.icon('arrow-right')}</button>
               </div>
-              <p class="newsletter-hint">By subscribing you agree to our <a href="privacy.html">Privacy Policy</a>. Unsubscribe any time.</p>
+              <p class="newsletter-hint">By subscribing you agree to our <a href="privacy/">Privacy Policy</a>. Unsubscribe any time.</p>
             </form>
           </div>
         </div>

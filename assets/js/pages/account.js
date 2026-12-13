@@ -24,7 +24,7 @@
           <span class="account-signin-icon">${A.icon('user', 'icon--xl')}</span>
           <h1 class="account-signin-title">Your account, when you are ready.</h1>
           <p class="account-signin-text">Sign in to see orders, addresses, saved objects and settings. The demo accepts any valid email and an 8+ character password.</p>
-          <div class="row gap-2 wrap center"><a class="btn btn--primary" href="login.html?next=account.html">Sign in</a><a class="btn btn--outline" href="register.html">Create an account</a></div>
+          <div class="row gap-2 wrap center"><a class="btn btn--primary" href="login/?next=account/">Sign in</a><a class="btn btn--outline" href="register/">Create an account</a></div>
         </div>
       </div>`;
       return;
@@ -50,7 +50,7 @@
       const allOrders = orders();
       const wishlistItems = A.wishlist.items();
       host.innerHTML = `<div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<span aria-current="page">Account</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<span aria-current="page">Account</span></nav>
         <div class="account">
           <aside class="account-side">
             <div class="account-user"><span class="account-avatar">${initials()}</span><div><p class="account-user-name">${A.escape(u.name)}</p><p class="account-user-email">${A.escape(u.email)}</p></div></div>
@@ -62,8 +62,8 @@
           <div class="account-main">
             <div class="account-head">
               <div><span class="eyebrow">${state.tab === 'overview' ? 'Good to see you' : 'Your account'}</span><h1 class="account-head-title">${state.tab === 'overview' ? 'Hello, ' + A.escape(u.name.split(' ')[0]) + '.' : tabs.find((t) => t.id === state.tab).label}</h1><p class="account-head-sub">${state.tab === 'overview' ? 'A quiet place for the things you have bought, saved and are waiting for.' : 'Manage the details that make checkout faster.'}</p></div>
-              ${state.tab === 'orders' ? `<a class="btn btn--outline btn--sm" href="order-tracking.html">Track an order</a>` : ''}
-              ${state.tab === 'wishlist' ? `<a class="btn btn--outline btn--sm" href="wishlist.html">Open wishlist</a>` : ''}
+              ${state.tab === 'orders' ? `<a class="btn btn--outline btn--sm" href="order-tracking/">Track an order</a>` : ''}
+              ${state.tab === 'wishlist' ? `<a class="btn btn--outline btn--sm" href="wishlist/">Open wishlist</a>` : ''}
             </div>
             <div class="account-panel is-active" data-account-panel>
               ${panel(state.tab, { u, addresses, notifications, allOrders, wishlistItems })}
@@ -90,12 +90,12 @@
             <div class="account-stat"><strong>${allOrders.reduce((s, o) => s + Math.round(o.total), 0).toLocaleString()}</strong><span>Circle points</span></div>
           </div>
           ${latest ? `<div class="account-card">
-            <div class="account-card-head"><h2 class="account-card-title">Latest order</h2><a class="small underline-link" href="order-details.html?order=${latest.id}">View details</a></div>
+            <div class="account-card-head"><h2 class="account-card-title">Latest order</h2><a class="small underline-link" href="order-details/?order=${latest.id}">View details</a></div>
             <div class="order-row">
               <div class="order-row-media">${latest.items.slice(0, 3).map((it) => { const p = A.product(it.productId); return p ? `<img src="${A.productArt(p, 0, 0)}" alt="">` : ''; }).join('')}</div>
               <div><p class="order-row-id">${latest.id}</p><p class="order-row-meta">${A.formatDate(latest.date)} · ${latest.items.reduce((s, i) => s + i.qty, 0)} items</p><p class="status ${statusClass(latest.status)}" style="margin-top:4px">${latest.status}</p></div>
               <p class="order-row-price">${A.money(latest.total)}</p>
-              <div class="order-row-actions"><a class="btn btn--outline btn--sm" href="order-details.html?order=${latest.id}">View</a><a class="btn btn--outline btn--sm" href="order-tracking.html">Track</a></div>
+              <div class="order-row-actions"><a class="btn btn--outline btn--sm" href="order-details/?order=${latest.id}">View</a><a class="btn btn--outline btn--sm" href="order-tracking/">Track</a></div>
             </div>
           </div>` : ''}
           <div class="address-grid">
@@ -113,7 +113,7 @@
             </div>
           </div>
           <section class="section section--tight" style="padding-bottom:0">
-            <div class="section-head"><div><span class="eyebrow">Picked for you</span><h2 class="section-head-title" style="font-size:var(--text-xl)">Because you have good taste.</h2></div><a class="text-btn" href="shop.html">Shop all ${A.icon('arrow-right', 'icon--sm')}</a></div>
+            <div class="section-head"><div><span class="eyebrow">Picked for you</span><h2 class="section-head-title" style="font-size:var(--text-xl)">Because you have good taste.</h2></div><a class="text-btn" href="shop/">Shop all ${A.icon('arrow-right', 'icon--sm')}</a></div>
             <div class="product-grid product-grid--3">${D.products.filter((p) => p.tags.includes('bestseller')).slice(0, 3).map((p) => A.productCard(p)).join('')}</div>
           </section>`;
       }
@@ -125,12 +125,12 @@
             <div><p class="order-row-id">${o.id}</p><p class="order-row-meta">${A.formatDate(o.date)} · ${o.items.reduce((s, i) => s + i.qty, 0)} items · ${A.money(o.total)}</p><p class="status ${statusClass(o.status)}" style="margin-top:4px">${o.status}</p></div>
             <p class="order-row-price">${A.money(o.total)}</p>
             <div class="order-row-actions">
-              <a class="btn btn--outline btn--sm" href="order-details.html?order=${o.id}">Details</a>
-              ${o.status !== 'Delivered' ? '<a class="btn btn--outline btn--sm" href="order-tracking.html">Track</a>' : ''}
+              <a class="btn btn--outline btn--sm" href="order-details/?order=${o.id}">Details</a>
+              ${o.status !== 'Delivered' ? '<a class="btn btn--outline btn--sm" href="order-tracking/">Track</a>' : ''}
               <button class="btn btn--outline btn--sm" type="button" data-reorder="${o.id}">Buy again</button>
             </div>
           </div>`).join('')}
-        </div>` : A.emptyState({ icon: 'package', title: 'No orders yet.', text: 'When you order something it will appear here, with tracking and easy reordering.', actions: '<a class="btn btn--primary" href="shop.html">Start shopping</a>' });
+        </div>` : A.emptyState({ icon: 'package', title: 'No orders yet.', text: 'When you order something it will appear here, with tracking and easy reordering.', actions: '<a class="btn btn--primary" href="shop/">Start shopping</a>' });
       }
 
       if (tab === 'addresses') {
@@ -166,7 +166,7 @@
       }
 
       if (tab === 'wishlist') {
-        return wishlistItems.length ? `<div class="product-grid product-grid--3">${wishlistItems.map((p) => A.productCard(p)).join('')}</div>` : A.emptyState({ icon: 'heart', title: 'Nothing saved yet.', text: 'Tap the heart on an object and it will appear here.', actions: '<a class="btn btn--primary" href="shop.html">Browse objects</a>' });
+        return wishlistItems.length ? `<div class="product-grid product-grid--3">${wishlistItems.map((p) => A.productCard(p)).join('')}</div>` : A.emptyState({ icon: 'heart', title: 'Nothing saved yet.', text: 'Tap the heart on an object and it will appear here.', actions: '<a class="btn btn--primary" href="shop/">Browse objects</a>' });
       }
 
       if (tab === 'settings') {
@@ -214,7 +214,7 @@
       const t = e.target;
       const tab = t.closest('[data-account-tab]');
       if (tab) { state.tab = tab.dataset.accountTab; state.editingAddress = null; A.setParams({ tab: state.tab }); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-      if (t.closest('[data-sign-out]')) { A.user.clear(); A.toast('Signed out. See you soon.', { type: 'info' }); setTimeout(() => { window.location.href = 'index.html'; }, 300); return; }
+      if (t.closest('[data-sign-out]')) { A.user.clear(); A.toast('Signed out. See you soon.', { type: 'info' }); setTimeout(() => { A.go('./'); }, 300); return; }
       const edit = t.closest('[data-edit-address]');
       if (edit) { state.editingAddress = edit.dataset.editAddress; render(); return; }
       if (t.closest('[data-cancel-address]')) { state.editingAddress = null; render(); return; }
@@ -246,7 +246,7 @@
           A.user.clear();
           A.storage.remove('orders');
           A.toast('Account deleted', { type: 'info' });
-          setTimeout(() => { window.location.href = 'index.html'; }, 300);
+          setTimeout(() => { A.go('./'); }, 300);
         }
       }
     });

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <base href="/aurelle-ecommerce/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aurelle · Free Premium eCommerce Website Template (HTML, CSS, JS)</title>
@@ -11,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#f6f1e9">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebSite","name":"Aurelle","url":"https://jawadiftikhar-dev.github.io/aurelle-ecommerce","description":"Considered objects for the everyday.","potentialAction":{"@type":"SearchAction","target":"https://jawadiftikhar-dev.github.io/aurelle-ecommerce/search.html?q={search_term_string}","query-input":"required name=search_term_string"}}
+    {"@context":"https://schema.org","@type":"WebSite","name":"Aurelle","url":"https://jawadiftikhar-dev.github.io/aurelle-ecommerce","description":"Considered objects for the everyday.","potentialAction":{"@type":"SearchAction","target":"https://jawadiftikhar-dev.github.io/aurelle-ecommerce/search/?q={search_term_string}","query-input":"required name=search_term_string"}}
   </script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Aurelle eCommerce Template","description":"A free, premium eCommerce frontend template built with HTML, CSS and vanilla JavaScript.","codeRepository":"https://github.com/jawadiftikhar-dev/aurelle-ecommerce","programmingLanguage":["HTML","CSS","JavaScript"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"author":{"@type":"Person","name":"Jawad Iftikhar","url":"https://www.jawadiftikhar.com"}}
@@ -22,11 +23,11 @@
   <link rel="preload" as="image" href="assets/img/editorial/hero-quiet.webp" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400..800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/base.css?v=20261218">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261218">
-  <link rel="stylesheet" href="assets/css/pages.css?v=20261218">
-  <link rel="stylesheet" href="assets/css/account.css?v=20261218">
-  <link rel="stylesheet" href="assets/css/content.css?v=20261218">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261219">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261219">
+  <link rel="stylesheet" href="assets/css/pages.css?v=20261219">
+  <link rel="stylesheet" href="assets/css/account.css?v=20261219">
+  <link rel="stylesheet" href="assets/css/content.css?v=20261219">
   <script>try{var t=localStorage.getItem('aurelle.theme');if(t)document.documentElement.dataset.theme=JSON.parse(t);}catch(e){}</script>
   <link rel="canonical" href="https://jawadiftikhar-dev.github.io/aurelle-ecommerce/">
   <meta property="og:image" content="https://jawadiftikhar-dev.github.io/aurelle-ecommerce/assets/img/social/og-default.jpg">
@@ -44,7 +45,7 @@
           </div>
           <div class="announcement-messages" aria-live="polite">
             <p class="announcement-msg is-active">Complimentary shipping on orders over Rs 41,700</p>
-            <p class="announcement-msg">The holiday edit is here — <a href="shop.html?tag=new">discover new objects</a></p>
+            <p class="announcement-msg">The holiday edit is here — <a href="shop/?tag=new">discover new objects</a></p>
             <p class="announcement-msg">Take 10% off with code <strong>AURELLE10</strong></p>
           </div>
           <button class="announcement-btn announcement-close" type="button" data-announcement-close="" aria-label="Dismiss announcement"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
@@ -57,18 +58,18 @@
             <nav class="header-nav" aria-label="Primary">
               <button class="nav-link" type="button" data-mega-trigger="category" aria-expanded="false" aria-controls="mega-category">Category <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
               <button class="nav-link" type="button" data-mega-trigger="shop" aria-expanded="false" aria-controls="mega-shop">Shop <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-              <a class="nav-link" href="about.html">About</a>
-              <a class="nav-link" href="contact.html">Contact</a>
-              <a class="nav-link" href="blog.html">Blog</a>
+              <a class="nav-link" href="about/">About</a>
+              <a class="nav-link" href="contact/">Contact</a>
+              <a class="nav-link" href="blog/">Blog</a>
               <a class="nav-link" href="https://github.com/jawadiftikhar-dev/aurelle-ecommerce" target="_blank" rel="noopener">Download</a>
             </nav>
           </div>
-          <a class="logo" href="index.html" aria-label="Aurelle home">Aurelle<span class="logo-dot">.</span></a>
+          <a class="logo" href="./" aria-label="Aurelle home">Aurelle<span class="logo-dot">.</span></a>
           <div class="header-right">
             <button class="icon-btn" type="button" data-open-layer="search" aria-label="Search">
               <span class="header-search-label"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
             </button>
-            <a class="icon-btn header-action" href="account.html" aria-label="Account"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></a>
+            <a class="icon-btn header-action" href="account/" aria-label="Account"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></a>
             <button class="icon-btn header-action" type="button" data-open-layer="wishlist" aria-label="Open wishlist">
               <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-9.8A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.9c0 5.2-7.5 9.8-7.5 9.8Z"></path></svg><span class="header-count" data-wishlist-count="" data-count="0">0</span>
             </button>
@@ -83,24 +84,24 @@
         <div class="container mega-inner">
           <div class="mega-cats"><div class="mega-cat">
       <div class="mega-cat-head"><img src="assets/img/products/p01-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/audio/">Audio & Tech</a></h3></div>
-      <div class="mega-list"><a href="shop.html?category=audio&amp;sub=Headphones">Headphones</a><a href="shop.html?category=audio&amp;sub=Speakers">Speakers</a><a href="shop.html?category=audio&amp;sub=Cameras">Cameras</a></div>
+      <div class="mega-list"><a href="shop/?category=audio&amp;sub=Headphones">Headphones</a><a href="shop/?category=audio&amp;sub=Speakers">Speakers</a><a href="shop/?category=audio&amp;sub=Cameras">Cameras</a></div>
     </div><div class="mega-cat">
       <div class="mega-cat-head"><img src="assets/img/products/p05-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/timepieces/">Timepieces</a></h3></div>
-      <div class="mega-list"><a href="shop.html?category=timepieces&amp;sub=Automatic">Automatic</a><a href="shop.html?category=timepieces&amp;sub=Minimal">Minimal</a><a href="shop.html?category=timepieces&amp;sub=Sport">Sport</a></div>
+      <div class="mega-list"><a href="shop/?category=timepieces&amp;sub=Automatic">Automatic</a><a href="shop/?category=timepieces&amp;sub=Minimal">Minimal</a><a href="shop/?category=timepieces&amp;sub=Sport">Sport</a></div>
     </div><div class="mega-cat">
       <div class="mega-cat-head"><img src="assets/img/products/p08-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/leather/">Leather Goods</a></h3></div>
-      <div class="mega-list"><a href="shop.html?category=leather&amp;sub=Totes">Totes</a><a href="shop.html?category=leather&amp;sub=Crossbody">Crossbody</a><a href="shop.html?category=leather&amp;sub=Wallets">Wallets</a><a href="shop.html?category=leather&amp;sub=Backpacks">Backpacks</a></div>
+      <div class="mega-list"><a href="shop/?category=leather&amp;sub=Totes">Totes</a><a href="shop/?category=leather&amp;sub=Crossbody">Crossbody</a><a href="shop/?category=leather&amp;sub=Wallets">Wallets</a><a href="shop/?category=leather&amp;sub=Backpacks">Backpacks</a></div>
     </div><div class="mega-cat">
       <div class="mega-cat-head"><img src="assets/img/products/p12-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/home/">Home & Living</a></h3></div>
-      <div class="mega-list"><a href="shop.html?category=home&amp;sub=Lighting">Lighting</a><a href="shop.html?category=home&amp;sub=Ceramics">Ceramics</a><a href="shop.html?category=home&amp;sub=Fragrance">Fragrance</a><a href="shop.html?category=home&amp;sub=Furniture">Furniture</a><a href="shop.html?category=home&amp;sub=Textiles">Textiles</a></div>
+      <div class="mega-list"><a href="shop/?category=home&amp;sub=Lighting">Lighting</a><a href="shop/?category=home&amp;sub=Ceramics">Ceramics</a><a href="shop/?category=home&amp;sub=Fragrance">Fragrance</a><a href="shop/?category=home&amp;sub=Furniture">Furniture</a><a href="shop/?category=home&amp;sub=Textiles">Textiles</a></div>
     </div><div class="mega-cat">
       <div class="mega-cat-head"><img src="assets/img/products/p18-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/beauty/">Beauty & Care</a></h3></div>
-      <div class="mega-list"><a href="shop.html?category=beauty&amp;sub=Fragrance">Fragrance</a><a href="shop.html?category=beauty&amp;sub=Skin">Skin</a><a href="shop.html?category=beauty&amp;sub=Bath">Bath</a></div>
+      <div class="mega-list"><a href="shop/?category=beauty&amp;sub=Fragrance">Fragrance</a><a href="shop/?category=beauty&amp;sub=Skin">Skin</a><a href="shop/?category=beauty&amp;sub=Bath">Bath</a></div>
     </div><div class="mega-cat">
       <div class="mega-cat-head"><img src="assets/img/products/p21-1.webp" alt="" loading="lazy"><h3 class="mega-cat-title"><a href="category/accessories/">Accessories</a></h3></div>
-      <div class="mega-list"><a href="shop.html?category=accessories&amp;sub=Eyewear">Eyewear</a><a href="shop.html?category=accessories&amp;sub=Footwear">Footwear</a><a href="shop.html?category=accessories&amp;sub=Jewelry">Jewelry</a><a href="shop.html?category=accessories&amp;sub=Desk">Desk</a></div>
+      <div class="mega-list"><a href="shop/?category=accessories&amp;sub=Eyewear">Eyewear</a><a href="shop/?category=accessories&amp;sub=Footwear">Footwear</a><a href="shop/?category=accessories&amp;sub=Jewelry">Jewelry</a><a href="shop/?category=accessories&amp;sub=Desk">Desk</a></div>
     </div></div>
-          <a class="mega-feature" href="product.html?slug=margot-tote">
+          <a class="mega-feature" href="product/?slug=margot-tote">
             <div class="mega-feature-media"><img src="assets/img/products/p08-1.webp" alt="Margot Tote" loading="lazy"></div>
             <span class="eyebrow">Featured object</span>
             <span class="mega-feature-title">Margot Tote</span>
@@ -110,7 +111,7 @@
           <div class="mega-promo">
             <div><span class="eyebrow">The index</span><h3 class="mega-promo-title">Every department, in one place.</h3></div>
             <div class="mega-direct">
-              <a class="mega-direct-link" href="shop.html">Shop all objects <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+              <a class="mega-direct-link" href="shop/">Shop all objects <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
               <a class="mega-direct-link" href="category/">Browse categories <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
             </div>
           </div>
@@ -121,24 +122,24 @@
         <div class="container mega-inner mega-inner--shop">
           <div class="mega-shop-links">
             <span class="eyebrow">Shop</span>
-            <a class="mega-shop-link" href="shop.html">All objects <span>24</span></a>
-            <a class="mega-shop-link" href="shop.html?tag=new">New arrivals <span>8</span></a>
-            <a class="mega-shop-link" href="shop.html?tag=bestseller">Bestsellers</a>
-            <a class="mega-shop-link" href="shop.html?tag=deal">On sale</a>
+            <a class="mega-shop-link" href="shop/">All objects <span>24</span></a>
+            <a class="mega-shop-link" href="shop/?tag=new">New arrivals <span>8</span></a>
+            <a class="mega-shop-link" href="shop/?tag=bestseller">Bestsellers</a>
+            <a class="mega-shop-link" href="shop/?tag=deal">On sale</a>
             <a class="mega-shop-link" href="category/">All categories</a>
           </div>
           <div class="mega-shop-collections">
             <span class="eyebrow">Collections</span>
-            <a class="mega-collection" href="shop.html?collection=quiet-hours"><img src="assets/img/collections/quiet-hours.webp" alt="" loading="lazy"><span>The Quiet Hours</span></a><a class="mega-collection" href="shop.html?collection=everyday-carry"><img src="assets/img/collections/everyday-carry.webp" alt="" loading="lazy"><span>Everyday Carry</span></a><a class="mega-collection" href="shop.html?collection=sound-and-vision"><img src="assets/img/collections/sound-vision.webp" alt="" loading="lazy"><span>Sound & Vision</span></a>
+            <a class="mega-collection" href="shop/?collection=quiet-hours"><img src="assets/img/collections/quiet-hours.webp" alt="" loading="lazy"><span>The Quiet Hours</span></a><a class="mega-collection" href="shop/?collection=everyday-carry"><img src="assets/img/collections/everyday-carry.webp" alt="" loading="lazy"><span>Everyday Carry</span></a><a class="mega-collection" href="shop/?collection=sound-and-vision"><img src="assets/img/collections/sound-vision.webp" alt="" loading="lazy"><span>Sound & Vision</span></a>
           </div>
           <div class="mega-shop-feature">
             <span class="eyebrow">This week</span>
-            <a class="mega-product" href="product.html?slug=sona-studio-headphones">
+            <a class="mega-product" href="product/?slug=sona-studio-headphones">
               <img src="assets/img/products/p01-1.webp" alt="Sona Studio Headphones" loading="lazy">
               <span class="mega-product-name">Sona Studio Headphones</span>
               <span class="mega-product-price">Rs 35,862</span>
             </a>
-            <a class="text-btn" href="shop.html">Shop everything <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+            <a class="text-btn" href="shop/">Shop everything <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           </div>
         </div>
       </div>
@@ -154,7 +155,7 @@
                 <h2 class="hero-title">Objects for <em>slower</em> living.</h2>
                 <p class="hero-text">A considered edit of furniture, light and small rituals for the hours that belong to you.</p>
                 <div class="hero-cta">
-                  <a class="btn btn--hero-primary" href="shop.html?collection=quiet-hours">Shop the collection <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+                  <a class="btn btn--hero-primary" href="shop/?collection=quiet-hours">Shop the collection <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
                   <a class="btn btn--hero-outline" href="category/home/">Explore home</a>
                 </div>
                 <div class="hero-meta">
@@ -177,7 +178,7 @@
                 <p class="hero-text">Studio-grade audio and field cameras, tuned for people who notice the difference.</p>
                 <div class="hero-cta">
                   <a class="btn btn--hero-primary" href="category/audio/">Shop audio &amp; tech <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
-                  <a class="btn btn--hero-outline" href="product.html?slug=sona-studio-headphones">The Sona headphones</a>
+                  <a class="btn btn--hero-outline" href="product/?slug=sona-studio-headphones">The Sona headphones</a>
                 </div>
                 <div class="hero-meta">
                   <span class="hero-meta-item"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7"></path><circle cx="7" cy="19" r="1.6"></circle><circle cx="18" cy="19" r="1.6"></circle></svg> Carbon-neutral delivery</span>
@@ -198,8 +199,8 @@
                 <h2 class="hero-title">A room that <em>exhales.</em></h2>
                 <p class="hero-text">Warm light, soft texture and ceramics with nothing to prove. The end-of-day collection.</p>
                 <div class="hero-cta">
-                  <a class="btn btn--hero-primary" href="shop.html?collection=quiet-hours">Shop the edit <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
-                  <a class="btn btn--hero-outline" href="about.html">Discover Aurelle</a>
+                  <a class="btn btn--hero-primary" href="shop/?collection=quiet-hours">Shop the edit <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+                  <a class="btn btn--hero-outline" href="about/">Discover Aurelle</a>
                 </div>
                 <div class="hero-meta">
                   <span class="hero-meta-item"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7"></path><circle cx="7" cy="19" r="1.6"></circle><circle cx="18" cy="19" r="1.6"></circle></svg> Carbon-neutral delivery</span>
@@ -233,11 +234,11 @@
               <h2 class="section-head-title">Three ways to <em class="serif italic">begin.</em></h2>
               <p class="section-head-sub">Small collections with a long point of view. Start with a room, a routine or an object you will carry every day.</p>
             </div>
-            <a class="text-btn" href="shop.html">All collections <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+            <a class="text-btn" href="shop/">All collections <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           </div>
           <div class="collections">
             
-              <a class="collection-card collection-card--wide reveal" data-delay="0" href="shop.html?collection=quiet-hours" style="--collection-bg:#e7e0d2;--collection-ink:#2a241b">
+              <a class="collection-card collection-card--wide reveal" data-delay="0" href="shop/?collection=quiet-hours" style="--collection-bg:#e7e0d2;--collection-ink:#2a241b">
                 <div class="collection-card-top"><span class="eyebrow" style="color:inherit;opacity:.55">Collection 01</span><span class="collection-card-index">01</span></div>
                 <div class="collection-card-art"><img src="assets/img/collections/quiet-hours.webp" alt="" loading="lazy"></div>
                 <div>
@@ -246,7 +247,7 @@
                   <span class="collection-card-link">Explore <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
                 </div>
               </a>
-              <a class="collection-card  reveal" data-delay="1" href="shop.html?collection=everyday-carry" style="--collection-bg:#ddc9b4;--collection-ink:#2b2118">
+              <a class="collection-card  reveal" data-delay="1" href="shop/?collection=everyday-carry" style="--collection-bg:#ddc9b4;--collection-ink:#2b2118">
                 <div class="collection-card-top"><span class="eyebrow" style="color:inherit;opacity:.55">Collection 02</span><span class="collection-card-index">02</span></div>
                 <div class="collection-card-art"><img src="assets/img/collections/everyday-carry.webp" alt="" loading="lazy"></div>
                 <div>
@@ -255,7 +256,7 @@
                   <span class="collection-card-link">Explore <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span>
                 </div>
               </a>
-              <a class="collection-card  reveal" data-delay="2" href="shop.html?collection=sound-and-vision" style="--collection-bg:#d6dcd4;--collection-ink:#20261d">
+              <a class="collection-card  reveal" data-delay="2" href="shop/?collection=sound-and-vision" style="--collection-bg:#d6dcd4;--collection-ink:#20261d">
                 <div class="collection-card-top"><span class="eyebrow" style="color:inherit;opacity:.55">Collection 03</span><span class="collection-card-index">03</span></div>
                 <div class="collection-card-art"><img src="assets/img/collections/sound-vision.webp" alt="" loading="lazy"></div>
                 <div>
@@ -285,7 +286,7 @@
           </div>
           <div class="tab-panel is-active" id="panel-new" data-tab-panel="new" role="tabpanel"><div class="product-grid" data-home-grid="new"><article class="product-card  " data-product-card="p02">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=rill-portable-speaker" aria-label="View Rill Portable Speaker"></a>
+        <a class="product-card-link" href="product/?slug=rill-portable-speaker" aria-label="View Rill Portable Speaker"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p02-1-360.webp" srcset="assets/img/products/p02-1-360.webp 360w, assets/img/products/p02-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Rill Portable Speaker" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p02-2-360.webp" srcset="assets/img/products/p02-2-360.webp 360w, assets/img/products/p02-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"><span class="badge badge--new">New</span></div>
@@ -298,7 +299,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Audio &amp; Tech</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.7</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=rill-portable-speaker">Rill Portable Speaker</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=rill-portable-speaker">Rill Portable Speaker</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 21,962</span></div>
@@ -307,7 +308,7 @@
       </div>
     </article><article class="product-card  " data-product-card="p03">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=lumen-field-camera" aria-label="View Lumen Field Camera"></a>
+        <a class="product-card-link" href="product/?slug=lumen-field-camera" aria-label="View Lumen Field Camera"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p03-1-360.webp" srcset="assets/img/products/p03-1-360.webp 360w, assets/img/products/p03-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Lumen Field Camera" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p03-2-360.webp" srcset="assets/img/products/p03-2-360.webp 360w, assets/img/products/p03-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"><span class="badge badge--new">Limited</span></div>
@@ -320,7 +321,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Audio &amp; Tech</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.9</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=lumen-field-camera">Lumen Field Camera</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=lumen-field-camera">Lumen Field Camera</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 138,722</span></div>
@@ -329,7 +330,7 @@
       </div>
     </article><article class="product-card  " data-product-card="p09">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=ferro-crossbody" aria-label="View Ferro Crossbody"></a>
+        <a class="product-card-link" href="product/?slug=ferro-crossbody" aria-label="View Ferro Crossbody"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p09-1-360.webp" srcset="assets/img/products/p09-1-360.webp 360w, assets/img/products/p09-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Ferro Crossbody" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p09-2-360.webp" srcset="assets/img/products/p09-2-360.webp 360w, assets/img/products/p09-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"><span class="badge badge--new">New</span></div>
@@ -342,7 +343,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Leather Goods</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.7</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=ferro-crossbody">Ferro Crossbody</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=ferro-crossbody">Ferro Crossbody</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 24,742</span></div>
@@ -351,7 +352,7 @@
       </div>
     </article><article class="product-card  " data-product-card="p13">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=terra-ceramic-vase" aria-label="View Terra Ceramic Vase"></a>
+        <a class="product-card-link" href="product/?slug=terra-ceramic-vase" aria-label="View Terra Ceramic Vase"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p13-1-360.webp" srcset="assets/img/products/p13-1-360.webp 360w, assets/img/products/p13-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Terra Ceramic Vase" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p13-2-360.webp" srcset="assets/img/products/p13-2-360.webp 360w, assets/img/products/p13-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"></div>
@@ -364,7 +365,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Home &amp; Living</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.7</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=terra-ceramic-vase">Terra Ceramic Vase</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=terra-ceramic-vase">Terra Ceramic Vase</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 8,062</span></div>
@@ -374,7 +375,7 @@
     </article></div></div>
           <div class="tab-panel " id="panel-best" data-tab-panel="best" role="tabpanel"><div class="product-grid" data-home-grid="best"><article class="product-card  " data-product-card="p01">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=sona-studio-headphones" aria-label="View Sona Studio Headphones"></a>
+        <a class="product-card-link" href="product/?slug=sona-studio-headphones" aria-label="View Sona Studio Headphones"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p01-1-360.webp" srcset="assets/img/products/p01-1-360.webp 360w, assets/img/products/p01-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Sona Studio Headphones" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p01-2-360.webp" srcset="assets/img/products/p01-2-360.webp 360w, assets/img/products/p01-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"><span class="badge badge--sale">Bestseller</span><span class="badge badge--sale">Save 13%</span></div>
@@ -387,7 +388,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Audio &amp; Tech</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.8</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=sona-studio-headphones">Sona Studio Headphones</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=sona-studio-headphones">Sona Studio Headphones</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price product-card-price--sale"><span>Rs 35,862</span><s>Rs 41,422</s></div>
@@ -396,7 +397,7 @@
       </div>
     </article><article class="product-card  " data-product-card="p05">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=mire-automatic-36" aria-label="View Mire Automatic 36"></a>
+        <a class="product-card-link" href="product/?slug=mire-automatic-36" aria-label="View Mire Automatic 36"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p05-1-360.webp" srcset="assets/img/products/p05-1-360.webp 360w, assets/img/products/p05-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Mire Automatic 36" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p05-2-360.webp" srcset="assets/img/products/p05-2-360.webp 360w, assets/img/products/p05-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"><span class="badge ">Editor's pick</span></div>
@@ -409,7 +410,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Timepieces</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.9</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=mire-automatic-36">Mire Automatic 36</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=mire-automatic-36">Mire Automatic 36</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 52,542</span></div>
@@ -418,7 +419,7 @@
       </div>
     </article><article class="product-card  " data-product-card="p08">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=margot-tote" aria-label="View Margot Tote"></a>
+        <a class="product-card-link" href="product/?slug=margot-tote" aria-label="View Margot Tote"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p08-1-360.webp" srcset="assets/img/products/p08-1-360.webp 360w, assets/img/products/p08-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Margot Tote" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p08-2-360.webp" srcset="assets/img/products/p08-2-360.webp 360w, assets/img/products/p08-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"><span class="badge ">Bestseller</span></div>
@@ -431,7 +432,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Leather Goods</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.9</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=margot-tote">Margot Tote</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=margot-tote">Margot Tote</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 35,862</span></div>
@@ -440,7 +441,7 @@
       </div>
     </article><article class="product-card  " data-product-card="p10">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=fold-card-wallet" aria-label="View Fold Card Wallet"></a>
+        <a class="product-card-link" href="product/?slug=fold-card-wallet" aria-label="View Fold Card Wallet"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p10-1-360.webp" srcset="assets/img/products/p10-1-360.webp 360w, assets/img/products/p10-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Fold Card Wallet" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p10-2-360.webp" srcset="assets/img/products/p10-2-360.webp 360w, assets/img/products/p10-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"></div>
@@ -453,7 +454,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Leather Goods</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.6</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=fold-card-wallet">Fold Card Wallet</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=fold-card-wallet">Fold Card Wallet</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 10,842</span></div>
@@ -463,7 +464,7 @@
     </article></div></div>
           <div class="tab-panel " id="panel-trend" data-tab-panel="trend" role="tabpanel"><div class="product-grid" data-home-grid="trend"><article class="product-card  " data-product-card="p01">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=sona-studio-headphones" aria-label="View Sona Studio Headphones"></a>
+        <a class="product-card-link" href="product/?slug=sona-studio-headphones" aria-label="View Sona Studio Headphones"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p01-1-360.webp" srcset="assets/img/products/p01-1-360.webp 360w, assets/img/products/p01-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Sona Studio Headphones" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p01-2-360.webp" srcset="assets/img/products/p01-2-360.webp 360w, assets/img/products/p01-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"><span class="badge badge--sale">Bestseller</span><span class="badge badge--sale">Save 13%</span></div>
@@ -476,7 +477,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Audio &amp; Tech</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.8</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=sona-studio-headphones">Sona Studio Headphones</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=sona-studio-headphones">Sona Studio Headphones</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price product-card-price--sale"><span>Rs 35,862</span><s>Rs 41,422</s></div>
@@ -485,7 +486,7 @@
       </div>
     </article><article class="product-card  " data-product-card="p02">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=rill-portable-speaker" aria-label="View Rill Portable Speaker"></a>
+        <a class="product-card-link" href="product/?slug=rill-portable-speaker" aria-label="View Rill Portable Speaker"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p02-1-360.webp" srcset="assets/img/products/p02-1-360.webp 360w, assets/img/products/p02-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Rill Portable Speaker" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p02-2-360.webp" srcset="assets/img/products/p02-2-360.webp 360w, assets/img/products/p02-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"><span class="badge badge--new">New</span></div>
@@ -498,7 +499,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Audio &amp; Tech</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.7</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=rill-portable-speaker">Rill Portable Speaker</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=rill-portable-speaker">Rill Portable Speaker</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 21,962</span></div>
@@ -507,7 +508,7 @@
       </div>
     </article><article class="product-card  " data-product-card="p08">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=margot-tote" aria-label="View Margot Tote"></a>
+        <a class="product-card-link" href="product/?slug=margot-tote" aria-label="View Margot Tote"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p08-1-360.webp" srcset="assets/img/products/p08-1-360.webp 360w, assets/img/products/p08-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Margot Tote" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p08-2-360.webp" srcset="assets/img/products/p08-2-360.webp 360w, assets/img/products/p08-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"><span class="badge ">Bestseller</span></div>
@@ -520,7 +521,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Leather Goods</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.9</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=margot-tote">Margot Tote</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=margot-tote">Margot Tote</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 35,862</span></div>
@@ -529,7 +530,7 @@
       </div>
     </article><article class="product-card  " data-product-card="p11">
       <div class="product-card-media">
-        <a class="product-card-link" href="product.html?slug=meridian-backpack" aria-label="View Meridian Backpack"></a>
+        <a class="product-card-link" href="product/?slug=meridian-backpack" aria-label="View Meridian Backpack"></a>
         <img class="product-card-img product-card-img--main" src="assets/img/products/p11-1-360.webp" srcset="assets/img/products/p11-1-360.webp 360w, assets/img/products/p11-1.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="Meridian Backpack" width="720" height="900" loading="lazy" decoding="async">
         <img class="product-card-img product-card-img--alt" src="assets/img/products/p11-2-360.webp" srcset="assets/img/products/p11-2-360.webp 360w, assets/img/products/p11-2.webp 720w" sizes="(max-width: 760px) 46vw, (max-width: 1024px) 30vw, 22vw" alt="" aria-hidden="true" width="720" height="900" loading="lazy" decoding="async">
         <div class="product-card-badges"></div>
@@ -542,7 +543,7 @@
       </div>
       <div class="product-card-body">
         <div class="product-card-meta"><span>Leather Goods</span><span class="rating"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"></path></svg> 4.8</span></div>
-        <h3 class="product-card-name"><a href="product.html?slug=meridian-backpack">Meridian Backpack</a></h3>
+        <h3 class="product-card-name"><a href="product/?slug=meridian-backpack">Meridian Backpack</a></h3>
         
         <div class="product-card-bottom">
           <div class="product-card-price "><span>Rs 27,522</span></div>
@@ -550,7 +551,7 @@
         </div>
       </div>
     </article></div></div>
-          <div class="row center" style="margin-top:36px"><a class="btn btn--outline" href="shop.html">Browse all objects <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
+          <div class="row center" style="margin-top:36px"><a class="btn btn--outline" href="shop/">Browse all objects <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
         </div>
       </section>
       <section class="section">
@@ -568,7 +569,7 @@
               <div class="editorial-stat"><strong>9</strong><span>Partner workshops</span></div>
               <div class="editorial-stat"><strong>10 yr</strong><span>Repair promise</span></div>
             </div>
-            <a class="text-btn" href="about.html" style="margin-top:24px">Read our story <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+            <a class="text-btn" href="about/" style="margin-top:24px">Read our story <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           </div>
         </div>
       </section>
@@ -581,7 +582,7 @@
               <h2 class="editorial-banner-title">A room that <em>exhales.</em></h2>
               <p class="editorial-banner-text">Warm light, soft texture and ceramics with nothing to prove. Six objects for the end of the day.</p>
               <div class="editorial-banner-actions">
-                <a class="btn btn--light" href="shop.html?collection=quiet-hours">Shop the collection <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+                <a class="btn btn--light" href="shop/?collection=quiet-hours">Shop the collection <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
                 <a class="btn btn--on-photo" href="category/home/">Browse home</a>
               </div>
             </div>
@@ -602,7 +603,7 @@
                 <div class="countdown-cell"><div class="countdown-num" data-secs="">46</div><div class="countdown-label">Secs</div></div>
               </div>
               <div class="deal-cta">
-                <a class="btn btn--light" href="product.html?slug=sona-studio-headphones">Shop the headphones <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+                <a class="btn btn--light" href="product/?slug=sona-studio-headphones">Shop the headphones <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
                 <span class="small" style="opacity:.6">Was <s>Rs 41,422</s> · Now Rs 35,862</span>
               </div>
             </div>
@@ -657,20 +658,20 @@
         <div class="container">
           <div class="section-head reveal">
             <div><span class="eyebrow">The blog</span><h2 class="section-head-title">Notes on living <em class="serif italic">well.</em></h2></div>
-            <a class="text-btn" href="blog.html">All stories <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+            <a class="text-btn" href="blog/">All stories <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           </div>
           <div class="journal-grid">
-            <a class="journal-card reveal" data-delay="0" href="blog-post.html?post=the-art-of-slower-mornings">
+            <a class="journal-card reveal" data-delay="0" href="blog-post/?post=the-art-of-slower-mornings">
                 <div class="journal-card-media"><img src="assets/img/journal/slower-mornings.webp" alt="" loading="lazy"></div>
                 <div class="journal-card-meta"><span>Rituals</span><span>·</span><span>6 min read</span></div>
                 <h3 class="journal-card-title">The art of slower mornings</h3>
                 <p class="journal-card-excerpt">A case for making the first hour of the day the least productive one.</p>
-              </a><a class="journal-card reveal" data-delay="1" href="blog-post.html?post=a-field-guide-to-leather-care">
+              </a><a class="journal-card reveal" data-delay="1" href="blog-post/?post=a-field-guide-to-leather-care">
                 <div class="journal-card-media"><img src="assets/img/journal/leather-care.webp" alt="" loading="lazy"></div>
                 <div class="journal-card-meta"><span>Craft</span><span>·</span><span>8 min read</span></div>
                 <h3 class="journal-card-title">A field guide to leather care</h3>
                 <p class="journal-card-excerpt">What to do, what not to do, and why your bag is supposed to change colour.</p>
-              </a><a class="journal-card reveal" data-delay="2" href="blog-post.html?post=inside-the-studio-sound-as-sculpture">
+              </a><a class="journal-card reveal" data-delay="2" href="blog-post/?post=inside-the-studio-sound-as-sculpture">
                 <div class="journal-card-media"><img src="assets/img/journal/sound-studio.webp" alt="" loading="lazy"></div>
                 <div class="journal-card-meta"><span>Design</span><span>·</span><span>5 min read</span></div>
                 <h3 class="journal-card-title">Inside the studio: sound as sculpture</h3>
@@ -695,7 +696,7 @@
                 <span class="lookbook-index">01 / 03</span>
                 <h3 class="lookbook-title">The quiet hours</h3>
                 <p class="lookbook-text">Warm light, soft texture and ceramics with nothing to prove. A room for the end of the day.</p>
-                <a class="text-btn" href="shop.html?collection=quiet-hours">Shop the look <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+                <a class="text-btn" href="shop/?collection=quiet-hours">Shop the look <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
               </div>
             </article>
             <article class="lookbook-slide" data-lookbook-slide aria-hidden="true">
@@ -704,7 +705,7 @@
                 <span class="lookbook-index">02 / 03</span>
                 <h3 class="lookbook-title">Everyday carry</h3>
                 <p class="lookbook-text">Leather that learns your shape: a tote with room for a day, a wallet that disappears in a pocket.</p>
-                <a class="text-btn" href="shop.html?collection=everyday-carry">Shop the look <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+                <a class="text-btn" href="shop/?collection=everyday-carry">Shop the look <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
               </div>
             </article>
             <article class="lookbook-slide" data-lookbook-slide aria-hidden="true">
@@ -713,7 +714,7 @@
                 <span class="lookbook-index">03 / 03</span>
                 <h3 class="lookbook-title">Sound &amp; vision</h3>
                 <p class="lookbook-text">Instruments for listening and looking, chosen for how they feel in the hand as much as how they perform.</p>
-                <a class="text-btn" href="shop.html?collection=sound-and-vision">Shop the look <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+                <a class="text-btn" href="shop/?collection=sound-and-vision">Shop the look <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
               </div>
             </article>
           </div>
@@ -735,7 +736,7 @@
                 <input class="newsletter-input" type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email">
                 <button class="newsletter-submit" type="submit" aria-label="Subscribe"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
               </div>
-              <p class="newsletter-hint">By subscribing you agree to our <a href="privacy.html">Privacy Policy</a>. Unsubscribe any time.</p>
+              <p class="newsletter-hint">By subscribing you agree to our <a href="privacy/">Privacy Policy</a>. Unsubscribe any time.</p>
             </form>
           </div>
         </div>
@@ -758,13 +759,13 @@
                 <input class="newsletter-input" type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email">
                 <button class="newsletter-submit" type="submit" aria-label="Subscribe"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
               </div>
-              <p class="newsletter-hint">By subscribing you agree to our <a href="privacy.html">Privacy Policy</a>. Unsubscribe any time.</p>
+              <p class="newsletter-hint">By subscribing you agree to our <a href="privacy/">Privacy Policy</a>. Unsubscribe any time.</p>
             </form>
           </div>
         </div>
         <div class="footer-main">
           <div class="footer-brand">
-            <a class="logo" href="index.html">Aurelle<span class="logo-dot">.</span></a>
+            <a class="logo" href="./">Aurelle<span class="logo-dot">.</span></a>
             <p class="footer-brand-text">Considered objects for the everyday. Designed in Islamabad, made with people who care about the details.</p>
             <div class="footer-badges">
               <span class="footer-badge">Carbon neutral delivery</span>
@@ -774,32 +775,32 @@
           <div class="footer-col">
             <h3 class="footer-col-title">Shop</h3>
             <div class="footer-links">
-              <a href="shop.html">All objects</a>
-              <a href="shop.html?tag=new">New arrivals</a>
-              <a href="shop.html?tag=bestseller">Bestsellers</a>
-              <a href="shop.html?tag=deal">The holiday edit</a>
+              <a href="shop/">All objects</a>
+              <a href="shop/?tag=new">New arrivals</a>
+              <a href="shop/?tag=bestseller">Bestsellers</a>
+              <a href="shop/?tag=deal">The holiday edit</a>
               <a href="category/home/">Home &amp; living</a>
             </div>
           </div>
           <div class="footer-col">
             <h3 class="footer-col-title">Help</h3>
             <div class="footer-links">
-              <a href="faq.html">FAQ</a>
-              <a href="shipping.html">Shipping</a>
-              <a href="returns.html">Returns</a>
-              <a href="compare.html">Compare</a>
-            <a href="order-tracking.html">Track an order</a>
-              <a href="contact.html">Contact us</a>
+              <a href="faq/">FAQ</a>
+              <a href="shipping/">Shipping</a>
+              <a href="returns/">Returns</a>
+              <a href="compare/">Compare</a>
+            <a href="order-tracking/">Track an order</a>
+              <a href="contact/">Contact us</a>
             </div>
           </div>
           <div class="footer-col">
             <h3 class="footer-col-title">About</h3>
             <div class="footer-links">
-              <a href="about.html">Our story</a>
-              <a href="blog.html">The blog</a>
-              <a href="account.html">Your account</a>
-              <a href="privacy.html">Privacy policy</a>
-              <a href="terms.html">Terms of service</a>
+              <a href="about/">Our story</a>
+              <a href="blog/">The blog</a>
+              <a href="account/">Your account</a>
+              <a href="privacy/">Privacy policy</a>
+              <a href="terms/">Terms of service</a>
             </div>
           </div>
         </div>
@@ -817,10 +818,10 @@
           <p>&copy; 2026 Aurelle Objects. All rights reserved.</p>
           <p class="footer-credit">Built by <a href="https://www.jawadiftikhar.com" target="_blank" rel="noopener">Jawad Iftikhar</a></p>
           <div class="footer-bottom-links">
-            <a href="privacy.html">Privacy</a>
-            <a href="terms.html">Terms</a>
-            <a href="shipping.html">Shipping</a>
-            <a href="returns.html">Returns</a>
+            <a href="privacy/">Privacy</a>
+            <a href="terms/">Terms</a>
+            <a href="shipping/">Shipping</a>
+            <a href="returns/">Returns</a>
             <a href="#main">Back to top &uarr;</a>
           </div>
           <div class="payment-marks" aria-label="Accepted payment methods">
@@ -846,7 +847,7 @@
           </form>
           <div class="search-suggest" data-search-suggest="">
         
-        <div><div class="search-block-title"><span class="eyebrow">Trending now</span></div><div class="search-chips"><a class="pill" href="search.html?q=Studio%20headphones">Studio headphones</a><a class="pill" href="search.html?q=Leather%20tote">Leather tote</a><a class="pill" href="search.html?q=Linen%20lamp">Linen lamp</a><a class="pill" href="search.html?q=Eau%20de%20parfum">Eau de parfum</a><a class="pill" href="search.html?q=Automatic%20watch">Automatic watch</a><a class="pill" href="search.html?q=Boucl%C3%A9%20chair">Bouclé chair</a></div></div>
+        <div><div class="search-block-title"><span class="eyebrow">Trending now</span></div><div class="search-chips"><a class="pill" href="search/?q=Studio%20headphones">Studio headphones</a><a class="pill" href="search/?q=Leather%20tote">Leather tote</a><a class="pill" href="search/?q=Linen%20lamp">Linen lamp</a><a class="pill" href="search/?q=Eau%20de%20parfum">Eau de parfum</a><a class="pill" href="search/?q=Automatic%20watch">Automatic watch</a><a class="pill" href="search/?q=Boucl%C3%A9%20chair">Bouclé chair</a></div></div>
         <div><div class="search-block-title"><span class="eyebrow">Browse categories</span></div><div class="search-cats"><a class="search-cat" href="category/audio/"><span>Audio &amp; Tech</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a><a class="search-cat" href="category/timepieces/"><span>Timepieces</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a><a class="search-cat" href="category/leather/"><span>Leather Goods</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a><a class="search-cat" href="category/home/"><span>Home &amp; Living</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a><a class="search-cat" href="category/beauty/"><span>Beauty &amp; Care</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a><a class="search-cat" href="category/accessories/"><span>Accessories</span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div></div></div>
           <div class="search-footer"><span>Press <kbd>Enter</kbd> for all results</span><span><kbd>Esc</kbd> to close</span></div>
         </div>
@@ -861,9 +862,9 @@
         <span class="empty-icon"><svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"></path><path d="M9 10V7a3 3 0 0 1 6 0v3"></path></svg></span>
         <h3 class="empty-title">Your bag is quiet.</h3>
         <p class="empty-text">Good things take a little looking. Start with the pieces everyone comes back for.</p>
-        <div class="empty-actions"><a class="btn btn--primary btn--sm" href="shop.html">Explore the shop <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
+        <div class="empty-actions"><a class="btn btn--primary btn--sm" href="shop/">Explore the shop <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
       </div></div>
-        <div class="drawer-foot" data-cart-drawer-foot=""><div class="cart-totals"><div class="cart-totals-row"><span>Subtotal</span><span>Rs 0</span></div></div><a class="btn btn--outline btn--block" href="wishlist.html">View your wishlist</a></div>
+        <div class="drawer-foot" data-cart-drawer-foot=""><div class="cart-totals"><div class="cart-totals-row"><span>Subtotal</span><span>Rs 0</span></div></div><a class="btn btn--outline btn--block" href="wishlist/">View your wishlist</a></div>
       </div>
 
             <div class="drawer" data-layer="wishlist" role="dialog" aria-modal="true" aria-label="Wishlist" aria-hidden="true">
@@ -886,7 +887,7 @@
 
       <div class="drawer drawer--left" data-layer="mobile" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
         <div class="drawer-head">
-          <a class="logo" href="index.html">Aurelle<span class="logo-dot">.</span></a>
+          <a class="logo" href="./">Aurelle<span class="logo-dot">.</span></a>
           <button class="icon-btn" type="button" data-close-layer="mobile" aria-label="Close menu"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
         </div>
         <div class="drawer-body">
@@ -896,55 +897,55 @@
                 <button class="mobile-nav-link" type="button" data-mobile-group="audio">Audio &amp; Tech <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
                 <div class="mobile-nav-sub mobile-nav-group" data-mobile-group-panel="audio">
                   <a href="category/audio/">All audio &amp; tech</a>
-                  <a href="shop.html?category=audio&amp;sub=Headphones">Headphones</a><a href="shop.html?category=audio&amp;sub=Speakers">Speakers</a><a href="shop.html?category=audio&amp;sub=Cameras">Cameras</a>
+                  <a href="shop/?category=audio&amp;sub=Headphones">Headphones</a><a href="shop/?category=audio&amp;sub=Speakers">Speakers</a><a href="shop/?category=audio&amp;sub=Cameras">Cameras</a>
                 </div>
               </div>
               <div>
                 <button class="mobile-nav-link" type="button" data-mobile-group="timepieces">Timepieces <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
                 <div class="mobile-nav-sub mobile-nav-group" data-mobile-group-panel="timepieces">
                   <a href="category/timepieces/">All timepieces</a>
-                  <a href="shop.html?category=timepieces&amp;sub=Automatic">Automatic</a><a href="shop.html?category=timepieces&amp;sub=Minimal">Minimal</a><a href="shop.html?category=timepieces&amp;sub=Sport">Sport</a>
+                  <a href="shop/?category=timepieces&amp;sub=Automatic">Automatic</a><a href="shop/?category=timepieces&amp;sub=Minimal">Minimal</a><a href="shop/?category=timepieces&amp;sub=Sport">Sport</a>
                 </div>
               </div>
               <div>
                 <button class="mobile-nav-link" type="button" data-mobile-group="leather">Leather Goods <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
                 <div class="mobile-nav-sub mobile-nav-group" data-mobile-group-panel="leather">
                   <a href="category/leather/">All leather goods</a>
-                  <a href="shop.html?category=leather&amp;sub=Totes">Totes</a><a href="shop.html?category=leather&amp;sub=Crossbody">Crossbody</a><a href="shop.html?category=leather&amp;sub=Wallets">Wallets</a><a href="shop.html?category=leather&amp;sub=Backpacks">Backpacks</a>
+                  <a href="shop/?category=leather&amp;sub=Totes">Totes</a><a href="shop/?category=leather&amp;sub=Crossbody">Crossbody</a><a href="shop/?category=leather&amp;sub=Wallets">Wallets</a><a href="shop/?category=leather&amp;sub=Backpacks">Backpacks</a>
                 </div>
               </div>
               <div>
                 <button class="mobile-nav-link" type="button" data-mobile-group="home">Home &amp; Living <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
                 <div class="mobile-nav-sub mobile-nav-group" data-mobile-group-panel="home">
                   <a href="category/home/">All home &amp; living</a>
-                  <a href="shop.html?category=home&amp;sub=Lighting">Lighting</a><a href="shop.html?category=home&amp;sub=Ceramics">Ceramics</a><a href="shop.html?category=home&amp;sub=Fragrance">Fragrance</a><a href="shop.html?category=home&amp;sub=Furniture">Furniture</a><a href="shop.html?category=home&amp;sub=Textiles">Textiles</a>
+                  <a href="shop/?category=home&amp;sub=Lighting">Lighting</a><a href="shop/?category=home&amp;sub=Ceramics">Ceramics</a><a href="shop/?category=home&amp;sub=Fragrance">Fragrance</a><a href="shop/?category=home&amp;sub=Furniture">Furniture</a><a href="shop/?category=home&amp;sub=Textiles">Textiles</a>
                 </div>
               </div>
               <div>
                 <button class="mobile-nav-link" type="button" data-mobile-group="beauty">Beauty &amp; Care <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
                 <div class="mobile-nav-sub mobile-nav-group" data-mobile-group-panel="beauty">
                   <a href="category/beauty/">All beauty &amp; care</a>
-                  <a href="shop.html?category=beauty&amp;sub=Fragrance">Fragrance</a><a href="shop.html?category=beauty&amp;sub=Skin">Skin</a><a href="shop.html?category=beauty&amp;sub=Bath">Bath</a>
+                  <a href="shop/?category=beauty&amp;sub=Fragrance">Fragrance</a><a href="shop/?category=beauty&amp;sub=Skin">Skin</a><a href="shop/?category=beauty&amp;sub=Bath">Bath</a>
                 </div>
               </div>
               <div>
                 <button class="mobile-nav-link" type="button" data-mobile-group="accessories">Accessories <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
                 <div class="mobile-nav-sub mobile-nav-group" data-mobile-group-panel="accessories">
                   <a href="category/accessories/">All accessories</a>
-                  <a href="shop.html?category=accessories&amp;sub=Eyewear">Eyewear</a><a href="shop.html?category=accessories&amp;sub=Footwear">Footwear</a><a href="shop.html?category=accessories&amp;sub=Jewelry">Jewelry</a><a href="shop.html?category=accessories&amp;sub=Desk">Desk</a>
+                  <a href="shop/?category=accessories&amp;sub=Eyewear">Eyewear</a><a href="shop/?category=accessories&amp;sub=Footwear">Footwear</a><a href="shop/?category=accessories&amp;sub=Jewelry">Jewelry</a><a href="shop/?category=accessories&amp;sub=Desk">Desk</a>
                 </div>
               </div>
-            <a class="mobile-nav-link" href="shop.html?tag=new">New in <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
-            <a class="mobile-nav-link" href="shop.html?collection=quiet-hours">Collections <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
-            <a class="mobile-nav-link" href="blog.html">Blog <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
-            <a class="mobile-nav-link" href="about.html">Our story <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+            <a class="mobile-nav-link" href="shop/?tag=new">New in <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+            <a class="mobile-nav-link" href="shop/?collection=quiet-hours">Collections <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+            <a class="mobile-nav-link" href="blog/">Blog <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+            <a class="mobile-nav-link" href="about/">Our story <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
             <a class="mobile-nav-link" href="https://github.com/jawadiftikhar-dev/aurelle-ecommerce" target="_blank" rel="noopener">Download the site &nearr;</a>
           </nav>
           <div class="mobile-nav-meta">
-            <a href="account.html"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg> Account</a>
-            <a href="wishlist.html"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-9.8A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.9c0 5.2-7.5 9.8-7.5 9.8Z"></path></svg> Wishlist</a>
-            <a href="order-tracking.html"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path><path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path></svg> Track an order</a>
-            <a href="contact.html"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.4v.3M12 17h.01"></path></svg> Help &amp; contact</a>
+            <a href="account/"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg> Account</a>
+            <a href="wishlist/"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-9.8A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.9c0 5.2-7.5 9.8-7.5 9.8Z"></path></svg> Wishlist</a>
+            <a href="order-tracking/"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path><path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path></svg> Track an order</a>
+            <a href="contact/"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.4v.3M12 17h.01"></path></svg> Help &amp; contact</a>
           </div>
           <div class="mobile-nav-footer">
             <div class="row">
@@ -962,9 +963,9 @@
 
       <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
       <button class="scroll-top" type="button" data-back-to-top="" aria-label="Back to top"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"></path></svg></button></div>
-  <script src="assets/js/data.js?v=20261218" defer></script>
-  <script src="assets/js/art.js?v=20261218" defer></script>
-  <script src="assets/js/app.js?v=20261218" defer></script>
-  <script src="assets/js/pages/home.js?v=20261218" defer></script>
+  <script src="assets/js/data.js?v=20261219" defer></script>
+  <script src="assets/js/art.js?v=20261219" defer></script>
+  <script src="assets/js/app.js?v=20261219" defer></script>
+  <script src="assets/js/pages/home.js?v=20261219" defer></script>
 </body>
 </html>

@@ -22,13 +22,13 @@
       const coupon = A.coupon.get();
       host.innerHTML = `
         <div class="container">
-          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<span aria-current="page">Bag</span></nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<span aria-current="page">Bag</span></nav>
           <div class="page-hero page-hero--split page-hero--left" style="padding-bottom:24px">
             <div>
               <span class="eyebrow">Your selection</span>
               <h1 class="page-hero-title">The bag${lines.length ? ` <span class="muted" style="font-size:.5em">(${A.cart.count()})</span>` : ''}</h1>
             </div>
-            <a class="text-btn" href="shop.html">Continue shopping ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="text-btn" href="shop/">Continue shopping ${A.icon('arrow-right', 'icon--sm')}</a>
           </div>
           ${lines.length ? `
           <div class="cart-page">
@@ -36,9 +36,9 @@
               <div class="cart-page-head"><h2 class="cart-page-head-title">${A.cart.count()} ${A.cart.count() === 1 ? 'object' : 'objects'}</h2><span class="cart-page-head-note">Prices in USD</span></div>
               ${lines.map((l) => `
                 <div class="cart-line">
-                  <a class="cart-line-media" href="product.html?slug=${l.product.slug}"><img src="${A.productArt(l.product, Math.max(0, l.product.colors.findIndex((c) => c.name === l.color)), 0)}" alt="${A.escape(l.product.name)}"></a>
+                  <a class="cart-line-media" href="product/?slug=${l.product.slug}"><img src="${A.productArt(l.product, Math.max(0, l.product.colors.findIndex((c) => c.name === l.color)), 0)}" alt="${A.escape(l.product.name)}"></a>
                   <div>
-                    <p class="cart-line-name"><a href="product.html?slug=${l.product.slug}">${A.escape(l.product.name)}</a></p>
+                    <p class="cart-line-name"><a href="product/?slug=${l.product.slug}">${A.escape(l.product.name)}</a></p>
                     <p class="cart-line-variant">${A.escape(l.color)}${l.size ? ' &middot; Size ' + A.escape(l.size) : ''}</p>
                     <p class="tiny muted" style="margin-top:4px">${l.product.stock > 0 ? 'In stock · ships within 1–2 business days' : 'Made to order · ships in 4–6 weeks'}</p>
                     <div class="cart-line-bottom">
@@ -64,7 +64,7 @@
               <div class="summary-row"><span>Estimated tax</span><span>${A.money(totals.tax)}</span></div>
               <div class="summary-row summary-row--total"><span>Total</span><span>${A.money(totals.total)}</span></div>
               <p class="summary-note">Taxes and shipping are estimated. Final amounts are confirmed at checkout.</p>
-              <a class="btn btn--primary btn--block" href="checkout.html">Checkout ${A.icon('arrow-right', 'icon--sm')}</a>
+              <a class="btn btn--primary btn--block" href="checkout/">Checkout ${A.icon('arrow-right', 'icon--sm')}</a>
               <div class="coupon">
                 <span class="coupon-label">Discount code</span>
                 ${coupon ? `<div class="coupon-applied"><span>${A.icon('check', 'icon--sm')} ${coupon.code} · ${coupon.label}</span><button type="button" data-coupon-clear aria-label="Remove discount">${A.icon('close', 'icon--sm')}</button></div>` : `
@@ -79,7 +79,7 @@
             </aside>
           </div>` : `
           <div style="margin-top:10px">
-            ${A.emptyState({ icon: 'bag', title: 'Your bag is quiet.', text: 'Nothing here yet. The best place to start is the pieces people keep coming back to.', actions: '<a class="btn btn--primary" href="shop.html">Explore the shop</a><a class="btn btn--outline" href="wishlist.html">View your wishlist</a>' })}
+            ${A.emptyState({ icon: 'bag', title: 'Your bag is quiet.', text: 'Nothing here yet. The best place to start is the pieces people keep coming back to.', actions: '<a class="btn btn--primary" href="shop/">Explore the shop</a><a class="btn btn--outline" href="wishlist/">View your wishlist</a>' })}
           </div>`}
 
           ${saved.length ? `<section class="saved-later">
@@ -90,11 +90,11 @@
                 if (!p) return '';
                 return `<article class="product-card">
                   <div class="product-card-media">
-                    <a class="product-card-link" href="product.html?slug=${p.slug}" aria-label="View ${A.escape(p.name)}"></a>
+                    <a class="product-card-link" href="product/?slug=${p.slug}" aria-label="View ${A.escape(p.name)}"></a>
                     <img class="product-card-img product-card-img--main" src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}" loading="lazy">
                   </div>
                   <div class="product-card-body">
-                    <h3 class="product-card-name"><a href="product.html?slug=${p.slug}">${A.escape(p.name)}</a></h3>
+                    <h3 class="product-card-name"><a href="product/?slug=${p.slug}">${A.escape(p.name)}</a></h3>
                     <div class="product-card-bottom"><div class="product-card-price">${A.money(p.price)}</div></div>
                     <div class="row gap-2" style="margin-top:8px">
                       <button class="btn btn--outline btn--sm" type="button" data-move-to-bag="${s.key}">Move to bag</button>
@@ -107,7 +107,7 @@
           </section>` : ''}
 
           <section class="section section--tight">
-            <div class="section-head"><div><span class="eyebrow">A little more</span><h2 class="section-head-title" style="font-size:var(--text-xl)">Complete the thought.</h2></div><a class="text-btn" href="shop.html?tag=bestseller">All bestsellers ${A.icon('arrow-right', 'icon--sm')}</a></div>
+            <div class="section-head"><div><span class="eyebrow">A little more</span><h2 class="section-head-title" style="font-size:var(--text-xl)">Complete the thought.</h2></div><a class="text-btn" href="shop/?tag=bestseller">All bestsellers ${A.icon('arrow-right', 'icon--sm')}</a></div>
             <div class="product-grid">${recommendations().map((p) => A.productCard(p)).join('')}</div>
           </section>
         </div>`;

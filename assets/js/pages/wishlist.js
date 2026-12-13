@@ -22,10 +22,10 @@
       const items = A.wishlist.items();
       const recommendations = A.data.products.filter((p) => !A.wishlist.has(p.id) && p.tags.includes('bestseller')).slice(0, 4);
       host.innerHTML = `<div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<span aria-current="page">Wishlist</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<span aria-current="page">Wishlist</span></nav>
         <div class="page-hero page-hero--split page-hero--left">
           <div><span class="eyebrow">Saved, not forgotten</span><h1 class="page-hero-title">The wishlist${items.length ? ` <span class="muted" style="font-size:.5em">(${items.length})</span>` : ''}</h1><p class="page-hero-sub">Objects you are thinking about. They will wait.</p></div>
-          <a class="text-btn" href="shop.html">Keep exploring ${A.icon('arrow-right', 'icon--sm')}</a>
+          <a class="text-btn" href="shop/">Keep exploring ${A.icon('arrow-right', 'icon--sm')}</a>
         </div>
         ${items.length ? `
           <div class="wishlist-toolbar">
@@ -34,9 +34,9 @@
           </div>
           <h2 class="visually-hidden">Saved objects</h2>
           <div class="product-grid">${items.map((p) => A.productCard(p)).join('')}</div>`
-        : `<div style="margin-top:8px">${A.emptyState({ icon: 'heart', title: 'Nothing saved yet.', text: 'Tap the heart on anything you want to come back to. It will be here, quietly waiting.', actions: '<a class="btn btn--primary" href="shop.html">Find something to love</a><a class="btn btn--outline" href="index.html">Back home</a>' })}</div>`}
+        : `<div style="margin-top:8px">${A.emptyState({ icon: 'heart', title: 'Nothing saved yet.', text: 'Tap the heart on anything you want to come back to. It will be here, quietly waiting.', actions: '<a class="btn btn--primary" href="shop/">Find something to love</a><a class="btn btn--outline" href="./">Back home</a>' })}</div>`}
         <section class="section">
-          <div class="section-head"><div><span class="eyebrow">From the edit</span><h2 class="section-head-title" style="font-size:var(--text-xl)">Others are loving.</h2></div><a class="text-btn" href="shop.html?tag=bestseller">All bestsellers ${A.icon('arrow-right', 'icon--sm')}</a></div>
+          <div class="section-head"><div><span class="eyebrow">From the edit</span><h2 class="section-head-title" style="font-size:var(--text-xl)">Others are loving.</h2></div><a class="text-btn" href="shop/?tag=bestseller">All bestsellers ${A.icon('arrow-right', 'icon--sm')}</a></div>
           <div class="product-grid">${recommendations.map((p) => A.productCard(p)).join('')}</div>
         </section>
       </div>`;
@@ -64,15 +64,15 @@
       const items = A.compare.items();
       const available = A.data.products.filter((p) => !A.compare.has(p.id));
       host.innerHTML = `<div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<span aria-current="page">Compare</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<span aria-current="page">Compare</span></nav>
         <div class="page-hero page-hero--split page-hero--left">
           <div><span class="eyebrow">Side by side</span><h1 class="page-hero-title">Compare <em>objects.</em></h1><p class="page-hero-sub">Up to four at a time. The details that actually differ.</p></div>
-          <a class="text-btn" href="shop.html">Browse the shop ${A.icon('arrow-right', 'icon--sm')}</a>
+          <a class="text-btn" href="shop/">Browse the shop ${A.icon('arrow-right', 'icon--sm')}</a>
         </div>
         ${items.length ? `
           <div class="compare-wrap">
             <table class="compare-table">
-              <thead><tr><th scope="col"><span class="eyebrow">Object</span></th>${items.map((p) => `<th scope="col"><div class="compare-product"><div class="compare-product-media"><a href="product.html?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}"></a><button class="compare-remove" type="button" data-compare-remove="${p.id}" aria-label="Remove ${A.escape(p.name)}">${A.icon('close', 'icon--sm')}</button></div><p class="compare-product-name"><a href="product.html?slug=${p.slug}">${A.escape(p.name)}</a></p></div></th>`).join('')}${items.length < 4 ? '<th scope="col"><label class="compare-add"><span class="eyebrow">Add another</span><select class="select" data-compare-add aria-label="Add a product to compare" style="min-height:40px;font-size:12px"><option value="">Choose an object…</option>' + available.map((p) => `<option value="${p.id}">${A.escape(p.name)}</option>`).join('') + '</select></label></th>' : ''}</tr></thead>
+              <thead><tr><th scope="col"><span class="eyebrow">Object</span></th>${items.map((p) => `<th scope="col"><div class="compare-product"><div class="compare-product-media"><a href="product/?slug=${p.slug}"><img src="${A.productArt(p, 0, 0)}" alt="${A.escape(p.name)}"></a><button class="compare-remove" type="button" data-compare-remove="${p.id}" aria-label="Remove ${A.escape(p.name)}">${A.icon('close', 'icon--sm')}</button></div><p class="compare-product-name"><a href="product/?slug=${p.slug}">${A.escape(p.name)}</a></p></div></th>`).join('')}${items.length < 4 ? '<th scope="col"><label class="compare-add"><span class="eyebrow">Add another</span><select class="select" data-compare-add aria-label="Add a product to compare" style="min-height:40px;font-size:12px"><option value="">Choose an object…</option>' + available.map((p) => `<option value="${p.id}">${A.escape(p.name)}</option>`).join('') + '</select></label></th>' : ''}</tr></thead>
               <tbody>
                 <tr><th scope="row">Price</th>${items.map((p) => `<td><strong>${A.money(p.price)}</strong>${p.compareAt ? ` <s class="muted small">${A.money(p.compareAt)}</s>` : ''}</td>`).join('')}${items.length < 4 ? '<td></td>' : ''}</tr>
                 <tr><th scope="row">Rating</th>${items.map((p) => `<td><div class="row gap-2">${A.stars(p.rating)}<span class="small muted">${p.rating} (${p.reviewCount})</span></div></td>`).join('')}${items.length < 4 ? '<td></td>' : ''}</tr>
@@ -86,7 +86,7 @@
               </tbody>
             </table>
           </div>`
-        : `<div style="margin-top:8px">${A.emptyState({ icon: 'compare', title: 'Nothing to compare yet.', text: 'Add two or more objects and we will lay the details side by side.', actions: '<a class="btn btn--primary" href="shop.html">Browse objects</a>' })}</div>`}
+        : `<div style="margin-top:8px">${A.emptyState({ icon: 'compare', title: 'Nothing to compare yet.', text: 'Add two or more objects and we will lay the details side by side.', actions: '<a class="btn btn--primary" href="shop/">Browse objects</a>' })}</div>`}
         <section class="section"><div class="section-head"><div><span class="eyebrow">A good place to start</span><h2 class="section-head-title" style="font-size:var(--text-xl)">Most compared.</h2></div></div><div class="product-grid">${A.data.products.filter((p) => p.tags.includes('bestseller')).slice(0, 4).map((p) => A.productCard(p)).join('')}</div></section>
       </div>`;
     };

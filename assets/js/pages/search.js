@@ -39,7 +39,7 @@
       const history = A.storage.get('searchHistory', []);
       const catsWithResults = D.categories.filter((c) => D.products.some((p) => p.category === c.id && results.includes(p)));
       host.innerHTML = `<div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>${A.icon('chevron-right')}<span aria-current="page">Search</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a>${A.icon('chevron-right')}<span aria-current="page">Search</span></nav>
         <section class="search-hero">
           <span class="eyebrow">Search the house</span>
           <h1 class="page-hero-title" style="font-size:var(--text-2xl);margin-top:10px">What are you <em>looking for?</em></h1>
@@ -71,7 +71,7 @@
         ` : ''}
 
         <section class="section">
-          <div class="section-head"><div><span class="eyebrow">${state.q ? 'While you are here' : 'A good place to start'}</span><h2 class="section-head-title" style="font-size:var(--text-xl)">${state.q ? 'Others also looked at.' : 'Popular right now.'}</h2></div><a class="text-btn" href="shop.html">Browse everything ${A.icon('arrow-right', 'icon--sm')}</a></div>
+          <div class="section-head"><div><span class="eyebrow">${state.q ? 'While you are here' : 'A good place to start'}</span><h2 class="section-head-title" style="font-size:var(--text-xl)">${state.q ? 'Others also looked at.' : 'Popular right now.'}</h2></div><a class="text-btn" href="shop/">Browse everything ${A.icon('arrow-right', 'icon--sm')}</a></div>
           <div class="product-grid">${D.products.filter((p) => p.tags.includes('bestseller')).slice(0, 4).map((p) => A.productCard(p)).join('')}</div>
         </section>
       </div>`;

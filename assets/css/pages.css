@@ -776,3 +776,19 @@
 .category-hub-note .text-btn { justify-self: start; }
 @media (max-width: 900px) { .category-hub-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .category-hub-card { grid-template-columns: 1fr; } .category-hub-media { aspect-ratio: 4 / 3; } }
+
+.shop-layout-new--solo { grid-template-columns: 1fr; }
+
+/* --- Shop banner hero ---------------------------------------------------- */
+
+.shop-hero--banner { padding-block: clamp(16px, 2.5vw, 30px) clamp(24px, 4vw, 44px); }
+.shop-hero-banner { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(360px, 48vw, 540px); padding: clamp(24px, 5vw, 60px); border-radius: var(--radius-lg); overflow: hidden; color: #fff; }
+.shop-hero-banner img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.shop-hero-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15,10,5,.05) 25%, rgba(15,10,5,.72) 100%); }
+.shop-hero-banner-inner { max-width: 680px; }
+.shop-hero--banner .shop-hero-title { color: #fff; font-size: clamp(2.8rem, 6vw, 5.4rem); }
+.shop-hero--banner .shop-hero-title em { color: #eac9a4; }
+.shop-hero--banner .shop-hero-text { color: rgba(255,255,255,.8); }
+.shop-hero--banner .eyebrow { color: rgba(255,255,255,.72); }
+.shop-hero--banner .shop-hero-meta { color: rgba(255,255,255,.68); }
+@media (max-width: 760px) { .shop-hero-banner { min-height: 340px; padding: 22px; } }

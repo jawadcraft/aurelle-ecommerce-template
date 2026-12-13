@@ -33,7 +33,7 @@
 
   const readControls = () => {
     const cat = document.querySelector('[data-filter-category]:checked');
-    state.category = cat ? cat.value : '';
+    state.category = cat ? cat.value : (document.body.dataset.activeCategory || '');
     const rating = document.querySelector('[data-filter-rating]:checked');
     state.rating = rating ? Number(rating.value) || 0 : 0;
     const stock = document.querySelector('[data-filter-stock]');
