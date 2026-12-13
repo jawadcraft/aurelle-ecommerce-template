@@ -133,6 +133,7 @@ body {
 
 img, svg, video, canvas { display: block; max-width: 100%; }
 img { height: auto; }
+[hidden] { display: none !important; }
 
 input, button, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }

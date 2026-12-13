@@ -203,15 +203,16 @@
     if (t.closest('[data-close-filters]') || t.closest('[data-filter-scrim]')) { rail.classList.remove('is-open'); scrim.classList.remove('is-open'); document.body.classList.remove('no-scroll'); }
   });
 
-  if (isCategoryPage) {
-    const presetCategory = document.body.dataset.activeCategory;
-    const urlCat = presetCategory || new URLSearchParams(location.search).get('category');
-    const radio = urlCat ? document.querySelector('[data-filter-category][value="' + CSS.escape(urlCat) + '"]') : null;
-    if (radio) {
-      radio.checked = true;
-      document.querySelectorAll('.shop-index-link').forEach((a) => a.classList.toggle('is-active', !!(a.getAttribute('href') && a.getAttribute('href').includes(urlCat + '/'))));
-    }
+  const pageCategory = isCategoryPage ? (document.body.dataset.activeCategory || new URLSearchParams(location.search).get('category')) : '';
+  if (pageCategory) {
+    const radio = document.querySelector('[data-filter-category][value="' + CSS.escape(pageCategory) + '"]');
+    if (radio) radio.checked = true;
   }
+  document.querySelectorAll('.shop-index-link').forEach((a) => {
+    const href = a.getAttribute('href') || '';
+    const on = pageCategory ? href.includes('category/' + pageCategory + '/') : (document.body.dataset.page === 'shop' && /All objects/i.test(a.textContent));
+    a.classList.toggle('is-active', on);
+  });
 
   apply();
 })();
