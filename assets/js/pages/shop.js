@@ -204,11 +204,12 @@
   });
 
   if (isCategoryPage) {
-    const urlCat = new URLSearchParams(location.search).get('category');
+    const presetCategory = document.body.dataset.activeCategory;
+    const urlCat = presetCategory || new URLSearchParams(location.search).get('category');
     const radio = urlCat ? document.querySelector('[data-filter-category][value="' + CSS.escape(urlCat) + '"]') : null;
     if (radio) {
       radio.checked = true;
-      document.querySelectorAll('.shop-index-link').forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === 'category.html?category=' + urlCat));
+      document.querySelectorAll('.shop-index-link').forEach((a) => a.classList.toggle('is-active', !!(a.getAttribute('href') && a.getAttribute('href').includes(urlCat + '/'))));
     }
   }
 

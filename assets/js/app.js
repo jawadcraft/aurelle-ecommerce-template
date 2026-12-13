@@ -429,7 +429,7 @@
   /* --- Header & footer ----------------------------------------------------- */
 
   const categoryLinks = () => D.categories.map((c) => `<div>
-      <h3 class="mega-cat-title"><a href="category.html?category=${c.id}">${c.name}</a></h3>
+      <h3 class="mega-cat-title"><a href="category/?category=${c.id}">${c.name}</a></h3>
       <div class="mega-list">${c.subcategories.map((s) => `<a href="shop.html?category=${c.id}&sub=${encodeURIComponent(s)}">${s}</a>`).join('')}</div>
     </div>`).join('');
 
@@ -595,7 +595,7 @@
                 <a href="shop.html?tag=new">New arrivals</a>
                 <a href="shop.html?tag=bestseller">Bestsellers</a>
                 <a href="shop.html?tag=deal">The holiday edit</a>
-                <a href="category.html?category=home">Home &amp; living</a>
+                <a href="category/home/">Home &amp; living</a>
               </div>
             </div>
             <div>
@@ -680,7 +680,7 @@
               <div>
                 <button class="mobile-nav-link" type="button" data-mobile-group="${c.id}">${c.name} ${A.icon('chevron-down', 'icon--sm')}</button>
                 <div class="mobile-nav-sub mobile-nav-group" data-mobile-group-panel="${c.id}">
-                  <a href="category.html?category=${c.id}">All ${c.name.toLowerCase()}</a>
+                  <a href="category/?category=${c.id}">All ${c.name.toLowerCase()}</a>
                   ${c.subcategories.map((s) => `<a href="shop.html?category=${c.id}&sub=${encodeURIComponent(s)}">${s}</a>`).join('')}
                 </div>
               </div>`).join('')}
@@ -762,7 +762,7 @@
       host.innerHTML = `
         ${history.length ? `<div><div class="search-block-title"><span class="eyebrow">Recent searches</span><button class="text-btn tiny" type="button" data-clear-search-history>Clear</button></div><div class="search-chips">${history.map((h) => `<a class="pill" href="search.html?q=${encodeURIComponent(h)}">${A.icon('clock', 'icon--sm')}${A.escape(h)}</a>`).join('')}</div></div>` : ''}
         <div><div class="search-block-title"><span class="eyebrow">Trending now</span></div><div class="search-chips">${D.searchTrends.map((t) => `<a class="pill" href="search.html?q=${encodeURIComponent(t)}">${A.escape(t)}</a>`).join('')}</div></div>
-        <div><div class="search-block-title"><span class="eyebrow">Browse categories</span></div><div class="search-cats">${D.categories.map((c) => `<a class="search-cat" href="category.html?category=${c.id}"><span>${c.name}</span>${A.icon('arrow-right', 'icon--sm')}</a>`).join('')}</div></div>`;
+        <div><div class="search-block-title"><span class="eyebrow">Browse categories</span></div><div class="search-cats">${D.categories.map((c) => `<a class="search-cat" href="category/?category=${c.id}"><span>${c.name}</span>${A.icon('arrow-right', 'icon--sm')}</a>`).join('')}</div></div>`;
       const clear = host.querySelector('[data-clear-search-history]');
       if (clear) clear.addEventListener('click', () => { A.storage.remove('searchHistory'); renderSearchSuggest(''); });
       return;
@@ -780,7 +780,7 @@
           <span class="search-result-price">${A.money(p.price)}</span>
           ${A.icon('arrow-right', 'icon--sm search-result-arrow')}
         </a>`).join('')}</div></div>` : ''}
-      ${cats.length ? `<div><div class="search-block-title"><span class="eyebrow">Categories</span></div><div class="search-cats">${cats.map((c) => `<a class="search-cat" href="category.html?category=${c.id}"><span>${c.name}</span>${A.icon('arrow-right', 'icon--sm')}</a>`).join('')}</div></div>` : ''}
+      ${cats.length ? `<div><div class="search-block-title"><span class="eyebrow">Categories</span></div><div class="search-cats">${cats.map((c) => `<a class="search-cat" href="category/?category=${c.id}"><span>${c.name}</span>${A.icon('arrow-right', 'icon--sm')}</a>`).join('')}</div></div>` : ''}
       ${!products.length && !cats.length ? `<div class="search-empty">No objects match &ldquo;${A.escape(query)}&rdquo;. Try a material, a colour or a category.</div>` : ''}
       <a class="text-btn" href="search.html?q=${encodeURIComponent(query)}">See all results for &ldquo;${A.escape(query)}&rdquo; ${A.icon('arrow-right', 'icon--sm')}</a>`;
     A.$$('[data-search-result]', host).forEach((link) => link.addEventListener('keydown', (e) => {

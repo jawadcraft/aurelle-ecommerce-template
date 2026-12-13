@@ -68,7 +68,7 @@
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="index.html">Home</a>${A.icon('chevron-right')}
-          <a href="category.html?category=${cat.id}">${cat.name}</a>${A.icon('chevron-right')}
+          <a href="category/?category=${cat.id}">${cat.name}</a>${A.icon('chevron-right')}
           <a href="shop.html?category=${cat.id}&sub=${encodeURIComponent(product.subcategory)}">${product.subcategory}</a>${A.icon('chevron-right')}
           <span aria-current="page">${product.name}</span>
         </nav>
@@ -176,7 +176,7 @@
         <section class="section" aria-labelledby="related-title">
           <div class="section-head">
             <div><span class="eyebrow">Pairs well with</span><h2 class="section-head-title" id="related-title">You may also <em class="serif italic">like.</em></h2></div>
-            <a class="text-btn" href="category.html?category=${cat.id}">More ${cat.name.toLowerCase()} ${A.icon('arrow-right', 'icon--sm')}</a>
+            <a class="text-btn" href="category/?category=${cat.id}">More ${cat.name.toLowerCase()} ${A.icon('arrow-right', 'icon--sm')}</a>
           </div>
           <div class="product-grid">${recommendations.map((p) => A.productCard(p)).join('')}</div>
         </section>

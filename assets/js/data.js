@@ -15,7 +15,7 @@ window.AURELLE_DATA = (function () {
   const products = [
     {
       id: 'p01', slug: 'sona-studio-headphones', name: 'Sona Studio Headphones', category: 'audio', subcategory: 'Headphones',
-      price: 349, compareAt: 429, rating: 4.8, reviewCount: 126, badge: 'Bestseller',
+      price: 129, compareAt: 149, rating: 4.8, reviewCount: 126, badge: 'Bestseller',
       tagline: 'Immersive sound, sculpted comfort.',
       description: 'A closed-back studio headphone tuned for long listening sessions. Memory-foam cushions and a machined aluminium frame keep it light, while 40mm beryllium-coated drivers reveal detail you did not know was there.',
       details: ['40mm beryllium-coated drivers', 'Active noise cancellation with transparency mode', '38-hour battery, USB-C fast charge', 'Foldable aluminium frame with lambskin cushions', 'Bluetooth 5.4 and 3.5mm wired input'],
@@ -30,7 +30,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p02', slug: 'rill-portable-speaker', name: 'Rill Portable Speaker', category: 'audio', subcategory: 'Speakers',
-      price: 189, rating: 4.7, reviewCount: 84, badge: 'New',
+      price: 79, rating: 4.7, reviewCount: 84, badge: 'New',
       tagline: 'Room-filling sound in one hand.',
       description: 'A palm-sized speaker with a surprisingly wide stage. The woven aluminium grille is weather-sealed, and a single dial handles power, volume and pairing.',
       details: ['360° sound with passive bass radiator', 'IP67 water and dust resistance', '20-hour battery life', 'Multi-point pairing', 'Recycled aluminium body'],
@@ -44,7 +44,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p03', slug: 'lumen-field-camera', name: 'Lumen Field Camera', category: 'audio', subcategory: 'Cameras',
-      price: 1290, rating: 4.9, reviewCount: 41, badge: 'Limited',
+      price: 499, rating: 4.9, reviewCount: 41, badge: 'Limited',
       tagline: 'A camera that slows you down.',
       description: 'A compact mirrorless field camera with a fixed 35mm lens and tactile dials. Weather-sealed, pocketable, and designed to be carried every day rather than saved for occasions.',
       details: ['26MP APS-C sensor', 'Fixed 35mm f/2 lens', 'Weather-sealed magnesium body', 'Optical viewfinder', 'USB-C charging and tethering'],
@@ -58,7 +58,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p04', slug: 'echo-mini-speaker', name: 'Echo Mini Speaker', category: 'audio', subcategory: 'Speakers',
-      price: 129, compareAt: 159, rating: 4.5, reviewCount: 63, badge: 'Save 19%',
+      price: 49, compareAt: 59, rating: 4.5, reviewCount: 63, badge: 'Save 19%',
       tagline: 'Small footprint, full presence.',
       description: 'The speaker for a bedside table or a small studio. Warm mids, a soft-touch body and a braided cable that matches.',
       details: ['Compact 10cm footprint', '12-hour battery', 'USB-C and 3.5mm input', 'Woven fabric grille'],
@@ -72,7 +72,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p05', slug: 'mire-automatic-36', name: 'Mire Automatic 36', category: 'timepieces', subcategory: 'Automatic',
-      price: 1450, rating: 4.9, reviewCount: 58, badge: "Editor's pick",
+      price: 189, rating: 4.9, reviewCount: 58, badge: "Editor's pick",
       tagline: 'Thirty-six millimetres of calm.',
       description: 'A dress watch reduced to its essentials: a domed dial, applied numerals and an exhibition case back. The automatic movement has a 72-hour reserve.',
       details: ['Swiss automatic movement', '36mm stainless steel case', 'Domed sapphire crystal', '72-hour power reserve', 'Italian leather strap with quick release'],
@@ -87,7 +87,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p06', slug: 'atlas-chronograph', name: 'Atlas Chronograph', category: 'timepieces', subcategory: 'Sport',
-      price: 2180, rating: 4.8, reviewCount: 37, badge: 'Limited',
+      price: 249, rating: 4.8, reviewCount: 37, badge: 'Limited',
       tagline: 'Made for the long way round.',
       description: 'A steel chronograph with a tachymeter bezel and lumed indices. The screw-down crown and 100m water resistance make it as capable as it is composed.',
       details: ['Automatic chronograph movement', '41mm brushed steel case', 'Tachymeter bezel', '100m water resistance', 'Quick-release steel bracelet'],
@@ -101,7 +101,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p07', slug: 'vale-minimal-watch', name: 'Vale Minimal Watch', category: 'timepieces', subcategory: 'Minimal',
-      price: 890, compareAt: 990, rating: 4.6, reviewCount: 72,
+      price: 149, compareAt: 169, rating: 4.6, reviewCount: 72,
       tagline: 'Less, more often.',
       description: 'A thin quartz watch with a brushed case and a plain, legible dial. The sort of thing you forget you are wearing.',
       details: ['Swiss quartz movement', '38mm brushed steel case', '5-year battery', 'Vegetable-tanned leather strap', '50m water resistance'],
@@ -115,7 +115,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p08', slug: 'margot-tote', name: 'Margot Tote', category: 'leather', subcategory: 'Totes',
-      price: 520, rating: 4.9, reviewCount: 112, badge: 'Bestseller',
+      price: 129, rating: 4.9, reviewCount: 112, badge: 'Bestseller',
       tagline: 'Carries everything, says nothing.',
       description: 'A soft-structured everyday tote in full-grain leather. Fits a laptop, a notebook and a change of plans. Interior pockets keep the small things findable.',
       details: ['Full-grain vegetable-tanned leather', 'Fits a 16-inch laptop', 'Suede-lined interior with zip pocket', 'Magnetic closure', 'Hand-finished edges'],
@@ -130,7 +130,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p09', slug: 'ferro-crossbody', name: 'Ferro Crossbody', category: 'leather', subcategory: 'Crossbody',
-      price: 340, rating: 4.7, reviewCount: 68, badge: 'New',
+      price: 89, rating: 4.7, reviewCount: 68, badge: 'New',
       tagline: 'Hands free, standards high.',
       description: 'A compact crossbody with an adjustable webbing strap and a quick-access front pocket. Designed for a phone, passport, keys and one good pen.',
       details: ['Full-grain leather body', 'Adjustable webbing strap', 'Brass zip closure', 'Front slip pocket', 'Suede lining'],
@@ -144,7 +144,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p10', slug: 'fold-card-wallet', name: 'Fold Card Wallet', category: 'leather', subcategory: 'Wallets',
-      price: 120, rating: 4.6, reviewCount: 145,
+      price: 39, rating: 4.6, reviewCount: 145,
       tagline: 'Six cards, no bulk.',
       description: 'A slim card wallet cut from a single piece of leather and folded rather than stitched. Holds six cards and folded notes.',
       details: ['Single-piece construction', 'Six card slots', 'RFID-blocking lining', 'Hand-burnished edges'],
@@ -159,7 +159,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p11', slug: 'meridian-backpack', name: 'Meridian Backpack', category: 'leather', subcategory: 'Backpacks',
-      price: 280, rating: 4.8, reviewCount: 51,
+      price: 99, rating: 4.8, reviewCount: 51,
       tagline: 'For the daily distance.',
       description: 'A lean commuter backpack with a padded laptop sleeve, magnetic roll top and leather base that gets better with weather.',
       details: ['18L capacity', 'Fits 15-inch laptop', 'Magnetic roll-top closure', 'Leather base panel', 'Water-resistant lining'],
@@ -173,7 +173,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p12', slug: 'halo-table-lamp', name: 'Halo Table Lamp', category: 'home', subcategory: 'Lighting',
-      price: 260, rating: 4.8, reviewCount: 76, badge: 'Bestseller',
+      price: 79, rating: 4.8, reviewCount: 76, badge: 'Bestseller',
       tagline: 'A small circle of evening.',
       description: 'A dimmable table lamp with a linen shade and a warm, high-CRI bulb. The weighted base keeps it steady; the inline dimmer keeps the mood adjustable.',
       details: ['Dimmable 2700K LED included', 'Linen shade', 'Weighted ceramic base', 'Inline rotary dimmer', '1.8m braided cord'],
@@ -187,7 +187,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p13', slug: 'terra-ceramic-vase', name: 'Terra Ceramic Vase', category: 'home', subcategory: 'Ceramics',
-      price: 95, rating: 4.7, reviewCount: 39,
+      price: 29, rating: 4.7, reviewCount: 39,
       tagline: 'Thrown, not manufactured.',
       description: 'A hand-thrown stoneware vase with an unglazed exterior and a waterproof interior. Each one varies slightly.',
       details: ['Hand-thrown stoneware', 'Waterproof interior glaze', '27cm height', 'Made in small batches'],
@@ -201,7 +201,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p14', slug: 'nocturne-candle', name: 'Nocturne Candle', category: 'home', subcategory: 'Fragrance',
-      price: 68, rating: 4.9, reviewCount: 203, badge: 'Bestseller',
+      price: 19, rating: 4.9, reviewCount: 203, badge: 'Bestseller',
       tagline: 'Cedar, fig leaf and quiet.',
       description: 'A hand-poured soy candle with notes of cedar, fig leaf and a dry, smoky finish. Sixty hours of burn time in a reusable glass vessel.',
       details: ['60-hour burn time', 'Coconut-soy wax blend', 'Cotton wick', 'Reusable hand-blown glass vessel', 'Hand-poured in small batches'],
@@ -215,7 +215,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p15', slug: 'loom-lounge-chair', name: 'Loom Lounge Chair', category: 'home', subcategory: 'Furniture',
-      price: 1280, rating: 4.8, reviewCount: 29, badge: 'Made to order',
+      price: 449, rating: 4.8, reviewCount: 29, badge: 'Made to order',
       tagline: 'Built for the long sit.',
       description: 'A low lounge chair with a solid oak frame and a deep, feather-wrapped seat. Upholstered by hand in a durable bouclé.',
       details: ['Solid FSC oak frame', 'Feather-wrapped foam seat', 'Performance bouclé upholstery', 'Made to order in 4–6 weeks', 'White-glove delivery'],
@@ -229,7 +229,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p16', slug: 'pillar-floor-lamp', name: 'Pillar Floor Lamp', category: 'home', subcategory: 'Lighting',
-      price: 420, rating: 4.6, reviewCount: 34,
+      price: 119, rating: 4.6, reviewCount: 34,
       tagline: 'Light from the corner.',
       description: 'A slender floor lamp with an adjustable linen shade and a foot switch. Designed to light a room without taking it over.',
       details: ['Adjustable linen shade', 'Foot dimmer switch', 'Weighted marble base', '2700K LED included', '2.4m braided cord'],
@@ -243,7 +243,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p17', slug: 'nimbus-throw-blanket', name: 'Nimbus Throw Blanket', category: 'home', subcategory: 'Textiles',
-      price: 160, compareAt: 190, rating: 4.9, reviewCount: 88, badge: 'Save 16%',
+      price: 49, compareAt: 59, rating: 4.9, reviewCount: 88, badge: 'Save 16%',
       tagline: 'The good kind of weight.',
       description: 'A generously sized throw woven from a merino and cotton blend. Soft enough for bare shoulders, sturdy enough for the dog.',
       details: ['130 × 180cm', 'Merino-cotton blend', 'Hand-finished fringe', 'Machine washable, cold', 'Woven in a family mill'],
@@ -257,7 +257,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p18', slug: 'elan-eau-de-parfum', name: 'Élan Eau de Parfum', category: 'beauty', subcategory: 'Fragrance',
-      price: 145, rating: 4.8, reviewCount: 167, badge: 'Bestseller',
+      price: 59, rating: 4.8, reviewCount: 167, badge: 'Bestseller',
       tagline: 'Skin, after the sun.',
       description: 'A warm, skin-close fragrance of bergamot, fig and sandalwood. Blended in Grasse and aged for six weeks before bottling.',
       details: ['50ml eau de parfum', 'Top notes: bergamot, fig leaf', 'Heart: iris, cedar', 'Base: sandalwood, amber', 'Vegan and cruelty-free'],
@@ -271,7 +271,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p19', slug: 'dew-barrier-serum', name: 'Dew Barrier Serum', category: 'beauty', subcategory: 'Skin',
-      price: 72, rating: 4.7, reviewCount: 94,
+      price: 29, rating: 4.7, reviewCount: 94,
       tagline: 'A drink, not a mask.',
       description: 'A lightweight barrier serum with squalane, ceramides and oat. Absorbs quickly and leaves no film.',
       details: ['30ml glass bottle', 'Squalane, ceramide NP, oat extract', 'Fragrance-free', 'Dermatologist tested', 'Made in small batches'],
@@ -285,7 +285,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p20', slug: 'salt-silk-body-oil', name: 'Salt & Silk Body Oil', category: 'beauty', subcategory: 'Bath',
-      price: 58, rating: 4.6, reviewCount: 61,
+      price: 24, rating: 4.6, reviewCount: 61,
       tagline: 'Warm, not greasy.',
       description: 'A fast-absorbing body oil of jojoba, sea salt and a little vetiver. For after the bath, before the sheets.',
       details: ['100ml glass bottle', 'Jojoba, sweet almond, vetiver', 'Mineral-rich sea salt', 'Fragrance is naturally derived', 'Vegan'],
@@ -299,7 +299,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p21', slug: 'vista-sunglasses', name: 'Vista Sunglasses', category: 'accessories', subcategory: 'Eyewear',
-      price: 210, rating: 4.7, reviewCount: 73, badge: 'New',
+      price: 69, rating: 4.7, reviewCount: 73, badge: 'New',
       tagline: 'A softer kind of sharp.',
       description: 'A rounded acetate frame with polarized lenses and a comfortable keyhole bridge. Comes with a leather case and cleaning cloth.',
       details: ['Italian acetate frame', 'Polarized CR-39 lenses', '100% UV protection', 'Stainless steel hinges', 'Leather case included'],
@@ -313,7 +313,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p22', slug: 'studio-sneaker', name: 'Studio Sneaker', category: 'accessories', subcategory: 'Footwear',
-      price: 185, rating: 4.6, reviewCount: 132, badge: 'Bestseller',
+      price: 79, rating: 4.6, reviewCount: 132, badge: 'Bestseller',
       tagline: 'Quiet soles, long days.',
       description: 'A low-profile leather sneaker with a cushioned cork footbed and a natural rubber sole. Designed to be worn with everything.',
       details: ['Full-grain leather upper', 'Cork and latex footbed', 'Natural rubber outsole', 'Resoleable construction', 'Made in Portugal'],
@@ -329,7 +329,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p23', slug: 'arc-hoop-earrings', name: 'Arc Hoop Earrings', category: 'accessories', subcategory: 'Jewelry',
-      price: 140, rating: 4.8, reviewCount: 47,
+      price: 39, rating: 4.8, reviewCount: 47,
       tagline: 'A line, bent well.',
       description: 'Sculptural hoops in recycled sterling silver. Light enough for every day, polished by hand.',
       details: ['Recycled sterling silver', '28mm diameter', 'Hand-polished finish', 'Hypoallergenic posts', 'Made in small batches'],
@@ -343,7 +343,7 @@ window.AURELLE_DATA = (function () {
     },
     {
       id: 'p24', slug: 'alto-leather-journal', name: 'Alto Leather Journal', category: 'accessories', subcategory: 'Desk',
-      price: 86, rating: 4.7, reviewCount: 56,
+      price: 29, rating: 4.7, reviewCount: 56,
       tagline: 'For thoughts worth keeping.',
       description: 'A refillable leather journal with 160 pages of fountain-pen-friendly paper and a lay-flat binding.',
       details: ['Full-grain leather cover', '160 pages, 100gsm paper', 'Lay-flat binding', 'Refillable insert', 'Elastic closure'],

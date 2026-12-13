@@ -67,7 +67,7 @@
           </div>
         </div>
         ${results.length ? `<div class="active-filters">${state.category ? `<span class="active-filter">${A.category(state.category).name} <button type="button" data-search-clear-cat aria-label="Clear category">${A.icon('close')}</button></span>` : ''}</div><div class="product-grid">${results.map((p) => A.productCard(p)).join('')}</div>`
-        : `<div style="margin:8px 0 30px">${A.emptyState({ icon: 'search', title: 'No objects match that search.', text: 'Try a broader word, a material or a category. Or start from one of these:', actions: D.categories.slice(0, 3).map((c) => `<a class="btn btn--outline btn--sm" href="category.html?category=${c.id}">${c.name}</a>`).join('') })}</div>`}
+        : `<div style="margin:8px 0 30px">${A.emptyState({ icon: 'search', title: 'No objects match that search.', text: 'Try a broader word, a material or a category. Or start from one of these:', actions: D.categories.slice(0, 3).map((c) => `<a class="btn btn--outline btn--sm" href="category/?category=${c.id}">${c.name}</a>`).join('') })}</div>`}
         ` : ''}
 
         <section class="section">

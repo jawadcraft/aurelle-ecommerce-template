@@ -20,7 +20,7 @@
         title: 'Objects for <em>slower</em> living.',
         text: 'A considered edit of furniture, light and small rituals for the hours that belong to you.',
         primary: { label: 'Shop the collection', href: 'shop.html?collection=quiet-hours' },
-        secondary: { label: 'Explore home', href: 'category.html?category=home' },
+        secondary: { label: 'Explore home', href: 'category/home/' },
         productId: 'p15',
         image: 'assets/img/editorial/hero-quiet.webp',
         alt: 'A quiet, considered interior',
@@ -31,7 +31,7 @@
         eyebrow: 'Sound & vision',
         title: 'Hear the <em>detail.</em>',
         text: 'Studio-grade audio and field cameras, tuned for people who notice the difference.',
-        primary: { label: 'Shop audio & tech', href: 'category.html?category=audio' },
+        primary: { label: 'Shop audio & tech', href: 'category/audio/' },
         secondary: { label: 'The Sona headphones', href: 'product.html?slug=sona-studio-headphones' },
         productId: 'p01',
         image: 'assets/img/editorial/hero-audio.webp',
@@ -180,7 +180,7 @@
               <p class="editorial-banner-text">Warm light, soft texture and ceramics with nothing to prove. Six objects for the end of the day.</p>
               <div class="editorial-banner-actions">
                 <a class="btn btn--light" href="shop.html?collection=quiet-hours">Shop the collection ${A.icon('arrow-right', 'icon--sm')}</a>
-                <a class="btn btn--on-photo" href="category.html?category=home">Browse home</a>
+                <a class="btn btn--on-photo" href="category/home/">Browse home</a>
               </div>
             </div>
           </div>
