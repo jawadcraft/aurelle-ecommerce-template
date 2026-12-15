@@ -430,9 +430,9 @@
     };
     setMeta('og:title', product.name + ' · Aurelle');
     setMeta('og:description', product.tagline);
-    setMeta('og:image', 'https://jawadiftikhar-dev.github.io/aurelle-ecommerce/assets/img/social/og-default.jpg');
+    setMeta('og:image', 'https://aurelle.jawadiftikhar.com/assets/img/social/og-default.jpg');
     setMeta('og:type', 'product');
-    A.setCanonical('https://jawadiftikhar-dev.github.io/aurelle-ecommerce/product/?slug=' + product.slug);
+    A.setCanonical('https://aurelle.jawadiftikhar.com/product/?slug=' + product.slug);
 
     if (!canUsePrerender) renderReviews();
   }

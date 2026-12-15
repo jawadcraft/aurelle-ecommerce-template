@@ -2,8 +2,8 @@
 
 A complete, premium eCommerce frontend for a fictional international design house. No frameworks, no build step, no backend — just carefully structured HTML, CSS and vanilla JavaScript with a full shopping experience.
 
-**Live site:** <https://jawadiftikhar-dev.github.io/aurelle-ecommerce/>  
-**Repository:** <https://github.com/jawadiftikhar-dev/aurelle-ecommerce>  
+**Live site:** <https://aurelle.jawadiftikhar.com/>  
+**Repository:** <https://github.com/jawadiftikhar-dev/aurelle-ecommerce-template>  
 **Built by:** [Jawad Iftikhar](https://www.jawadiftikhar.com)
 
 ---

@@ -243,9 +243,9 @@
     };
     setMeta('og:title', post.title + ' · Aurelle Blog');
     setMeta('og:description', post.excerpt);
-    setMeta('og:image', 'https://jawadiftikhar-dev.github.io/aurelle-ecommerce/assets/img/social/og-default.jpg');
+    setMeta('og:image', 'https://aurelle.jawadiftikhar.com/assets/img/social/og-default.jpg');
     setMeta('og:type', 'article');
-    A.setCanonical('https://jawadiftikhar-dev.github.io/aurelle-ecommerce/blog-post/?post=' + post.slug);
+    A.setCanonical('https://aurelle.jawadiftikhar.com/blog-post/?post=' + post.slug);
     const ld = document.createElement('script');
     ld.type = 'application/ld+json';
     ld.textContent = JSON.stringify({

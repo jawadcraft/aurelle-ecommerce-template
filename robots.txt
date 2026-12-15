@@ -13,4 +13,4 @@ Disallow: /forgot-password/
 Disallow: /order-tracking/
 Disallow: /order-details/
 
-Sitemap: https://jawadiftikhar-dev.github.io/aurelle-ecommerce/sitemap.xml
+Sitemap: https://aurelle.jawadiftikhar.com/sitemap.xml
