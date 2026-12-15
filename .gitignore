@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+.next/
+.next-export/
+dist-ssr/
+
+# Tooling and logs
+*.log
+dev-server.log
+.playwright-mcp/
+.git__nested_bak/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# TypeScript
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
