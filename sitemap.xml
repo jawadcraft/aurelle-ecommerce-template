@@ -67,40 +67,22 @@
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://aurelle.jawadiftikhar.com/category//</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://aurelle.jawadiftikhar.com/category/accessories/</loc>
   </url>
   <url>
-    <loc>https://aurelle.jawadiftikhar.com/category//</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://aurelle.jawadiftikhar.com/category/audio/</loc>
   </url>
   <url>
-    <loc>https://aurelle.jawadiftikhar.com/category//</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://aurelle.jawadiftikhar.com/category/beauty/</loc>
   </url>
   <url>
-    <loc>https://aurelle.jawadiftikhar.com/category//</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://aurelle.jawadiftikhar.com/category/home/</loc>
   </url>
   <url>
-    <loc>https://aurelle.jawadiftikhar.com/category//</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://aurelle.jawadiftikhar.com/category/leather/</loc>
   </url>
   <url>
-    <loc>https://aurelle.jawadiftikhar.com/category//</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://aurelle.jawadiftikhar.com/category/timepieces/</loc>
   </url>
   <url>
     <loc>https://aurelle.jawadiftikhar.com/product/?slug=sona-studio-headphones</loc>
@@ -280,24 +262,6 @@
     <loc>https://aurelle.jawadiftikhar.com/blog-post/?post=the-case-for-buying-once</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://aurelle.jawadiftikhar.com/shop/?collection=quiet-hours</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://aurelle.jawadiftikhar.com/shop/?collection=everyday-carry</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://aurelle.jawadiftikhar.com/shop/?collection=sound-and-vision</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
